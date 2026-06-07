@@ -1,0 +1,446 @@
+/* صفحه قیمت — هماهنگ با qeimat.html */
+
+.hide-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.qeimat-page {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 5rem);
+}
+
+.qeimat-page-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.qeimat-live-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  min-height: 58px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.qeimat-live-left,
+.qeimat-live-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 2.25rem;
+}
+
+.qeimat-live-dot-wrap {
+  position: relative;
+  display: flex;
+  height: 0.75rem;
+  width: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.qeimat-live-dot-ping {
+  position: absolute;
+  display: inline-flex;
+  height: 100%;
+  width: 100%;
+  border-radius: 9999px;
+  background: var(--buy);
+  opacity: 0.75;
+  animation: qeimat-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.qeimat-live-dot {
+  position: relative;
+  display: inline-flex;
+  height: 0.75rem;
+  width: 0.75rem;
+  border-radius: 9999px;
+  background: var(--buy);
+}
+
+@keyframes qeimat-ping {
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.qeimat-live-label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--buy);
+  line-height: 1;
+}
+
+.qeimat-live-clock {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background: var(--surface-low);
+  padding: 0 0.5rem;
+  height: 1.75rem;
+  border-radius: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  font-family: 'YekanBakhFaNum', system-ui, sans-serif;
+}
+
+.qeimat-live-countdown {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-family: 'YekanBakhFaNum', system-ui, sans-serif;
+}
+
+.qeimat-refresh-btn {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  background: transparent;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.qeimat-refresh-btn:hover {
+  opacity: 0.8;
+}
+
+.qeimat-refresh-btn.is-spinning .material-symbols-outlined {
+  animation: qeimat-spin 0.8s linear infinite;
+}
+
+@keyframes qeimat-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.qeimat-category-tabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  margin-top: 1rem;
+  scrollbar-width: none;
+}
+
+.qeimat-category-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.qeimat-category-tab {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--surface-low);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.18s,
+    border-color 0.18s,
+    color 0.18s;
+}
+
+.qeimat-category-tab.active {
+  background: rgba(201, 168, 76, 0.2) !important;
+  border-color: rgba(201, 168, 76, 0.3) !important;
+  color: var(--primary) !important;
+  font-weight: 700;
+}
+
+.qeimat-search-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.qeimat-search-icon {
+  position: absolute;
+  inset-block: 0;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  color: color-mix(in srgb, var(--primary) 70%, transparent);
+}
+
+.qeimat-search-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.75rem 3rem 0.75rem 1rem;
+  font-size: 0.95rem;
+  color: var(--text);
+  outline: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.qeimat-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.qeimat-search-input:focus {
+  border-color: color-mix(in srgb, var(--primary) 50%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 50%, transparent);
+}
+
+.qeimat-section-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.qeimat-products-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .qeimat-products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .qeimat-products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.qeimat-product-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.qeimat-product-card:hover {
+  border-color: rgba(201, 168, 76, 0.34);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+}
+
+.qeimat-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.qeimat-card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.qeimat-card-unit {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0.125rem 0 0;
+}
+
+.qeimat-mini-chart-wrap {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.qeimat-mini-chart-wrap--compact {
+  width: 5rem;
+  height: 2rem;
+}
+
+.qeimat-mini-chart-wrap--wide {
+  height: 6rem;
+  width: 100%;
+  border-radius: 0.5rem;
+  background: var(--surface-low);
+  border: 1px solid var(--border-soft);
+}
+
+.mini-price-chart {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.qeimat-card-prices {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.qeimat-card-price-cells {
+  display: flex;
+  gap: 1rem;
+}
+
+.qeimat-price-cell {
+  cursor: pointer;
+  border-radius: 0.5rem;
+  padding: 0.15rem 0.35rem;
+  margin: -0.15rem -0.35rem;
+  transition:
+    opacity 0.15s,
+    background 0.15s;
+}
+
+.qeimat-price-cell:hover {
+  background: rgba(201, 168, 76, 0.08);
+  opacity: 0.92;
+}
+
+.qeimat-price-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin: 0 0 0.125rem;
+}
+
+.qeimat-price-value {
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: 'YekanBakhFaNum', system-ui, sans-serif;
+  margin: 0;
+}
+
+.qeimat-price-value--buy {
+  color: var(--buy);
+}
+
+.qeimat-price-value--sell {
+  color: var(--sell);
+}
+
+.qeimat-change-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  border: 1px solid transparent;
+  font-family: 'YekanBakhFaNum', system-ui, sans-serif;
+}
+
+.qeimat-change-pill.is-up {
+  color: var(--buy);
+  background: color-mix(in srgb, var(--buy) 10%, transparent);
+  border-color: color-mix(in srgb, var(--buy) 20%, transparent);
+}
+
+.qeimat-change-pill.is-down {
+  color: var(--sell);
+  background: color-mix(in srgb, var(--sell) 10%, transparent);
+  border-color: color-mix(in srgb, var(--sell) 20%, transparent);
+}
+
+.qeimat-change-pill.is-neutral {
+  color: var(--text-muted);
+}
+
+.qeimat-change-icon {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.qeimat-card-chart-btn-wrap {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.qeimat-chart-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.375rem 0.625rem;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--primary);
+  background: transparent;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.qeimat-chart-btn:hover {
+  background: rgba(201, 168, 76, 0.05);
+}
+
+.qeimat-chart-btn .material-symbols-outlined {
+  font-size: 14px;
+}
+
+.qeimat-empty-search {
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.qeimat-empty-search .material-symbols-outlined {
+  font-size: 2rem;
+  color: color-mix(in srgb, var(--primary) 70%, transparent);
+  margin-bottom: 0.5rem;
+}
+
+.qeimat-empty-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.qeimat-empty-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0.25rem 0 0;
+}
+
+.qeimat-loading {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.qeimat-error {
+  font-size: 0.875rem;
+  color: var(--sell);
+}

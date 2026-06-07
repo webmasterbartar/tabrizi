@@ -1,0 +1,155 @@
+<header id="app-header" class="w-full fixed top-0 z-50 md:sticky"
+        style="background-color:var(--header-bg); border-bottom:1px solid var(--header-border); box-shadow:var(--header-shadow, var(--card-shadow, 0 1px 4px rgba(0,0,0,.06)));">
+  <div class="max-w-lg md:max-w-6xl mx-auto px-4 md:px-0 h-14 md:h-16 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-1 shrink-0">
+      <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" class="header-icon-btn md:hidden" aria-label="منو">
+        <span id="mobile-menu-icon" class="material-symbols-outlined" style="font-size:1.3rem; color:var(--header-text);">menu</span>
+      </button>
+      <a href="asli.html" class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#C9A84C,#8A5E0A);">
+          <span class="material-symbols-outlined icon-fill text-white" style="font-size:.95rem;">diamond</span>
+        </div>
+        <span class="text-base font-bold tracking-tight font-headline" style="color:#C9A84C;">طلای تبریزی</span>
+      </a>
+    </div>
+    <nav class="hidden md:flex items-center gap-1 flex-1 justify-center" aria-label="ناوبری اصلی">
+      <button type="button" onclick="toggleMobileMenu()" class="header-nav-link flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium transition-all" style="color:var(--header-muted);">
+        <span class="material-symbols-outlined" style="font-size:1rem;">dashboard</span>
+        پیشخوان
+      </button>
+      <a href="asli.html" data-tabrizi-nav="home" class="header-nav-link flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium transition-all" style="color:var(--header-muted);">
+        <span class="material-symbols-outlined" style="font-size:1rem;">home</span>
+        خانه
+      </a>
+      <a href="qeimat.html" data-tabrizi-nav="prices" class="header-nav-link flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium transition-all" style="color:var(--header-muted);">
+        <span class="material-symbols-outlined" style="font-size:1rem;">bar_chart</span>
+        قیمت‌ها
+      </a>
+      <a href="kif.html" data-tabrizi-nav="wallet" class="header-nav-link flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium transition-all" style="color:var(--header-muted);">
+        <span class="material-symbols-outlined" style="font-size:1rem;">account_balance_wallet</span>
+        دارایی‌ها
+      </a>
+      <a href="dr.html" data-tabrizi-nav="orders" class="header-nav-link flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium transition-all" style="color:var(--header-muted);">
+        <span class="material-symbols-outlined" style="font-size:1rem;">receipt_long</span>
+        تراکنش‌ها
+      </a>
+    </nav>
+    <div class="flex items-center gap-1.5">
+      <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold leading-none" style="background:var(--header-chip-bg); border:1px solid var(--header-chip-border);">
+        <span id="live-dot" class="w-1.5 h-1.5 rounded-full shrink-0 animate-pulse" style="background:#2DC870;"></span>
+        <span style="color:var(--header-muted);">طلا ۲۴:</span>
+        <span class="flex flex-col items-end leading-tight">
+          <span id="live-price" style="color:#2DC870; direction:ltr; unicode-bidi:embed;">—</span>
+          <span id="live-price-mesghal" class="hidden text-[9px] font-normal" style="color:var(--header-muted);">— / مثقال</span>
+        </span>
+        <span id="live-arrow" class="material-symbols-outlined icon-fill" style="font-size:1rem; color:#2DC870; vertical-align:middle; line-height:1;">arrow_drop_up</span>
+      </div>
+      <button type="button" onclick="toggleTheme()" aria-label="تغییر تم" class="header-icon-btn">
+        <span id="theme-icon" class="material-symbols-outlined" style="font-size:1.2rem; color:var(--header-muted);">light_mode</span>
+      </button>
+      <a href="elanat.html" class="header-icon-btn relative" aria-label="اعلان‌ها">
+        <span class="material-symbols-outlined" style="font-size:1.2rem; color:var(--header-muted);">notifications</span>
+        <span class="absolute -top-0.5 -left-0.5 w-4 h-4 rounded-full text-[9px] font-bold flex items-center justify-center" style="background:#E04040; color:#fff;">۳</span>
+      </a>
+      <a href="admin.html" data-tabrizi-admin-only aria-label="پنل مدیریت"
+         class="hidden shrink-0 items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] md:text-xs font-bold transition-all hover:opacity-90"
+         style="background:rgba(201,168,76,.16); color:#C9A84C; border:1px solid rgba(201,168,76,.32);">
+        <span class="material-symbols-outlined icon-fill text-[17px]">admin_panel_settings</span>
+        <span class="hidden sm:inline max-w-[4.5rem] md:max-w-none truncate">پنل</span>
+      </a>
+      <a href="hesab.html" class="header-profile-btn flex items-center justify-center md:justify-start gap-2 rounded-full w-9 h-9 md:w-auto md:h-auto md:pl-1 md:pr-2.5 md:py-1 transition-all" style="border:1px solid var(--header-chip-border);">
+        <span class="material-symbols-outlined icon-fill md:hidden" style="font-size:1.25rem; color:var(--header-text);">person</span>
+        <span class="hidden md:block w-7 h-7 rounded-full overflow-hidden shrink-0" style="box-shadow:0 0 0 1.5px var(--header-chip-border);">
+          <img alt="" class="w-full h-full object-cover" width="28" height="28"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLuC35GlZx1W44hq4oSjGj3f-K-XfpsReFHAOoUpevPmbZO1RBHEStmCia3k1CpCc88MmS8_taKUONFRjfUAd2Cx5UTQyxsX6DPRsrAeaSqWYkcbe-F4PHrYtcP8QalvkCV7BVQTLdCGygyuAP10j5L8UlDoQy6I4ejDqLmyFBjrcgXECsXSm2lbqPioXX0GN1EKsudWuPhfIzQNsocKcs578BCw_wKeC_borrxUEAb8mAhfzRihxlcxwmw8HJH5jn4RGoyYMZ_w0"/>
+        </span>
+        <span id="header-user-name" class="hidden md:block text-xs font-semibold max-w-[7rem] truncate" style="color:var(--header-text);">کاربر</span>
+        <span class="material-symbols-outlined hidden md:block" style="font-size:.9rem; color:var(--header-muted);">expand_more</span>
+      </a>
+    </div>
+  </div>
+</header>
+<div id="mobile-menu" class="fixed inset-0 z-[70] pointer-events-none" aria-hidden="true">
+  <button type="button" onclick="toggleMobileMenu()" class="absolute inset-0 bg-black/0 backdrop-blur-0 transition-all duration-300" id="mobile-menu-backdrop" aria-label="بستن منو"></button>
+  <aside id="mobile-menu-panel" class="absolute top-0 right-0 h-full w-[312px] md:w-[360px] max-w-[86vw] translate-x-full transition-transform duration-300 ease-out overflow-y-auto"
+         style="background:var(--menu-bg); color:var(--menu-text); box-shadow:0 0 40px rgba(0,0,0,.18); border-left:1px solid var(--menu-panel-border); border-radius:0 0 0 1rem;">
+    <div class="p-5 pb-4 border-b" style="background:var(--menu-head-bg); border-color:var(--menu-divider);">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center overflow-hidden" style="background:var(--menu-avatar-bg); border:1px solid rgba(201,168,76,.45);">
+            <span class="material-symbols-outlined icon-fill" style="color:#C9A84C;">person</span>
+          </div>
+          <div>
+            <h2 id="menu-user-name" class="text-base font-bold" style="color:var(--menu-text);">کاربر</h2>
+            <p class="text-xs" style="color:var(--menu-muted);">کاربر طلای تبریزی</p>
+          </div>
+        </div>
+        <button type="button" onclick="toggleMobileMenu()" class="w-9 h-9 rounded-full flex items-center justify-center" style="background:var(--menu-close-bg); color:var(--menu-close-text);">
+          <span class="material-symbols-outlined" style="font-size:1.1rem;">close</span>
+        </button>
+      </div>
+      <div class="rounded-xl p-3 border" style="background:rgba(201,168,76,.08); border-color:rgba(201,168,76,.14);">
+        <div class="flex items-center justify-between text-xs" style="color:var(--menu-muted);">
+          <span>مانده طلا</span>
+          <span>ارزش دارایی</span>
+        </div>
+        <div class="flex items-center justify-between mt-2 font-label font-bold">
+          <span data-wallet-bind="gold" style="color:#C9A84C;">—</span>
+          <span data-wallet-bind="estimated" style="color:var(--menu-text);">—</span>
+        </div>
+      </div>
+    </div>
+    <nav class="py-2" aria-label="منوی موبایل">
+      <a href="asli.html" data-tabrizi-mobile-nav="home" class="mobile-offcanvas-link flex items-center justify-between px-5 h-12 border-r-4 border-transparent">
+        <div class="flex items-center gap-3"><span class="material-symbols-outlined">dashboard</span><span>پیشخوان</span></div>
+      </a>
+      <a href="qeimat.html" data-tabrizi-mobile-nav="prices" class="mobile-offcanvas-link flex items-center justify-between px-5 h-12 border-r-4 border-transparent">
+        <div class="flex items-center gap-3"><span class="material-symbols-outlined">monitoring</span><span>قیمت‌ها</span></div>
+      </a>
+      <button type="button" onclick="toggleMobileMenu(); if(typeof openBuyModal==='function')openBuyModal({ product: 'طلای ۱۸ عیار', unit: '۱ گرم', price: document.getElementById('live-price')?document.getElementById('live-price').textContent:'' })" class="mobile-offcanvas-link w-full flex items-center justify-between px-5 h-12 border-r-4 border-transparent text-right">
+        <div class="flex items-center gap-3"><span class="material-symbols-outlined">payments</span><span>خرید طلا</span></div>
+      </button>
+      <button type="button" onclick="toggleMobileMenu(); if(typeof openSellModal==='function')openSellModal({ product: 'طلای ۱۸ عیار', unit: '۱ گرم', price: document.getElementById('live-price')?document.getElementById('live-price').textContent:'' })" class="mobile-offcanvas-link w-full flex items-center justify-between px-5 h-12 border-r-4 border-transparent text-right">
+        <div class="flex items-center gap-3"><span class="material-symbols-outlined">sell</span><span>فروش طلا</span></div>
+      </button>
+      <a href="dr.html" data-tabrizi-mobile-nav="orders" class="mobile-offcanvas-link flex items-center justify-between px-5 h-12 border-r-4 border-transparent">
+        <div class="flex items-center gap-3"><span class="material-symbols-outlined">receipt_long</span><span>درخواست‌ها</span></div>
+        <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold" style="background:rgba(201,168,76,.16); color:#C9A84C;">۳</span>
+      </a>
+      <a href="kif.html" data-tabrizi-mobile-nav="wallet" class="mobile-offcanvas-link flex items-center justify-between px-5 h-12 border-r-4 border-transparent">
+        <div class="flex items-center gap-3"><span class="material-symbols-outlined">account_balance_wallet</span><span>کیف پول</span></div>
+      </a>
+      <a href="havaleha.html" data-tabrizi-mobile-nav="transfers" class="mobile-offcanvas-link flex items-center justify-between px-5 h-12 border-r-4 border-transparent">
+        <div class="flex items-center gap-3"><span class="material-symbols-outlined">swap_horiz</span><span>حواله‌ها</span></div>
+      </a>
+      <div class="px-5 py-4">
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold" style="color:var(--menu-muted);">اپلیکیشن‌های بانکی</span>
+          <div class="h-px flex-1" style="background:var(--menu-divider);"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 mt-3">
+          <a href="https://bmi.ir" target="_blank" rel="noopener noreferrer" class="mobile-menu-bank-link rounded-2xl p-3 flex items-center gap-2 text-xs font-bold transition active:scale-[.98]"><span class="material-symbols-outlined text-[18px]" style="color:#C9A84C;">account_balance</span>بانک ملی</a>
+          <a href="https://bankmellat.ir" target="_blank" rel="noopener noreferrer" class="mobile-menu-bank-link rounded-2xl p-3 flex items-center gap-2 text-xs font-bold transition active:scale-[.98]"><span class="material-symbols-outlined text-[18px]" style="color:#C9A84C;">account_balance</span>بانک ملت</a>
+          <a href="https://bki.ir" target="_blank" rel="noopener noreferrer" class="mobile-menu-bank-link rounded-2xl p-3 flex items-center gap-2 text-xs font-bold transition active:scale-[.98]"><span class="material-symbols-outlined text-[18px]" style="color:#C9A84C;">account_balance</span>کشاورزی</a>
+          <a href="https://sb24.ir" target="_blank" rel="noopener noreferrer" class="mobile-menu-bank-link rounded-2xl p-3 flex items-center gap-2 text-xs font-bold transition active:scale-[.98]"><span class="material-symbols-outlined text-[18px]" style="color:#C9A84C;">account_balance</span>سامان</a>
+        </div>
+      </div>
+      <div class="px-5 py-4">
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold" style="color:var(--menu-muted);">حساب کاربری</span>
+          <div class="h-px flex-1" style="background:var(--menu-divider);"></div>
+        </div>
+      </div>
+      <a href="admin.html" data-tabrizi-admin-only class="hidden mobile-offcanvas-link flex items-center justify-between px-5 h-12 border-r-4 border-transparent" style="background:rgba(201,168,76,.08);">
+        <div class="flex items-center gap-3"><span class="material-symbols-outlined icon-fill" style="color:#C9A84C;">admin_panel_settings</span><span class="font-bold" style="color:#C9A84C;">پنل مدیریت</span></div>
+        <span class="material-symbols-outlined text-[18px]" style="color:#C9A84C;">chevron_left</span>
+      </a>
+      <a href="hesab.html" data-tabrizi-mobile-nav="account" class="mobile-offcanvas-link flex items-center justify-between px-5 h-12 border-r-4 border-transparent">
+        <div class="flex items-center gap-3"><span class="material-symbols-outlined">settings</span><span>تنظیمات</span></div>
+      </a>
+      <a href="vorod.html" class="mobile-offcanvas-link flex items-center justify-between px-5 h-12 border-r-4 border-transparent">
+        <div class="flex items-center gap-3"><span class="material-symbols-outlined">logout</span><span>خروج</span></div>
+      </a>
+    </nav>
+  </aside>
+</div>

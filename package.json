@@ -1,0 +1,15 @@
+{
+  "name": "tala",
+  "private": true,
+  "description": "طلای تبریزی — اسکریپت‌های ریشه پروژه",
+  "scripts": {
+    "db:migrate": "npm run prisma:migrate:deploy --prefix platform/backend",
+    "db:migrate:dev": "npm run prisma:migrate --prefix platform/backend",
+    "db:seed": "npm run prisma:seed --prefix platform/backend",
+    "backend:dev": "npm run start:dev --prefix platform/backend",
+    "frontend:dev": "npm run dev --prefix platform/frontend",
+    "prisma:migrate:deploy": "npm run prisma:migrate:deploy --prefix platform/backend",
+    "prisma:migrate": "npm run prisma:migrate --prefix platform/backend",
+    "fonts:download": "powershell -ExecutionPolicy Bypass -File platform/scripts/download-fonts.ps1"
+  }
+}

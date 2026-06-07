@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script>(function(){var s=localStorage.getItem('theme');if(s==='dark')document.documentElement.classList.add('dark');else document.documentElement.classList.remove('dark');})();</script>
+<link rel="preload" href="./font/material-symbols-v39-latin-regular.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high"/>
+<link rel="stylesheet" href="./assets/tabrizi-icons.css"/>
+<link rel="stylesheet" href="./assets/site-chrome.css"/>
+<title>اعلانات - طلای تبریزی</title>
+<script src="./assets/tailwind-cdn.js"></script>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: { fontFamily: { body: ["YekanBakhFaNum", "system-ui", "sans-serif"], headline: ["YekanBakhFaNum", "system-ui", "sans-serif"], label: ["YekanBakhFaNum", "system-ui", "sans-serif"] } } }
+}
+</script>
+<style>
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:100; font-display:swap; src:url("./font/YekanBakhFaNum-Thin.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:300; font-display:swap; src:url("./font/YekanBakhFaNum-Light.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:400; font-display:swap; src:url("./font/YekanBakhFaNum-Regular.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:600; font-display:swap; src:url("./font/YekanBakhFaNum-SemiBold.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:700; font-display:swap; src:url("./font/YekanBakhFaNum-Bold.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:800; font-display:swap; src:url("./font/YekanBakhFaNum-ExtraBold.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:900; font-display:swap; src:url("./font/YekanBakhFaNum-Black.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:950; font-display:swap; src:url("./font/YekanBakhFaNum-ExtraBlack.woff2") format("woff2"); }
+  :root {
+    color-scheme: light;
+    --bg:#f7f7f7; --surface:#ffffff; --surface-low:#f3f3f3; --surface-high:#eeeeee;
+    --text:#111111; --text-muted:rgba(17,17,17,.62); --border:rgba(0,0,0,.08);
+    --primary:#C9A84C; --buy:#1A7843; --sell:#AA1E1E; --info:#2563eb;
+    --header-bg:#ffffff; --header-border:rgba(0,0,0,.08); --header-shadow:0 1px 8px rgba(0,0,0,.06);
+    --header-text:#111111; --header-muted:rgba(17,17,17,.72); --header-hover:rgba(0,0,0,.06); --card-shadow:0 16px 45px rgba(0,0,0,.055);
+    --menu-bg:#ffffff; --menu-text:#111111; --menu-muted:rgba(17,17,17,.58); --menu-divider:rgba(0,0,0,.08); --menu-head-bg:#f7f7f7; --menu-panel-border:rgba(0,0,0,.08); --menu-avatar-bg:#ffffff; --menu-close-bg:rgba(0,0,0,.06); --menu-close-text:#111111;
+    --shared-footer-bg:#ffffff; --shared-footer-border:rgba(0,0,0,.08); --shared-footer-muted:rgba(17,17,17,.58); --shared-footer-active-bg:#C9A84C; --shared-footer-active-text:#111111; --shared-footer-hover:rgba(0,0,0,.05); --shared-footer-shadow:0 14px 34px rgba(0,0,0,.10);
+  }
+  html.dark {
+    color-scheme: dark;
+    --bg:#0F0F0F; --surface:#1A1A1A; --surface-low:#161616; --surface-high:#252525;
+    --text:#F0EDE6; --text-muted:#A89E8C; --border:rgba(255,255,255,.08);
+    --primary:#C9A84C; --buy:#2DC870; --sell:#E04040; --info:#60a5fa;
+    --header-bg:rgba(15,15,15,.92); --header-border:rgba(255,255,255,.07); --header-shadow:0 2px 20px rgba(0,0,0,.35);
+    --header-text:#ffffff; --header-muted:rgba(255,255,255,.56); --header-hover:rgba(255,255,255,.08); --card-shadow:0 18px 50px rgba(0,0,0,.22);
+    --menu-bg:#131313; --menu-text:#F0EDE6; --menu-muted:rgba(255,255,255,.58); --menu-divider:rgba(255,255,255,.08); --menu-head-bg:#171717; --menu-panel-border:rgba(201,168,76,.14); --menu-avatar-bg:#202020; --menu-close-bg:rgba(255,255,255,.08); --menu-close-text:#ffffff;
+    --shared-footer-bg:#161616; --shared-footer-border:rgba(201,168,76,.14); --shared-footer-muted:rgba(240,237,230,.62); --shared-footer-hover:rgba(201,168,76,.10); --shared-footer-shadow:0 14px 36px rgba(0,0,0,.46);
+  }
+  body { min-height:max(884px,100dvh); background:var(--bg); color:var(--text); font-family:"YekanBakhFaNum",system-ui,sans-serif; }
+  .notification-card { background:var(--surface); border:1px solid var(--border); box-shadow:var(--card-shadow); }
+  .notification-soft { background:var(--surface-low); border:1px solid var(--border); }
+  .header-nav-link:hover:not(.active), .header-icon-btn:hover { background:var(--header-hover); color:var(--header-text)!important; }
+  .header-icon-btn { display:flex; align-items:center; justify-content:center; width:2.25rem; height:2.25rem; border-radius:9999px; transition:background .15s; }
+  .mobile-offcanvas-link { color:var(--menu-muted); transition:color .18s; }
+  .mobile-offcanvas-link:hover { color:var(--primary); }
+  #mobile-menu.open { pointer-events:auto; }
+  #mobile-menu.open #mobile-menu-backdrop { background:rgba(0,0,0,.62); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+  #mobile-menu.open #mobile-menu-panel { transform:translateX(0); }
+  .notification-filter.active { background:var(--primary)!important; color:#111111!important; border-color:transparent!important; }
+  .notification-item.is-read { opacity:.66; }
+  .notification-modal { opacity:0; pointer-events:none; transition:opacity .22s ease; }
+  .notification-modal.open { opacity:1; pointer-events:auto; }
+  .notification-modal-panel { background:var(--surface); color:var(--text); border-color:var(--border); transform:translateY(24px); transition:transform .25s ease; }
+  .notification-modal.open .notification-modal-panel { transform:translateY(0); }
+  .page-skeleton { position:fixed; inset:0; z-index:100; background:var(--bg); transition:opacity .28s ease,visibility .28s ease; }
+  .page-skeleton.is-hidden { opacity:0; visibility:hidden; pointer-events:none; }
+  .sk-block,.sk-line { background:linear-gradient(90deg,var(--surface-low),var(--surface-high),var(--surface-low)); background-size:220% 100%; animation:skeleton-shimmer 1.25s ease-in-out infinite; }
+  .sk-block { border:1px solid var(--border); box-shadow:var(--card-shadow); } .sk-line { height:.75rem; border-radius:9999px; }
+  @keyframes skeleton-shimmer { 0%{background-position:120% 0} 100%{background-position:-120% 0} }
+  .hide-scroll::-webkit-scrollbar { display:none; }
+  .hide-scroll { -ms-overflow-style:none; scrollbar-width:none; }
+</style>
+</head>
+<body class="pb-24 md:pb-0 font-body selection:bg-primary/30" data-tabrizi-page="announcements">
+<div id="page-skeleton" class="page-skeleton" aria-hidden="true">
+  <div class="max-w-lg md:max-w-6xl mx-auto px-4 md:px-0 pt-20 md:pt-8 pb-28">
+    <section class="sk-block rounded-[28px] h-44 mb-4"></section>
+    <section class="grid md:grid-cols-4 gap-3 mb-4"><div class="sk-block rounded-[24px] h-20"></div><div class="sk-block rounded-[24px] h-20"></div><div class="sk-block rounded-[24px] h-20"></div><div class="sk-block rounded-[24px] h-20"></div></section>
+    <section class="space-y-3"><div class="sk-block rounded-[24px] h-28"></div><div class="sk-block rounded-[24px] h-28"></div><div class="sk-block rounded-[24px] h-28"></div><div class="sk-block rounded-[24px] h-28"></div></section>
+  </div>
+</div>
+<script>
+  (function(){var s=document.getElementById('page-skeleton');function h(){if(s)s.classList.add('is-hidden')}if(document.readyState==='complete'||document.readyState==='interactive'){setTimeout(h,450)}else{document.addEventListener('DOMContentLoaded',function(){setTimeout(h,450)},{once:true});window.addEventListener('load',h,{once:true})}setTimeout(h,1600)})();
+</script>
+<div id="tabrizi-chrome-mount"></div>
+
+<main class="max-w-lg md:max-w-6xl mx-auto px-4 md:px-0 pt-20 md:pt-8 pb-8">
+  <section class="notification-card rounded-[28px] p-5 md:p-7 relative overflow-hidden">
+    <div class="absolute -left-12 -top-12 w-44 h-44 rounded-full blur-3xl opacity-20" style="background:var(--primary);"></div>
+    <div class="relative flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 h-8 rounded-full text-xs font-bold mb-3" style="background:rgba(201,168,76,.14); color:var(--primary);"><span class="material-symbols-outlined icon-fill text-[17px]">notifications</span>مرکز اعلانات</div>
+        <h1 class="text-3xl md:text-5xl font-black tracking-tight" style="color:var(--text);">همه اعلانات حساب</h1>
+        <p class="text-sm mt-2 leading-7" style="color:var(--text-muted);">پیام‌های عمومی سایت، وضعیت سفارش‌ها و تراکنش‌های کیف در یک نما.</p>
+      </div>
+      <button type="button" onclick="markAllRead()" class="h-12 px-5 rounded-2xl font-black transition active:scale-[.98]" style="background:var(--primary); color:#111111;">همه خوانده شد</button>
+    </div>
+  </section>
+  <section id="elanat-guest-hint" class="notification-soft rounded-2xl p-4 mt-4 hidden">
+    <p class="text-sm leading-7" style="color:var(--text-muted);">برای دیدن اعلان‌های مربوط به <strong style="color:var(--text);">سفارش‌ها و کیف پول</strong>، <a href="vorod.html?next=elanat.html" class="font-bold underline" style="color:var(--primary);">وارد حساب شوید</a>. پیام‌های عمومی برای همه نمایش داده می‌شود.</p>
+  </section>
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
+    <div class="notification-card rounded-2xl p-4"><div class="text-xs" style="color:var(--text-muted);">خوانده‌نشده</div><b id="unread-stat" class="text-2xl mt-1 block">۰</b></div>
+    <div class="notification-card rounded-2xl p-4"><div class="text-xs" style="color:var(--text-muted);">سفارش‌ها</div><b id="stat-order-count" class="text-2xl mt-1 block">۰</b></div>
+    <div class="notification-card rounded-2xl p-4"><div class="text-xs" style="color:var(--text-muted);">کیف پول</div><b id="stat-wallet-count" class="text-2xl mt-1 block">۰</b></div>
+    <div class="notification-card rounded-2xl p-4"><div class="text-xs" style="color:var(--text-muted);">پیام عمومی</div><b id="stat-announce-count" class="text-2xl mt-1 block">۰</b></div>
+  </section>
+  <section class="notification-card rounded-[24px] p-4 mt-4">
+    <div class="grid md:grid-cols-[1fr_auto] gap-3">
+      <label class="relative block"><span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[19px]" style="color:var(--text-muted);">search</span><input id="notification-search" class="w-full h-11 rounded-2xl pr-10 pl-4 text-sm font-bold outline-none" style="background:var(--surface-low); color:var(--text); border:1px solid var(--border);" type="search" placeholder="جستجوی اعلان‌ها..." autocomplete="off"></label>
+      <div class="flex items-center gap-2 overflow-x-auto hide-scroll">
+        <button type="button" data-filter="all" class="notification-filter active shrink-0 h-11 px-4 rounded-2xl text-sm font-bold" style="background:var(--surface-low); color:var(--text-muted); border:1px solid var(--border);">همه</button>
+        <button type="button" data-filter="unread" class="notification-filter shrink-0 h-11 px-4 rounded-2xl text-sm font-bold" style="background:var(--surface-low); color:var(--text-muted); border:1px solid var(--border);">خوانده‌نشده</button>
+        <button type="button" data-filter="order" class="notification-filter shrink-0 h-11 px-4 rounded-2xl text-sm font-bold" style="background:var(--surface-low); color:var(--text-muted); border:1px solid var(--border);">سفارش</button>
+        <button type="button" data-filter="wallet" class="notification-filter shrink-0 h-11 px-4 rounded-2xl text-sm font-bold" style="background:var(--surface-low); color:var(--text-muted); border:1px solid var(--border);">کیف پول</button>
+        <button type="button" data-filter="announcement" class="notification-filter shrink-0 h-11 px-4 rounded-2xl text-sm font-bold" style="background:var(--surface-low); color:var(--text-muted); border:1px solid var(--border);">عمومی</button>
+      </div>
+    </div>
+  </section>
+  <section id="elanat-load-error" class="notification-card rounded-[24px] p-6 mt-4 hidden text-center">
+    <span class="material-symbols-outlined text-4xl" style="color:var(--text-muted);">cloud_off</span>
+    <h2 class="font-black mt-2">اعلانی برای نمایش نیست</h2>
+    <p id="elanat-load-error-desc" class="text-sm mt-1" style="color:var(--text-muted);">هنوز اعلان فعالی از طرف مدیریت ثبت نشده یا داده‌ای دریافت نشد.</p>
+  </section>
+  <section id="notification-list" class="space-y-3 mt-4"></section>
+  <section id="notification-empty" class="notification-card rounded-[24px] p-8 text-center mt-4 hidden"><span class="material-symbols-outlined text-4xl" style="color:var(--text-muted);">notifications_off</span><h2 class="font-black mt-3">اعلانی پیدا نشد</h2><p class="text-sm mt-1" style="color:var(--text-muted);">فیلتر یا عبارت جستجو را تغییر دهید.</p></section>
+</main>
+<div id="notification-modal" class="notification-modal fixed inset-0 z-[90] flex items-end md:items-center justify-center px-4 md:px-8">
+  <button type="button" onclick="closeNotificationModal()" class="absolute inset-0 bg-black/55 backdrop-blur-sm" aria-label="بستن"></button>
+  <section class="notification-modal-panel relative w-full max-w-lg rounded-t-[30px] md:rounded-[30px] border p-5 md:p-6 shadow-2xl">
+    <div class="flex items-start justify-between gap-4 mb-5"><div><h3 id="notification-modal-title" class="text-xl font-black">جزئیات اعلان</h3><p id="notification-modal-time" class="text-xs mt-1" style="color:var(--text-muted);"></p></div><button type="button" onclick="closeNotificationModal()" class="w-10 h-10 rounded-full flex items-center justify-center" style="background:var(--surface-low); color:var(--text);"><span class="material-symbols-outlined">close</span></button></div>
+    <p id="notification-modal-desc" class="text-sm leading-8" style="color:var(--text-muted);"></p>
+    <a id="notification-modal-action" href="dr.html" class="w-full h-12 rounded-2xl mt-5 font-black flex items-center justify-center" style="background:var(--primary); color:#111111;">پیگیری درخواست‌ها</a>
+  </section>
+</div>
+<nav data-shared-footer-nav class="fixed bottom-0 left-0 right-0 z-50 md:hidden px-5 pb-4 pointer-events-none">
+  <div class="mx-auto max-w-[360px] h-14 rounded-full flex items-center justify-between gap-1 px-2 pointer-events-auto" style="background:var(--shared-footer-bg); border:1px solid var(--shared-footer-border); box-shadow:var(--shared-footer-shadow);">
+    <a href="asli.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="خانه"><span class="material-symbols-outlined" style="font-size:1.35rem;">home</span></a>
+    <a href="qeimat.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="قیمت‌ها"><span class="material-symbols-outlined" style="font-size:1.35rem;">paid</span></a>
+    <a href="kif.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="دارایی‌ها"><span class="material-symbols-outlined" style="font-size:1.35rem;">account_balance_wallet</span></a>
+    <a href="dr.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="درخواست‌ها"><span class="material-symbols-outlined" style="font-size:1.35rem;">receipt_long</span></a>
+    <a href="hesab.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="حساب"><span class="material-symbols-outlined" style="font-size:1.35rem;">account_circle</span></a>
+  </div>
+</nav>
+<script src="./assets/tabrizi-api.js"></script>
+<script src="./assets/tabrizi-site-chrome.js"></script>
+<script src="./assets/elanat-page.js"></script>
+<script src="./assets/buy-modal.js"></script>
+</body></html>

@@ -1,0 +1,423 @@
+/* پنل مدیر — چیدمان ساده‌تر موبایل و دسکتاپ */
+
+.admin-shell {
+  --admin-nav-h: 3.75rem;
+  --admin-bottom-h: 4.25rem;
+  min-height: 100dvh;
+  align-items: stretch;
+}
+
+body.admin-body {
+  min-height: 100dvh;
+}
+
+@media (max-width: 1023px) {
+  .admin-main-scroll {
+    padding-bottom: calc(var(--admin-bottom-h) + 1rem);
+  }
+}
+
+/* ── سایدبار موبایل ── */
+#admin-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 70;
+  width: min(18rem, 88vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.22s ease;
+  display: flex;
+  flex-direction: column;
+}
+#admin-sidebar.open { transform: translateX(0); }
+#admin-sidebar #admin-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+#admin-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: var(--a-backdrop);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+#admin-sidebar-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (min-width: 1024px) {
+  #admin-sidebar {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    transform: none;
+    width: 16rem;
+    flex-shrink: 0;
+    height: auto;
+    min-height: 100dvh;
+    max-height: none;
+    overflow-y: auto;
+  }
+  #admin-sidebar-backdrop { display: none !important; }
+}
+@media (max-width: 1023px) {
+  .admin-shell > main { width: 100%; }
+}
+
+/* ── ناوبری پایین موبایل ── */
+#admin-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 55;
+  height: var(--admin-bottom-h);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  background: var(--a-bottom-nav-bg);
+  border-top: 1px solid var(--a-border);
+  backdrop-filter: blur(10px);
+}
+.admin-bottom-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0.35rem 0.25rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--a-muted);
+  border: none;
+  background: transparent;
+  transition: color 0.15s;
+}
+.admin-bottom-btn .material-symbols-outlined { font-size: 1.35rem; }
+.admin-bottom-btn.active { color: var(--a-primary); }
+.admin-bottom-badge {
+  position: absolute;
+  top: 0.15rem;
+  left: 50%;
+  margin-left: 0.65rem;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: var(--a-primary);
+  color: #111;
+  font-size: 0.6rem;
+  font-weight: 800;
+  line-height: 1.1rem;
+  text-align: center;
+}
+
+/* ── منوی «بیشتر» ── */
+#admin-more-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+#admin-more-sheet.open { display: flex; }
+#admin-more-sheet .sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+#admin-more-sheet .sheet-panel {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: var(--a-sheet-bg);
+  border-radius: 1.25rem 1.25rem 0 0;
+  border: 1px solid var(--a-border);
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+}
+.admin-more-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: right;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  color: var(--a-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+/* ── بنر اولویت عملیات ── */
+.admin-queue-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+}
+
+/* ── آمار فشرده ── */
+.admin-stats-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.admin-stat-chip {
+  flex: 1 1 auto;
+  min-width: calc(50% - 0.25rem);
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.65rem;
+  background: var(--a-surface-container);
+  border: 1px solid var(--a-border);
+  font-size: 0.7rem;
+  color: var(--a-muted);
+}
+.admin-stat-chip b {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--a-text);
+  margin-top: 0.15rem;
+}
+.admin-stat-chip--primary b { color: var(--a-primary); }
+
+/* ── تب‌های اسکرول ── */
+.admin-tabs-scroll {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.admin-tabs-scroll::-webkit-scrollbar { display: none; }
+
+.ops-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.ops-tab-badge {
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1.1rem;
+  text-align: center;
+  background: var(--a-primary);
+  color: #111;
+}
+.ops-wallet-hint {
+  border: 1px solid color-mix(in srgb, var(--a-primary) 35%, var(--a-border));
+  background: color-mix(in srgb, var(--a-primary) 8%, var(--a-surface-container));
+}
+.admin-stat-chip--click {
+  cursor: pointer;
+  text-align: right;
+  transition: border-color 0.15s, background 0.15s;
+}
+.admin-stat-chip--click:hover {
+  border-color: var(--a-primary);
+  background: color-mix(in srgb, var(--a-primary) 6%, var(--a-surface-container));
+}
+
+/* ── فیلتر تاشو ── */
+.admin-filters {
+  border: 1px solid var(--a-border);
+  border-radius: 0.85rem;
+  background: var(--a-surface-container);
+  overflow: hidden;
+}
+.admin-filters-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--a-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.admin-filters-summary::-webkit-details-marker { display: none; }
+.admin-filters-summary::after {
+  content: 'expand_more';
+  font-family: 'Material Symbols Outlined';
+  font-size: 1.25rem;
+  color: var(--a-muted);
+  transition: transform 0.2s;
+}
+.admin-filters[open] .admin-filters-summary::after { transform: rotate(180deg); }
+.admin-filters-body {
+  padding: 0 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+@media (min-width: 1024px) {
+  .admin-filters { border: none; background: transparent; }
+  .admin-filters-summary { display: none; }
+  .admin-filters-body {
+    padding: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+/* ── داشبورد ساده ── */
+.admin-dash-hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+@media (min-width: 768px) {
+  .admin-dash-hero {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+  }
+}
+.admin-dash-stat {
+  padding: 0.75rem 0.65rem;
+  border-radius: 0.85rem;
+  background: var(--a-surface-container);
+  border: 1px solid var(--a-border);
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .admin-dash-stat { padding: 1rem; border-radius: 1rem; }
+}
+.admin-dash-stat .value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-top: 0.2rem;
+  line-height: 1.2;
+}
+@media (min-width: 768px) {
+  .admin-dash-stat .value { font-size: 1.65rem; margin-top: 0.25rem; }
+}
+.admin-dash-stat--accent .value { color: var(--a-primary); }
+.admin-quick-actions {
+  display: grid;
+  gap: 0.5rem;
+}
+@media (min-width: 640px) {
+  .admin-quick-actions { grid-template-columns: repeat(2, 1fr); }
+}
+.admin-quick-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--a-border);
+  background: var(--a-surface-high);
+  text-align: right;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--a-text);
+  transition: border-color 0.15s, transform 0.15s;
+}
+.admin-quick-btn:hover {
+  border-color: rgba(230, 195, 100, 0.45);
+  transform: translateY(-1px);
+}
+.admin-details-block > summary {
+  padding: 0.85rem 1rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--a-muted);
+}
+.admin-details-block > summary::-webkit-details-marker { display: none; }
+.admin-details-block .inner { padding: 0 1rem 1rem; }
+
+/* ── جدول کارت‌مانند موبایل ── */
+@media (max-width: 767px) {
+  .admin-table--cards thead { display: none; }
+  .admin-table--cards tbody tr {
+    display: block;
+    margin-bottom: 0.65rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--a-border) !important;
+    border-radius: 0.85rem;
+    background: var(--a-surface-container);
+  }
+  .admin-table--cards tbody tr:hover { background: var(--a-surface-high) !important; }
+  .admin-table--cards tbody td {
+    display: grid;
+    grid-template-columns: minmax(4.5rem, 34%) 1fr;
+    align-items: start;
+    gap: 0.35rem 0.65rem;
+    padding: 0.35rem 0 !important;
+    border: none !important;
+  }
+  .admin-table--cards tbody td::before {
+    content: attr(data-label);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--a-muted);
+  }
+  .admin-table--cards tbody td[data-label='']::before,
+  .admin-table--cards tbody td:not([data-label])::before { display: none; }
+  .admin-table--cards tbody td.ops-cell-actions {
+    grid-template-columns: 1fr;
+    margin-top: 0.5rem;
+    padding-top: 0.65rem !important;
+    border-top: 1px solid var(--a-border-soft) !important;
+  }
+  .admin-table--cards tbody td.ops-cell-actions::before { display: none; }
+  .admin-table--cards tbody td.ops-cell-actions > * {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
+
+/* ── دراور جزئیات ── */
+@media (max-width: 767px) {
+  .ops-drawer-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 1.25rem 0 0 0;
+    margin-top: auto;
+    height: min(92dvh, 100%) !important;
+    align-self: flex-end;
+  }
+  .ops-drawer.open { align-items: flex-end; }
+}
+
+/* کاربران — لیست تمام‌عرض موبایل */
+@media (max-width: 1023px) {
+  #panel-users .users-layout {
+    grid-template-columns: 1fr !important;
+  }
+  #user-detail.user-detail--drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 68;
+    margin: 0;
+    border-radius: 0;
+    max-height: 100%;
+    overflow-y: auto;
+  }
+  #user-detail-close-bar { display: flex !important; }
+}
+
+/* محصول — فرم تاشو */
+#product-form-wrap:not([open]) #product-form { display: none; }

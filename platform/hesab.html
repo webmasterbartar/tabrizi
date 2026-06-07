@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script>(function(){var s=localStorage.getItem('theme');if(s==='dark')document.documentElement.classList.add('dark');else document.documentElement.classList.remove('dark');})();</script>
+<link rel="preload" href="./font/material-symbols-v39-latin-regular.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high"/>
+<link rel="stylesheet" href="./assets/tabrizi-icons.css"/>
+<link rel="stylesheet" href="./assets/site-chrome.css"/>
+<title>حساب کاربری - طلای تبریزی</title>
+<script src="./assets/tailwind-cdn.js"></script>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: { fontFamily: { body: ["YekanBakhFaNum", "system-ui", "sans-serif"], headline: ["YekanBakhFaNum", "system-ui", "sans-serif"], label: ["YekanBakhFaNum", "system-ui", "sans-serif"] } } }
+}
+</script>
+<style>
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:100; font-display:swap; src:url("./font/YekanBakhFaNum-Thin.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:300; font-display:swap; src:url("./font/YekanBakhFaNum-Light.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:400; font-display:swap; src:url("./font/YekanBakhFaNum-Regular.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:600; font-display:swap; src:url("./font/YekanBakhFaNum-SemiBold.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:700; font-display:swap; src:url("./font/YekanBakhFaNum-Bold.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:800; font-display:swap; src:url("./font/YekanBakhFaNum-ExtraBold.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:900; font-display:swap; src:url("./font/YekanBakhFaNum-Black.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:950; font-display:swap; src:url("./font/YekanBakhFaNum-ExtraBlack.woff2") format("woff2"); }
+  :root {
+    color-scheme: light;
+    --bg:#f7f7f7; --surface:#ffffff; --surface-low:#f3f3f3; --surface-high:#eeeeee;
+    --text:#111111; --text-muted:rgba(17,17,17,.62); --border:rgba(0,0,0,.08);
+    --primary:#C9A84C; --buy:#1A7843; --sell:#AA1E1E;
+    --header-bg:#ffffff; --header-border:rgba(0,0,0,.08); --header-shadow:0 1px 8px rgba(0,0,0,.06);
+    --header-text:#111111; --header-muted:rgba(17,17,17,.72); --header-hover:rgba(0,0,0,.06); --card-shadow:0 16px 45px rgba(0,0,0,.055);
+    --menu-bg:#ffffff; --menu-text:#111111; --menu-muted:rgba(17,17,17,.58); --menu-divider:rgba(0,0,0,.08); --menu-head-bg:#f7f7f7; --menu-panel-border:rgba(0,0,0,.08); --menu-avatar-bg:#ffffff; --menu-close-bg:rgba(0,0,0,.06); --menu-close-text:#111111;
+    --shared-footer-bg:#ffffff; --shared-footer-border:rgba(0,0,0,.08); --shared-footer-muted:rgba(17,17,17,.58); --shared-footer-active-bg:#C9A84C; --shared-footer-active-text:#111111; --shared-footer-hover:rgba(0,0,0,.05); --shared-footer-shadow:0 14px 34px rgba(0,0,0,.10);
+  }
+  html.dark {
+    color-scheme: dark;
+    --bg:#0F0F0F; --surface:#1A1A1A; --surface-low:#161616; --surface-high:#252525;
+    --text:#F0EDE6; --text-muted:#A89E8C; --border:rgba(255,255,255,.08);
+    --primary:#C9A84C; --buy:#2DC870; --sell:#E04040;
+    --header-bg:rgba(15,15,15,.92); --header-border:rgba(255,255,255,.07); --header-shadow:0 2px 20px rgba(0,0,0,.35);
+    --header-text:#ffffff; --header-muted:rgba(255,255,255,.56); --header-hover:rgba(255,255,255,.08); --card-shadow:0 18px 50px rgba(0,0,0,.22);
+    --menu-bg:#131313; --menu-text:#F0EDE6; --menu-muted:rgba(255,255,255,.58); --menu-divider:rgba(255,255,255,.08); --menu-head-bg:#171717; --menu-panel-border:rgba(201,168,76,.14); --menu-avatar-bg:#202020; --menu-close-bg:rgba(255,255,255,.08); --menu-close-text:#ffffff;
+    --shared-footer-bg:#161616; --shared-footer-border:rgba(201,168,76,.14); --shared-footer-muted:rgba(240,237,230,.62); --shared-footer-hover:rgba(201,168,76,.10); --shared-footer-shadow:0 14px 36px rgba(0,0,0,.46);
+  }
+  body { min-height:max(884px,100dvh); background:var(--bg); color:var(--text); font-family:"YekanBakhFaNum",system-ui,sans-serif; }
+  .account-card { background:var(--surface); border:1px solid var(--border); box-shadow:var(--card-shadow); }
+  .account-soft { background:var(--surface-low); border:1px solid var(--border); }
+  .header-nav-link:hover:not(.active), .header-icon-btn:hover { background:var(--header-hover); color:var(--header-text)!important; }
+  .header-icon-btn { display:flex; align-items:center; justify-content:center; width:2.25rem; height:2.25rem; border-radius:9999px; transition:background .15s; }
+  .mobile-offcanvas-link { color:var(--menu-muted); transition:color .18s; }
+  .mobile-offcanvas-link:hover { color:var(--primary); }
+  #mobile-menu.open { pointer-events:auto; }
+  #mobile-menu.open #mobile-menu-backdrop { background:rgba(0,0,0,.62); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+  #mobile-menu.open #mobile-menu-panel { transform:translateX(0); }
+  .account-modal { opacity:0; pointer-events:none; transition:opacity .22s ease; }
+  .account-modal.open { opacity:1; pointer-events:auto; }
+  .account-modal-panel { background:var(--surface); color:var(--text); border-color:var(--border); transform:translateY(24px); transition:transform .25s ease; }
+  .account-modal.open .account-modal-panel { transform:translateY(0); }
+  .account-input { width:100%; border-radius:1rem; border:1px solid var(--border); background:var(--surface-low); color:var(--text); padding:.9rem 1rem; font-weight:800; outline:none; }
+  .account-input:focus { border-color:color-mix(in srgb,var(--primary) 55%,transparent); box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 13%,transparent); }
+  .page-skeleton { position:fixed; inset:0; z-index:100; background:var(--bg); transition:opacity .28s ease,visibility .28s ease; }
+  .page-skeleton.is-hidden { opacity:0; visibility:hidden; pointer-events:none; }
+  .sk-block,.sk-line,.sk-pill,.sk-circle { position:relative; overflow:hidden; background:linear-gradient(90deg,var(--surface-low),var(--surface-high),var(--surface-low)); background-size:220% 100%; animation:skeleton-shimmer 1.25s ease-in-out infinite; }
+  .sk-block { border:1px solid var(--border); box-shadow:var(--card-shadow); }
+  .sk-line { height:.75rem; border-radius:9999px; } .sk-pill { height:2.25rem; border-radius:9999px; } .sk-circle { border-radius:9999px; }
+  @keyframes skeleton-shimmer { 0%{background-position:120% 0} 100%{background-position:-120% 0} }
+  .shared-footer-nav-link:hover { background:var(--shared-footer-hover); color:#C9A84C!important; }
+</style>
+</head>
+<body class="pb-24 md:pb-0 font-body selection:bg-primary/30" data-tabrizi-page="account">
+<div id="page-skeleton" class="page-skeleton" aria-hidden="true">
+  <div class="max-w-lg md:max-w-6xl mx-auto px-4 md:px-0 pt-20 md:pt-8 pb-28">
+    <section class="sk-block rounded-[28px] h-56 mb-4"></section>
+    <section class="grid md:grid-cols-4 gap-3 mb-4"><div class="sk-block rounded-[24px] h-24"></div><div class="sk-block rounded-[24px] h-24"></div><div class="sk-block rounded-[24px] h-24"></div><div class="sk-block rounded-[24px] h-24"></div></section>
+    <section class="grid md:grid-cols-12 gap-4"><div class="md:col-span-7 space-y-3"><div class="sk-block rounded-[24px] h-32"></div><div class="sk-block rounded-[24px] h-32"></div><div class="sk-block rounded-[24px] h-32"></div></div><div class="md:col-span-5 sk-block rounded-[24px] h-80"></div></section>
+  </div>
+</div>
+<script>
+  (function(){var s=document.getElementById('page-skeleton');function h(){if(s)s.classList.add('is-hidden')}if(document.readyState==='complete'||document.readyState==='interactive'){setTimeout(h,450)}else{document.addEventListener('DOMContentLoaded',function(){setTimeout(h,450)},{once:true});window.addEventListener('load',h,{once:true})}setTimeout(h,1600)})();
+</script>
+<div id="tabrizi-chrome-mount"></div>
+
+<main class="max-w-lg md:max-w-6xl mx-auto px-4 md:px-0 pt-20 md:pt-8 pb-8">
+  <section class="account-card rounded-[28px] p-5 md:p-7 relative overflow-hidden">
+    <div class="absolute -left-12 -top-12 w-44 h-44 rounded-full blur-3xl opacity-20" style="background:var(--primary);"></div>
+    <div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+      <div class="flex items-center gap-4"><div class="w-20 h-20 rounded-3xl flex items-center justify-center shrink-0" style="background:var(--surface-low); border:1px solid var(--border); color:var(--primary);"><span class="material-symbols-outlined icon-fill" style="font-size:2.4rem;">person</span></div><div><div class="inline-flex items-center gap-1.5 px-3 h-7 rounded-full text-xs font-bold mb-2" style="background:rgba(26,120,67,.12); color:var(--buy);"><span class="material-symbols-outlined icon-fill text-[15px]">verified_user</span>احراز هویت سطح طلایی</div><h1 id="profile-display-name" class="text-2xl md:text-4xl font-black" style="color:var(--text);">کاربر طلای تبریزی</h1><p id="profile-subline" class="text-sm mt-1" style="color:var(--text-muted);">در حال بارگذاری…</p></div></div>
+      <div class="grid grid-cols-3 gap-2 md:min-w-[360px]"><div class="account-soft rounded-2xl p-3 text-center"><b class="text-xl">۱۲.۵</b><div class="text-[11px]" style="color:var(--text-muted);">گرم طلا</div></div><div class="account-soft rounded-2xl p-3 text-center"><b class="text-xl">۳</b><div class="text-[11px]" style="color:var(--text-muted);">درخواست فعال</div></div><div class="account-soft rounded-2xl p-3 text-center"><b class="text-xl">۲</b><div class="text-[11px]" style="color:var(--text-muted);">حساب بانکی</div></div></div>
+    </div>
+  </section>
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
+    <button type="button" onclick="openAccountModal('profile')" class="account-card rounded-2xl p-4 flex flex-col items-center gap-2 active:scale-[.98] transition"><span class="material-symbols-outlined" style="color:var(--primary);">edit</span><b class="text-sm">ویرایش پروفایل</b></button>
+    <button type="button" onclick="openAccountModal('kyc')" class="account-card rounded-2xl p-4 flex flex-col items-center gap-2 active:scale-[.98] transition"><span class="material-symbols-outlined" style="color:var(--buy);">verified_user</span><b class="text-sm">احراز هویت</b></button>
+    <button type="button" onclick="openAccountModal('bank')" class="account-card rounded-2xl p-4 flex flex-col items-center gap-2 active:scale-[.98] transition"><span class="material-symbols-outlined" style="color:var(--primary);">account_balance</span><b class="text-sm">حساب بانکی</b></button>
+    <button type="button" onclick="openAccountModal('security')" class="account-card rounded-2xl p-4 flex flex-col items-center gap-2 active:scale-[.98] transition"><span class="material-symbols-outlined" style="color:var(--sell);">lock</span><b class="text-sm">امنیت</b></button>
+  </section>
+  <div class="grid md:grid-cols-12 gap-4 mt-4">
+    <section class="md:col-span-7 space-y-3">
+      <article class="account-card rounded-[24px] p-5"><div class="flex items-center justify-between mb-4"><h2 class="font-black text-lg">اطلاعات کاربری</h2><button type="button" onclick="openAccountModal('profile')" class="text-sm font-bold" style="color:var(--primary);">ویرایش</button></div><div class="grid md:grid-cols-2 gap-3"><div class="account-soft rounded-2xl p-4"><div class="text-xs" style="color:var(--text-muted);">نام کامل</div><b id="profile-fullname-value" class="block mt-1">—</b></div><div class="account-soft rounded-2xl p-4"><div class="text-xs" style="color:var(--text-muted);">کد ملی</div><b class="block mt-1">۱۳۷****۴۵۲</b></div><div class="account-soft rounded-2xl p-4"><div class="text-xs" style="color:var(--text-muted);">شماره موبایل</div><b id="profile-phone-value" class="block mt-1">—</b></div><div class="account-soft rounded-2xl p-4"><div class="text-xs" style="color:var(--text-muted);">ایمیل</div><b class="block mt-1">ali@example.com</b></div></div></article>
+      <article class="account-card rounded-[24px] p-5"><div class="flex items-center justify-between mb-4"><h2 class="font-black text-lg">حساب‌های بانکی</h2><button type="button" onclick="openAccountModal('bank')" class="text-sm font-bold" style="color:var(--primary);">افزودن</button></div><div class="space-y-2"><div class="account-soft rounded-2xl p-4 flex items-center justify-between gap-3"><div><b>بانک سامان</b><div class="text-xs mt-1" style="color:var(--text-muted);">IR۱۲۳۴۵۶۷۸۹۰۱۲۳۴۵۶۷۸۹۰۱۲۳۴</div></div><span class="text-xs font-bold" style="color:var(--buy);">تایید شده</span></div><div class="account-soft rounded-2xl p-4 flex items-center justify-between gap-3"><div><b>بانک ملی</b><div class="text-xs mt-1" style="color:var(--text-muted);">IR۹۸۷۶۵۴۳۲۱۰۹۸۷۶۵۴۳۲۱۰۹۸۷۶</div></div><span class="text-xs font-bold" style="color:var(--primary);">در بررسی</span></div></div></article>
+      <article class="account-card rounded-[24px] p-5"><h2 class="font-black text-lg mb-4">اعلان‌ها و ترجیحات</h2><div class="space-y-2"><label class="account-soft rounded-2xl p-4 flex items-center justify-between"><span>اعلان تغییر قیمت</span><input type="checkbox" checked class="accent-[#C9A84C]"></label><label class="account-soft rounded-2xl p-4 flex items-center justify-between"><span>پیامک وضعیت درخواست‌ها</span><input type="checkbox" checked class="accent-[#C9A84C]"></label><label class="account-soft rounded-2xl p-4 flex items-center justify-between"><span>ورود دو مرحله‌ای</span><input type="checkbox" class="accent-[#C9A84C]"></label></div></article>
+    </section>
+    <aside class="md:col-span-5 space-y-3">
+      <section class="account-card rounded-[24px] p-5"><h2 class="font-black text-lg mb-4">وضعیت امنیت</h2><div class="space-y-3"><div class="flex items-center justify-between"><span style="color:var(--text-muted);">آخرین ورود</span><b>امروز ۱۰:۱۲</b></div><div class="flex items-center justify-between"><span style="color:var(--text-muted);">دستگاه فعال</span><b>۲ دستگاه</b></div><div class="h-2 rounded-full overflow-hidden" style="background:var(--surface-low);"><div class="h-full w-[82%]" style="background:var(--buy);"></div></div><button type="button" onclick="openAccountModal('security')" class="w-full h-11 rounded-2xl font-black" style="background:var(--surface-low); color:var(--text); border:1px solid var(--border);">مدیریت امنیت</button></div></section>
+      <section class="account-card rounded-[24px] p-5"><h2 class="font-black text-lg mb-4">پشتیبانی</h2><p class="text-sm leading-7 mb-4" style="color:var(--text-muted);">برای مشکلات حساب، احراز هویت یا برداشت وجه با پشتیبانی در ارتباط باشید.</p><button type="button" onclick="openAccountModal('support')" class="w-full h-11 rounded-2xl font-black" style="background:var(--primary); color:#111111;">ارسال پیام به پشتیبانی</button></section>
+      <a id="admin-panel-link" href="admin.html" data-tabrizi-admin-only class="hidden w-full h-12 rounded-2xl font-black flex items-center justify-center gap-2" style="background:rgba(201,168,76,.15); color:var(--primary); border:1px solid rgba(201,168,76,.3);"><span class="material-symbols-outlined">admin_panel_settings</span>پنل مدیریت</a>
+      <button type="button" onclick="openAccountModal('logout')" class="w-full h-12 rounded-2xl font-black flex items-center justify-center gap-2" style="background:rgba(170,30,30,.12); color:var(--sell); border:1px solid rgba(170,30,30,.18);"><span class="material-symbols-outlined">logout</span>خروج از حساب</button>
+    </aside>
+  </div>
+</main>
+<div id="account-modal" class="account-modal fixed inset-0 z-[90] flex items-end md:items-center justify-center px-4 md:px-8">
+  <button type="button" onclick="closeAccountModal()" class="absolute inset-0 bg-black/55 backdrop-blur-sm" aria-label="بستن"></button>
+  <section class="account-modal-panel relative w-full max-w-lg rounded-t-[30px] md:rounded-[30px] border p-5 md:p-6 shadow-2xl">
+    <div class="flex items-start justify-between gap-4 mb-5"><div><h3 id="account-modal-title" class="text-xl font-black">مدیریت حساب</h3><p id="account-modal-desc" class="text-xs mt-1" style="color:var(--text-muted);"></p></div><button type="button" onclick="closeAccountModal()" class="w-10 h-10 rounded-full flex items-center justify-center" style="background:var(--surface-low); color:var(--text);"><span class="material-symbols-outlined">close</span></button></div>
+    <div id="account-modal-body" class="space-y-4"></div>
+    <button type="button" onclick="submitAccountModal()" id="account-modal-submit" class="w-full h-12 rounded-2xl mt-4 font-black transition active:scale-[.98]" style="background:var(--primary); color:#111111;">ذخیره تغییرات</button>
+  </section>
+</div>
+<nav data-shared-footer-nav class="fixed bottom-0 left-0 right-0 z-50 md:hidden px-5 pb-4 pointer-events-none">
+  <div class="mx-auto max-w-[360px] h-14 rounded-full flex items-center justify-between gap-1 px-2 pointer-events-auto" style="background:var(--shared-footer-bg); border:1px solid var(--shared-footer-border); box-shadow:var(--shared-footer-shadow);">
+    <a href="asli.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="خانه"><span class="material-symbols-outlined" style="font-size:1.35rem;">home</span></a>
+    <a href="qeimat.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="قیمت‌ها"><span class="material-symbols-outlined" style="font-size:1.35rem;">paid</span></a>
+    <a href="kif.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="دارایی‌ها"><span class="material-symbols-outlined" style="font-size:1.35rem;">account_balance_wallet</span></a>
+    <a href="dr.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="درخواست‌ها"><span class="material-symbols-outlined" style="font-size:1.35rem;">receipt_long</span></a>
+    <a href="hesab.html" aria-current="page" class="h-10 rounded-full px-3.5 flex items-center gap-1.5 shrink-0 transition active:scale-95" style="background:var(--shared-footer-active-bg); color:var(--shared-footer-active-text); box-shadow:inset 0 -1px 0 rgba(0,0,0,.12);"><span class="material-symbols-outlined icon-fill" style="font-size:1.25rem;">account_circle</span><span class="text-[11px] font-bold leading-none">حساب</span></a>
+  </div>
+</nav>
+<script>
+  (function(){
+    var modalMode='profile';
+    function field(label,value,type){return '<label class="block text-sm font-bold">'+label+'<input class="account-input mt-2" type="'+(type||'text')+'" value="'+value+'"></label>'}
+    function infoRow(title,desc,icon){return '<div class="account-soft rounded-2xl p-4 flex items-start gap-3"><span class="material-symbols-outlined" style="color:var(--primary);">'+icon+'</span><div><b class="block text-sm">'+title+'</b><p class="text-xs leading-6 mt-1" style="color:var(--text-muted);">'+desc+'</p></div></div>'}
+    window.openAccountModal=function(mode){modalMode=mode||'profile'; var modal=document.getElementById('account-modal'), title=document.getElementById('account-modal-title'), desc=document.getElementById('account-modal-desc'), body=document.getElementById('account-modal-body'), submit=document.getElementById('account-modal-submit'); if(!modal||!title||!desc||!body||!submit)return; submit.textContent='ذخیره تغییرات'; submit.style.background='var(--primary)'; submit.style.color='#111111';
+      if(modalMode==='profile'){title.textContent='ویرایش پروفایل'; desc.textContent='اطلاعات پایه حساب کاربری خود را به‌روز کنید.'; body.innerHTML=field('نام و نام خانوادگی','علی تبریزی')+field('نام کاربری','ali.tabrizi')+field('ایمیل','ali@example.com','email')+field('شماره موبایل','۰۹۱۴۲۲۲۳۳۴۴','tel')}
+      else if(modalMode==='kyc'){title.textContent='احراز هویت'; desc.textContent='سطح احراز فعلی شما طلایی است و برای برداشت‌های بانکی فعال است.'; body.innerHTML=infoRow('مدارک هویتی','کارت ملی و اطلاعات شناسنامه تایید شده‌اند.','badge')+infoRow('حساب بانکی','دو حساب بانکی به نام کاربر ثبت شده است.','account_balance')+infoRow('محدودیت برداشت','سقف برداشت روزانه شما ۱,۵۰۰,۰۰۰,۰۰۰ ریال است.','verified_user'); submit.textContent='درخواست ارتقای سطح'}
+      else if(modalMode==='bank'){title.textContent='مدیریت حساب بانکی'; desc.textContent='حساب مقصد برداشت باید به نام صاحب حساب کاربری باشد.'; body.innerHTML=field('نام بانک','بانک سامان')+field('شماره شبا','IR۱۲۳۴۵۶۷۸۹۰۱۲۳۴۵۶۷۸۹۰۱۲۳۴')+infoRow('بررسی مالکیت','پس از ثبت، حساب توسط تیم پشتیبانی بررسی می‌شود.','manage_search'); submit.textContent='ثبت حساب بانکی'}
+      else if(modalMode==='security'){title.textContent='امنیت حساب'; desc.textContent='دسترسی‌ها، رمز و ورود دومرحله‌ای را مدیریت کنید.'; body.innerHTML=infoRow('ورود دومرحله‌ای','برای برداشت و تغییر اطلاعات حساس پیشنهاد می‌شود فعال باشد.','password')+infoRow('دستگاه‌های فعال','۲ دستگاه فعال روی حساب شما شناسایی شده است.','devices')+infoRow('آخرین ورود','امروز ساعت ۱۰:۱۲ از مرورگر دسکتاپ.','history'); submit.textContent='فعال‌سازی ورود دومرحله‌ای'}
+      else if(modalMode==='support'){title.textContent='ارسال پیام به پشتیبانی'; desc.textContent='موضوع را انتخاب کنید و توضیحات را برای تیم پشتیبانی بفرستید.'; body.innerHTML='<label class="block text-sm font-bold">موضوع<select class="account-input mt-2"><option>مشکل احراز هویت</option><option>برداشت وجه</option><option>سفارش خرید یا فروش</option></select></label><label class="block text-sm font-bold">توضیحات<textarea class="account-input mt-2 min-h-[120px] resize-none">سلام، نیاز به بررسی حساب دارم.</textarea></label>'; submit.textContent='ارسال پیام'}
+      else {title.textContent='خروج از حساب'; desc.textContent='آیا مطمئن هستید که می‌خواهید از حساب خارج شوید؟'; body.innerHTML=infoRow('نکته امنیتی','پس از خروج، برای ورود دوباره باید شماره موبایل و کد تایید را وارد کنید.','logout'); submit.textContent='خروج'; submit.style.background='var(--sell)'; submit.style.color='#ffffff'}
+      modal.classList.add('open'); document.body.style.overflow='hidden';
+    };
+    window.closeAccountModal=function(){var modal=document.getElementById('account-modal'); if(modal) modal.classList.remove('open'); document.body.style.overflow='';};
+    window.submitAccountModal=async function(){ if(modalMode==='logout'){ closeAccountModal(); if(window.TabriziAuth) await TabriziAuth.logout(); return; } var desc=document.getElementById('account-modal-desc'); if(desc) desc.textContent='تغییرات با موفقیت ثبت شد.'; setTimeout(window.closeAccountModal,850);};
+  })();
+</script>
+<script src="./assets/tabrizi-api.js"></script>
+<script src="./assets/tabrizi-site-chrome.js"></script>
+<script src="./assets/hesab-page.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', async function () {
+    var user = await TabriziAuth.requireAuth();
+    if (!user) return;
+    TabriziAuth.applyUserToPage(user);
+    try {
+      await TabriziAuth.refreshWallet();
+    } catch (e) {
+      console.error(e);
+    }
+  });
+</script>
+<script src="./assets/buy-modal.js"></script>
+</body></html>

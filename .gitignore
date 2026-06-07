@@ -1,0 +1,41 @@
+# Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+price-updater/.env
+platform/backend/.env
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build
+dist/
+**/dist/
+*.tsbuildinfo
+
+# Runtime / cache
+price-updater/data/
+platform/backend/uploads/
+backend/uploads/
+*.log
+logs/
+
+# IDE / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Old nested git backup (do not commit)
+platform/_git_backup/
+
+# Test
+coverage/
+.nyc_output/
+
+# Prisma local
+*.db
+*.db-journal

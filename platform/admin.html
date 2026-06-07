@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'dark') document.documentElement.classList.add('dark');
+      else document.documentElement.classList.remove('dark');
+    })();
+  </script>
+  <title>پنل مدیریت — طلای تبریزی</title>
+  <link rel="preload" href="./font/material-symbols-v39-latin-regular.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high"/>
+  <link rel="stylesheet" href="./assets/tabrizi-icons.css"/>
+  <link rel="stylesheet" href="./assets/admin-theme.css"/>
+  <script src="./assets/tailwind-cdn.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#e6c364',
+            'primary-dim': '#c9a84c',
+            surface: '#0f0f0f',
+            'surface-container': '#1a1a1a',
+            'surface-high': '#252525',
+            outline: '#6b6356',
+            'on-surface': '#f0ede6',
+            tertiary: '#4ae183',
+            error: '#ff8a80',
+          },
+          fontFamily: {
+            sans: ['YekanBakhFaNum', 'Tahoma', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @font-face { font-family: YekanBakhFaNum; font-style: normal; font-weight: 300; font-display: swap; src: url('./font/YekanBakhFaNum-Light.woff2') format('woff2'); }
+    @font-face { font-family: YekanBakhFaNum; font-style: normal; font-weight: 400; font-display: swap; src: url('./font/YekanBakhFaNum-Regular.woff2') format('woff2'); }
+    @font-face { font-family: YekanBakhFaNum; font-style: normal; font-weight: 600; font-display: swap; src: url('./font/YekanBakhFaNum-SemiBold.woff2') format('woff2'); }
+    @font-face { font-family: YekanBakhFaNum; font-style: normal; font-weight: 700; font-display: swap; src: url('./font/YekanBakhFaNum-Bold.woff2') format('woff2'); }
+    @font-face { font-family: YekanBakhFaNum; font-style: normal; font-weight: 800; font-display: swap; src: url('./font/YekanBakhFaNum-ExtraBold.woff2') format('woff2'); }
+    @font-face { font-family: YekanBakhFaNum; font-style: normal; font-weight: 900; font-display: swap; src: url('./font/YekanBakhFaNum-Black.woff2') format('woff2'); }
+
+    html, body { font-family: YekanBakhFaNum, Tahoma, system-ui, sans-serif; }
+    .material-symbols-outlined { font-size: 1.15rem; }
+    .hidden-panel { display: none !important; }
+    .admin-nav { display: flex; align-items: center; gap: 0.5rem; width: 100%; text-align: right; padding: 0.55rem 0.75rem; border-radius: 0.65rem; border: 1px solid transparent; font-size: 0.875rem; transition: background 0.15s, color 0.15s; }
+    .admin-nav.active { font-weight: 700; }
+    .admin-card { border-radius: 1rem; }
+    .admin-input, .admin-select, .admin-textarea { width: 100%; border-radius: 0.65rem; padding: 0.55rem 0.75rem; font-size: 0.875rem; font-family: inherit; }
+    .admin-input:focus, .admin-select:focus, .admin-textarea:focus { outline: none; }
+    .btn-primary { font-weight: 700; border-radius: 0.65rem; padding: 0.5rem 1rem; font-size: 0.875rem; }
+    .btn-primary:hover { filter: brightness(1.05); }
+    .btn-ghost { border-radius: 0.65rem; padding: 0.5rem 1rem; font-size: 0.875rem; }
+    .admin-table th { font-weight: 600; }
+    .admin-table td, .admin-table th { padding: 0.75rem; }
+    .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; }
+    .site-link-card { display: flex; align-items: center; gap: 0.75rem; padding: 1rem; border-radius: 0.85rem; transition: border-color 0.15s, transform 0.15s; }
+    .site-link-card:hover { transform: translateY(-1px); }
+    .preview-banner { border-radius: 0.75rem; padding: 0.75rem 1rem; font-size: 0.875rem; }
+    .ops-stat { border-radius: 0.85rem; padding: 0.85rem 1rem; }
+    .ops-stat b { font-size: 1.35rem; font-weight: 800; display: block; margin-top: 0.25rem; }
+    .ops-tab { padding: 0.45rem 0.85rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; border: 1px solid transparent; transition: 0.15s; }
+    .ops-row { cursor: pointer; transition: background 0.12s; }
+    .ops-pill { display: inline-flex; align-items: center; gap: 0.2rem; padding: 0.12rem 0.45rem; border-radius: 999px; font-size: 0.68rem; font-weight: 700; white-space: nowrap; }
+    .ops-pill-warn { background: var(--a-primary-dim); color: var(--a-primary); }
+    .ops-pill-info { background: rgba(100, 160, 255, 0.15); color: #5b8fd9; }
+    html.dark .ops-pill-info { color: #8ab4ff; }
+    .ops-pill-ok { background: rgba(45, 200, 112, 0.12); color: var(--a-tertiary); }
+    .ops-pill-err { background: rgba(255, 138, 128, 0.15); color: var(--a-error); }
+    .ops-drawer { position: fixed; inset: 0; z-index: 60; display: none; }
+    .ops-drawer.open { display: flex; }
+    .ops-drawer-backdrop { position: absolute; inset: 0; }
+    .ops-drawer-panel { position: relative; margin-right: auto; width: min(100%, 520px); height: 100%; border-left: 1px solid var(--a-border); overflow-y: auto; padding: 1.25rem; }
+    .ops-timeline li { position: relative; padding-right: 1.25rem; padding-bottom: 0.85rem; border-right: 2px solid var(--a-border); }
+    .ops-timeline li:last-child { border-right-color: transparent; padding-bottom: 0; }
+  </style>
+  <link rel="stylesheet" href="./assets/admin-panel.css"/>
+</head>
+<body class="admin-body bg-surface text-on-surface min-h-screen antialiased">
+  <div id="admin-sidebar-backdrop" aria-hidden="true"></div>
+  <div class="admin-shell flex">
+    <aside id="admin-sidebar" class="shrink-0 border-l border-outline/30 bg-surface-container p-4 flex flex-col gap-1">
+      <div class="mb-4 px-2 pb-4 border-b border-outline/20">
+        <p class="text-primary font-extrabold text-lg flex items-center gap-2">
+          <span class="material-symbols-outlined">diamond</span>
+          طلای تبریزی
+        </p>
+        <p class="text-xs text-outline mt-1">پنل مدیریت سایت</p>
+      </div>
+
+      <p class="text-[10px] text-outline px-2 pt-2 uppercase tracking-wide">مدیریت</p>
+      <nav class="flex flex-col gap-0.5" id="admin-nav">
+        <button type="button" data-panel="dashboard" class="admin-nav active"><span class="material-symbols-outlined">dashboard</span>داشبورد</button>
+        <button type="button" data-panel="orders" class="admin-nav"><span class="material-symbols-outlined">inbox</span>کارها <span id="nav-pending-badge" class="badge badge-warn mr-auto hidden">۰</span></button>
+        <button type="button" data-panel="users" class="admin-nav"><span class="material-symbols-outlined">group</span>کاربران</button>
+        <button type="button" data-panel="products" class="admin-nav"><span class="material-symbols-outlined">inventory_2</span>محصولات و قیمت</button>
+        <button type="button" data-panel="announcements" class="admin-nav"><span class="material-symbols-outlined">campaign</span>اعلان‌ها</button>
+      </nav>
+
+      <p class="text-[10px] text-outline px-2 pt-4 uppercase tracking-wide">سایت کاربران</p>
+      <button type="button" data-panel="site" class="admin-nav"><span class="material-symbols-outlined">public</span>مشاهده و انتشار</button>
+
+      <div class="mt-auto pt-4 border-t border-outline/20 space-y-2">
+        <p class="text-xs text-outline px-2" id="admin-user-label">—</p>
+        <button type="button" id="btn-refresh-all" class="btn-ghost w-full text-sm flex items-center justify-center gap-1">
+          <span class="material-symbols-outlined text-base">refresh</span>
+          به‌روزرسانی داده‌ها
+        </button>
+        <button type="button" id="admin-logout" class="btn-ghost w-full text-sm">خروج</button>
+      </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col min-w-0 min-h-screen">
+      <header class="admin-header-bar sticky top-0 z-40 bg-surface/95 backdrop-blur border-b border-outline/20 px-4 py-3 flex items-center gap-2">
+        <button type="button" id="admin-menu-btn" class="lg:hidden w-10 h-10 rounded-lg flex items-center justify-center border border-outline/30" aria-label="منو">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <h1 id="panel-title" class="text-lg font-bold flex-1 truncate text-on-surface">داشبورد</h1>
+        <button type="button" id="admin-theme-btn" class="btn-ghost w-10 h-10 flex items-center justify-center p-0 shrink-0" aria-label="تغییر تم" title="تغییر تم">
+          <span id="admin-theme-icon" class="material-symbols-outlined">light_mode</span>
+        </button>
+        <button type="button" id="btn-refresh-header" class="btn-ghost text-sm hidden sm:flex items-center gap-1" title="به‌روزرسانی">
+          <span class="material-symbols-outlined text-base">refresh</span>
+        </button>
+        <a href="asli.html" target="_blank" rel="noopener" class="btn-primary text-sm flex items-center gap-1 shrink-0">
+          <span class="material-symbols-outlined text-base hidden sm:inline">open_in_new</span>
+          <span class="sm:hidden">سایت</span><span class="hidden sm:inline">باز کردن سایت</span>
+        </a>
+      </header>
+
+      <div class="admin-main-scroll flex-1 p-4 md:p-6 overflow-auto">
+        <div id="admin-toast" class="hidden fixed top-16 left-4 right-4 md:left-auto md:right-6 md:w-96 z-50 px-4 py-3 rounded-lg text-sm border shadow-lg"></div>
+
+        <!-- داشبورد -->
+        <section id="panel-dashboard" class="admin-panel space-y-4">
+          <div id="dash-alert-pending" class="hidden admin-queue-banner">
+            <div>
+              <p class="text-xs text-outline">نیاز به اقدام شما</p>
+              <p class="text-base font-bold mt-0.5" id="dash-pending-text">۰ مورد در صف کار</p>
+            </div>
+            <button type="button" data-goto-panel="orders" data-ops-preset="needs" class="btn-primary text-sm">بررسی الان</button>
+          </div>
+
+          <div class="admin-dash-hero">
+            <div class="admin-dash-stat"><p class="text-xs text-outline">کاربران</p><p class="value" data-stat="usersTotal">—</p></div>
+            <div class="admin-dash-stat admin-dash-stat--accent"><p class="text-xs text-outline">در صف کار</p><p class="value" data-stat="ordersPending">—</p></div>
+            <div class="admin-dash-stat"><p class="text-xs text-outline">سفارش امروز</p><p class="value" data-stat="ordersToday">—</p></div>
+            <div class="admin-dash-stat"><p class="text-xs text-outline">اعلان فعال</p><p class="value" data-stat="announcementsActive">—</p></div>
+          </div>
+
+          <div class="admin-quick-actions">
+            <button type="button" data-goto-panel="orders" data-ops-preset="needs" class="admin-quick-btn">
+              <span class="material-symbols-outlined">inbox</span>
+              <span>کارهای در انتظار</span>
+            </button>
+            <button type="button" id="dash-deposits-btn" data-goto-panel="orders" data-ops-preset="deposits" class="admin-quick-btn hidden">
+              <span class="material-symbols-outlined">account_balance</span>
+              <span>واریزهای در انتظار</span>
+            </button>
+            <button type="button" data-goto-panel="products" class="admin-quick-btn">
+              <span class="material-symbols-outlined">sell</span>
+              <span>قیمت محصولات</span>
+            </button>
+            <button type="button" data-goto-panel="announcements" class="admin-quick-btn">
+              <span class="material-symbols-outlined">campaign</span>
+              <span>اعلان صفحه اصلی</span>
+            </button>
+            <button type="button" data-goto-panel="users" class="admin-quick-btn">
+              <span class="material-symbols-outlined">group</span>
+              <span>کاربران</span>
+            </button>
+          </div>
+
+          <details class="admin-details-block">
+            <summary>اطلاعات تکمیلی و وضعیت سایت</summary>
+            <div class="inner space-y-4">
+              <div class="grid md:grid-cols-2 gap-3">
+                <div>
+                  <p class="text-xs text-outline mb-2">بنر صفحه اصلی</p>
+                  <div id="dash-ann-preview" class="preview-banner text-sm">در حال بارگذاری…</div>
+                </div>
+                <div>
+                  <p class="text-xs text-outline mb-2">نمونه قیمت‌ها</p>
+                  <ul id="dash-price-preview" class="text-sm space-y-1 text-outline">—</ul>
+                </div>
+              </div>
+              <p class="text-xs text-outline">کیف‌ها: <span data-stat="totalBalanceRial">—</span> ریال · <span data-stat="totalBalanceGoldGrams">—</span> طلا</p>
+              <ul class="text-xs space-y-1 text-outline" id="integrations-list"></ul>
+              <button type="button" data-goto-panel="site" class="text-primary text-sm font-semibold">مشاهده همه صفحات سایت</button>
+            </div>
+          </details>
+        </section>
+
+        <!-- مرکز عملیات -->
+        <section id="panel-orders" class="admin-panel hidden-panel space-y-3">
+          <div class="admin-queue-banner">
+            <div>
+              <p class="text-xs text-outline">صف کار مدیر</p>
+              <p class="text-lg font-extrabold text-primary"><span id="ops-stat-needs-inline">—</span> مورد نیاز به اقدام</p>
+            </div>
+            <button type="button" id="ops-filter-needs-btn" class="btn-primary text-sm">فقط سفارش‌ها</button>
+          </div>
+
+          <div id="ops-wallet-hint" class="hidden admin-queue-banner ops-wallet-hint">
+            <div>
+              <p class="text-xs text-outline">درخواست کیف پول</p>
+              <p class="text-sm font-bold mt-0.5" id="ops-wallet-hint-text">واریز یا برداشت در انتظار تأیید است</p>
+            </div>
+            <button type="button" id="ops-goto-deposits-btn" class="btn-primary text-sm hidden">تب واریز</button>
+            <button type="button" id="ops-goto-withdrawals-btn" class="btn-primary text-sm hidden">تب برداشت</button>
+          </div>
+
+          <div id="ops-stats-grid" class="admin-stats-inline hidden md:flex">
+            <div class="admin-stat-chip admin-stat-chip--primary"><span>نیاز به اقدام</span><b id="ops-stat-needs">—</b></div>
+            <div class="admin-stat-chip"><span>سفارش</span><b id="ops-stat-orders">—</b></div>
+            <div class="admin-stat-chip"><span>منتظر رسید</span><b id="ops-stat-receipt">—</b></div>
+            <div class="admin-stat-chip"><span>حواله</span><b id="ops-stat-transfers">—</b></div>
+            <button type="button" class="admin-stat-chip admin-stat-chip--click" id="ops-stat-wallet-btn" title="رفتن به تب واریز">
+              <span>واریز / برداشت</span><b id="ops-stat-wallet">—</b>
+            </button>
+          </div>
+
+          <div class="admin-tabs-scroll" id="ops-tabs">
+            <button type="button" class="ops-tab active" data-ops-tab="orders">سفارش‌ها</button>
+            <button type="button" class="ops-tab" data-ops-tab="transfers">حواله</button>
+            <button type="button" class="ops-tab" data-ops-tab="deposits">واریز</button>
+            <button type="button" class="ops-tab" data-ops-tab="withdrawals">برداشت</button>
+            <button type="button" class="ops-tab" data-ops-tab="converts">تبدیل</button>
+          </div>
+
+          <details class="admin-filters" id="ops-filters-wrap">
+            <summary class="admin-filters-summary">فیلتر و جستجو</summary>
+            <div class="admin-filters-body">
+              <div id="ops-toolbar-orders" class="flex flex-wrap items-center gap-2 w-full">
+                <input type="search" id="orders-filter-search" placeholder="جستجو: کد، شماره، نام…" class="admin-input flex-1 min-w-[140px]"/>
+                <select id="orders-filter-status" class="admin-select w-full sm:w-auto">
+                  <option value="needsAction">نیاز به اقدام (پیش‌فرض)</option>
+                  <option value="">همه وضعیت‌ها</option>
+                  <option value="PENDING_REVIEW">در انتظار بررسی</option>
+                  <option value="AWAITING_RECEIPT">منتظر رسید</option>
+                  <option value="APPROVED">تایید شده</option>
+                  <option value="SETTLED">تسویه شده</option>
+                  <option value="REJECTED">رد شده</option>
+                  <option value="CANCELLED">لغو شده</option>
+                </select>
+                <select id="orders-filter-side" class="admin-select w-full sm:w-auto">
+                  <option value="">خرید و فروش</option>
+                  <option value="BUY">خرید</option>
+                  <option value="SELL">فروش</option>
+                </select>
+                <select id="orders-filter-payment" class="admin-select w-full sm:w-auto">
+                  <option value="">همه روش‌ها</option>
+                  <option value="WALLET_RIAL">کیف پول</option>
+                  <option value="BANK_TRANSFER">واریز بانکی</option>
+                  <option value="PAY_TODAY">پرداخت امروزی</option>
+                  <option value="PAY_TOMORROW">پرداخت فردایی</option>
+                  <option value="CARD_TERMINAL_NATIONAL_ID">کارتخوان</option>
+                </select>
+                <label class="text-xs flex items-center gap-1 cursor-pointer"><input type="checkbox" id="orders-filter-receipt-only"/> فقط با فیش</label>
+                <button type="button" id="orders-refresh" class="btn-primary text-sm w-full sm:w-auto">به‌روزرسانی</button>
+              </div>
+              <div id="ops-toolbar-other" class="hidden flex flex-wrap items-center gap-2 w-full">
+                <select id="ops-generic-filter-status" class="admin-select flex-1 min-w-[140px]"></select>
+                <button type="button" id="ops-generic-refresh" class="btn-primary text-sm">به‌روزرسانی</button>
+              </div>
+            </div>
+          </details>
+
+          <div class="admin-card overflow-hidden md:overflow-x-auto">
+            <table class="admin-table admin-table--cards w-full text-sm">
+              <thead class="bg-surface-high" id="ops-table-head">
+                <tr>
+                  <th class="text-right">کد</th>
+                  <th class="text-right">کاربر</th>
+                  <th class="text-right">جزئیات</th>
+                  <th class="text-right">مبلغ / مقدار</th>
+                  <th class="text-right">وضعیت</th>
+                  <th class="text-right">تاریخ</th>
+                  <th class="text-right">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="ops-tbody"></tbody>
+            </table>
+          </div>
+          <p id="ops-empty-hint" class="hidden text-sm text-outline text-center py-4">موردی برای نمایش نیست.</p>
+        </section>
+
+        <div id="order-detail-drawer" class="ops-drawer" aria-hidden="true">
+          <button type="button" class="ops-drawer-backdrop" id="order-detail-close" aria-label="بستن"></button>
+          <aside class="ops-drawer-panel" id="order-detail-content">
+            <p class="text-outline text-sm">در حال بارگذاری…</p>
+          </aside>
+        </div>
+
+        <!-- کاربران -->
+        <section id="panel-users" class="admin-panel hidden-panel space-y-3">
+          <div class="flex flex-wrap gap-2">
+            <input type="search" id="users-search" placeholder="جستجو شماره یا نام…" class="admin-input flex-1 min-w-[140px]"/>
+            <button type="button" id="users-search-btn" class="btn-primary shrink-0">جستجو</button>
+          </div>
+          <div class="grid lg:grid-cols-2 gap-4 users-layout">
+            <div class="admin-card overflow-hidden max-h-[65vh] lg:max-h-[70vh] overflow-y-auto">
+              <table class="admin-table admin-table--cards w-full text-sm">
+                <thead class="bg-surface-high sticky top-0 hidden md:table-header-group">
+                  <tr><th>شماره</th><th>نقش</th><th>کیف</th></tr>
+                </thead>
+                <tbody id="users-tbody"></tbody>
+              </table>
+            </div>
+            <div id="user-detail" class="admin-card p-4 text-sm text-outline min-h-[120px]">
+              <div id="user-detail-close-bar" class="hidden justify-end mb-2">
+                <button type="button" id="user-detail-close" class="btn-ghost text-sm">بستن</button>
+              </div>
+              <p>کاربر را از لیست انتخاب کنید.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- محصولات -->
+        <section id="panel-products" class="admin-panel hidden-panel space-y-3">
+          <p class="text-xs text-outline">قیمت‌ها بلافاصله در سایت کاربر به‌روز می‌شوند.</p>
+          <details id="product-form-wrap" class="admin-details-block">
+            <summary>افزودن محصول جدید</summary>
+          <form id="product-form" class="inner grid md:grid-cols-2 gap-3">
+            <input type="text" id="prod-slug" placeholder="شناسه: gold-18" required pattern="[a-z0-9-]+" class="admin-input"/>
+            <input type="text" id="prod-name" placeholder="نام فارسی" required class="admin-input"/>
+            <select id="prod-category" class="admin-select">
+              <option value="GOLD">طلا</option>
+              <option value="COIN">سکه</option>
+              <option value="BAR">شمش</option>
+              <option value="OTHER">سایر</option>
+            </select>
+            <select id="prod-unit" class="admin-select">
+              <option value="GRAM">گرم</option>
+              <option value="COUNT">عدد</option>
+            </select>
+            <input type="text" id="prod-buy" placeholder="قیمت خرید (ریال)" class="admin-input"/>
+            <input type="text" id="prod-sell" placeholder="قیمت فروش (ریال)" class="admin-input"/>
+            <button type="submit" class="md:col-span-2 btn-primary">افزودن محصول</button>
+          </form>
+          </details>
+          <div id="products-list" class="space-y-3"></div>
+        </section>
+
+        <!-- اعلان‌ها -->
+        <section id="panel-announcements" class="admin-panel hidden-panel space-y-3">
+          <p class="text-xs text-outline">اعلان فعال روی صفحه اصلی و لیست اعلانات نمایش داده می‌شود.</p>
+          <div class="grid lg:grid-cols-2 gap-4">
+            <form id="announcement-form" class="admin-card p-4 space-y-3">
+              <input type="hidden" id="ann-edit-id"/>
+              <input type="text" id="ann-title" placeholder="عنوان (اختیاری)" class="admin-input"/>
+              <textarea id="ann-body" rows="4" required placeholder="متن اعلان برای کاربران" class="admin-textarea"></textarea>
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" id="ann-active" checked class="rounded"/> نمایش در سایت (فعال)</label>
+              <div class="flex gap-2 flex-wrap">
+                <button type="submit" class="btn-primary">ذخیره و انتشار</button>
+                <button type="button" id="ann-cancel" class="btn-ghost hidden">انصراف</button>
+              </div>
+            </form>
+            <div class="admin-card p-4">
+              <h3 class="font-bold mb-2">پیش‌نمایش در سایت</h3>
+              <div id="ann-live-preview" class="preview-banner text-sm">متن اعلان اینجا نمایش داده می‌شود</div>
+              <a href="asli.html" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-primary text-sm mt-4 font-semibold">
+                <span class="material-symbols-outlined text-base">open_in_new</span>
+                مشاهده صفحه اصلی
+              </a>
+            </div>
+          </div>
+          <ul id="announcements-list" class="space-y-2"></ul>
+        </section>
+
+        <!-- سایت کاربران -->
+        <section id="panel-site" class="admin-panel hidden-panel space-y-3">
+          <p class="text-xs text-outline">پیش‌نمایش صفحات کاربر — بعد از تغییر، Ctrl+F5 بزنید.</p>
+          <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-3" id="site-links-grid">
+            <a href="asli.html" target="_blank" rel="noopener" class="site-link-card">
+              <span class="material-symbols-outlined text-primary">home</span>
+              <div><b>صفحه اصلی</b><span class="block text-xs text-outline">بنر اعلان + کیف</span></div>
+            </a>
+            <a href="qeimat.html" target="_blank" rel="noopener" class="site-link-card">
+              <span class="material-symbols-outlined text-primary">paid</span>
+              <div><b>قیمت‌ها</b><span class="block text-xs text-outline">لیست محصول و نرخ</span></div>
+            </a>
+            <a href="kif.html" target="_blank" rel="noopener" class="site-link-card">
+              <span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+              <div><b>کیف پول</b></div>
+            </a>
+            <a href="dr.html" target="_blank" rel="noopener" class="site-link-card">
+              <span class="material-symbols-outlined text-primary">receipt_long</span>
+              <div><b>درخواست‌ها</b></div>
+            </a>
+            <a href="elanat.html" target="_blank" rel="noopener" class="site-link-card">
+              <span class="material-symbols-outlined text-primary">notifications</span>
+              <div><b>اعلانات</b><span class="block text-xs text-outline">پیام عمومی + حساب</span></div>
+            </a>
+            <a href="vorod.html" target="_blank" rel="noopener" class="site-link-card">
+              <span class="material-symbols-outlined text-primary">login</span>
+              <div><b>ورود</b></div>
+            </a>
+            <a href="hesab.html" target="_blank" rel="noopener" class="site-link-card">
+              <span class="material-symbols-outlined text-primary">person</span>
+              <div><b>حساب کاربری</b></div>
+            </a>
+          </div>
+          <div class="admin-card p-4">
+            <h3 class="font-bold mb-3">وضعیت انتشار (زنده از API)</h3>
+            <div id="site-publish-status" class="text-sm text-outline space-y-2">در حال بررسی…</div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <nav id="admin-bottom-nav" class="lg:hidden flex items-stretch" aria-label="ناوبری پنل">
+    <button type="button" class="admin-bottom-btn active" data-panel="dashboard">
+      <span class="material-symbols-outlined">home</span>
+      خانه
+    </button>
+    <button type="button" class="admin-bottom-btn relative" data-panel="orders">
+      <span class="material-symbols-outlined">inbox</span>
+      کارها
+      <span id="nav-pending-badge-mobile" class="admin-bottom-badge hidden">۰</span>
+    </button>
+    <button type="button" class="admin-bottom-btn" data-panel="users">
+      <span class="material-symbols-outlined">group</span>
+      کاربران
+    </button>
+    <button type="button" class="admin-bottom-btn" id="admin-more-open">
+      <span class="material-symbols-outlined">apps</span>
+      بیشتر
+    </button>
+  </nav>
+
+  <div id="admin-more-sheet" aria-hidden="true">
+    <button type="button" class="sheet-backdrop" id="admin-more-close" aria-label="بستن"></button>
+    <div class="sheet-panel">
+      <p class="text-sm font-bold mb-3 text-outline">بخش‌های دیگر</p>
+      <div class="flex flex-col gap-1">
+        <button type="button" class="admin-more-link" data-panel="products"><span class="material-symbols-outlined">inventory_2</span>محصولات و قیمت</button>
+        <button type="button" class="admin-more-link" data-panel="announcements"><span class="material-symbols-outlined">campaign</span>اعلان‌ها</button>
+        <button type="button" class="admin-more-link" data-panel="site"><span class="material-symbols-outlined">public</span>سایت کاربران</button>
+      </div>
+      <div class="mt-4 pt-4 border-t border-outline/20 space-y-2">
+        <p class="text-xs text-outline px-1" id="admin-user-label-mobile">—</p>
+        <button type="button" id="btn-refresh-mobile" class="btn-ghost w-full text-sm">به‌روزرسانی داده‌ها</button>
+        <button type="button" id="admin-logout-mobile" class="btn-ghost w-full text-sm text-error">خروج</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/tabrizi-api.js"></script>
+  <script src="./assets/admin-ops-hub.js"></script>
+  <script src="./assets/admin-page.js"></script>
+</body>
+</html>

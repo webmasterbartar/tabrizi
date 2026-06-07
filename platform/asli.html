@@ -1,0 +1,1388 @@
+﻿<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link rel="preload" href="./font/material-symbols-v39-latin-regular.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high"/>
+  <link rel="stylesheet" href="./assets/tabrizi-icons.css"/>
+<link rel="stylesheet" href="./assets/site-chrome.css"/>
+  <link rel="stylesheet" href="./assets/gold-price.css"/>
+<title>طلای تبریزی</title>
+<!-- Apply saved theme before render to avoid flash -->
+<script>
+  (function () {
+    var saved = localStorage.getItem('theme');
+    if (saved === 'dark') document.documentElement.classList.add('dark');
+    else document.documentElement.classList.remove('dark');
+  })();
+</script>
+<script src="./assets/tailwind-cdn.js"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#c9a84c",
+          "on-primary": "#ffffff",
+          "primary-container": "#ffe08f",
+          "on-primary-container": "#241a00",
+          "secondary": "#735c00",
+          "on-secondary": "#ffffff",
+          "secondary-container": "#ffe084",
+          "on-secondary-container": "#231b00",
+          "tertiary": "#005228",
+          "on-tertiary": "#ffffff",
+          "tertiary-container": "#6bfe9c",
+          "on-tertiary-container": "#00210c",
+          "error": "#93000a",
+          "on-error": "#ffffff",
+          "error-container": "#ffdad6",
+          "on-error-container": "#410002",
+          "background": "#0F0F0F",
+          "on-background": "#ffffff",
+          "surface": "#1A1A1A",
+          "on-surface": "#ffffff",
+          "surface-variant": "#2A2A2A",
+          "on-surface-variant": "#e0e0e0",
+          "outline": "#807567",
+          "outline-variant": "#333333",
+          "shadow": "#000000",
+          "scrim": "#000000",
+          "inverse-surface": "#f8efe7",
+          "inverse-on-surface": "#34302a",
+          "inverse-primary": "#e6c364",
+          "surface-dim": "#141414",
+          "surface-bright": "#2A2A2A",
+          "surface-container-lowest": "#0F0F0F",
+          "surface-container-low": "#1A1A1A",
+          "surface-container": "#1E1E1E",
+          "surface-container-high": "#2A2A2A",
+          "surface-container-highest": "#333333",
+          "price-buy": "#2ecc71",
+          "price-sell": "#e74c3c"
+        },
+        borderRadius: {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "2xl": "1rem",
+          "3xl": "1.5rem",
+          "full": "9999px"
+        },
+        fontFamily: {
+          "headline": ["YekanBakhFaNum", "system-ui", "sans-serif"],
+          "body":     ["YekanBakhFaNum", "system-ui", "sans-serif"],
+          "label":    ["YekanBakhFaNum", "system-ui", "sans-serif"]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  /* ── Fonts ── */
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:100; font-display:swap; src:url("./font/YekanBakhFaNum-Thin.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:300; font-display:swap; src:url("./font/YekanBakhFaNum-Light.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:400; font-display:swap; src:url("./font/YekanBakhFaNum-Regular.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:600; font-display:swap; src:url("./font/YekanBakhFaNum-SemiBold.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:700; font-display:swap; src:url("./font/YekanBakhFaNum-Bold.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:800; font-display:swap; src:url("./font/YekanBakhFaNum-ExtraBold.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:900; font-display:swap; src:url("./font/YekanBakhFaNum-Black.woff2") format("woff2"); }
+  @font-face { font-family:"YekanBakhFaNum"; font-style:normal; font-weight:950; font-display:swap; src:url("./font/YekanBakhFaNum-ExtraBlack.woff2") format("woff2"); }
+
+  .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24; }
+  .hide-scrollbar::-webkit-scrollbar { display:none; }
+  .hide-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+
+  /* ── Theme: Light (default) ── */
+  :root {
+    --bg:              #ffffff;
+    --surface:         #ffffff;
+    --surface-low:     #f7f7f7;
+    --surface-mid:     #f7f7f7;
+    --surface-high:    rgba(0,0,0,.05);
+    --surface-top:     rgba(0,0,0,.08);
+    --text:            #111111;
+    --text-muted:      rgba(17,17,17,.50);
+    --text-faint:      rgba(17,17,17,.52);
+    --border:          rgba(0,0,0,.09);
+    --border-soft:     rgba(0,0,0,.05);
+    --primary:         #C9A84C;
+    --primary-dim:     rgba(201,168,76,.13);
+    --primary-glow:    rgba(201,168,76,.08);
+    --buy:             #1A7843;
+    --sell:            #AA1E1E;
+    /* Header — white in light mode */
+    --header-bg:          #ffffff;
+    --header-border:      rgba(0,0,0,.08);
+    --header-shadow:      0 1px 8px rgba(0,0,0,.06);
+    --header-text:        #111111;
+    --header-muted:       rgba(17,17,17,.72);
+    --header-btn-hover:   rgba(0,0,0,.06);
+    --header-chip-bg:     rgba(0,0,0,.05);
+    --header-chip-border: rgba(0,0,0,.09);
+    --header-pill-bg:     rgba(0,0,0,.06);
+    --header-pill-border: rgba(0,0,0,.10);
+    --header-nav-active:  rgba(201,168,76,.13);
+    --nav-bg:          rgba(255,255,255,.97);
+    --btn-hover:       rgba(0,0,0,.04);
+    --footer-bg:       #ffffff;
+    --footer-border:   rgba(0,0,0,.08);
+    --footer-muted:    rgba(17,17,17,.58);
+    --footer-active-bg:#C9A84C;
+    --footer-active-text:#111111;
+    --footer-hover:    rgba(255,255,255,.08);
+    --footer-shadow:   0 14px 34px rgba(0,0,0,.22);
+    --card-shadow:     0 1px 3px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.04);
+    /* Balance card in light = copper-toned, no heavy gold */
+    --balance-border:  rgba(160,105,58,.20);
+    --balance-shadow:  0 1px 4px rgba(160,105,58,.08), 0 2px 12px rgba(160,105,58,.06);
+    --balance-accent:  #8B5A2B;
+    --balance-accent-dim: rgba(160,105,58,.10);
+    --balance-glow:    rgba(160,105,58,.06);
+    --balance-num:     #111111;
+    --ann-bg:          rgba(201,168,76,.08);
+    --ann-text:        #5a3e00;
+    --ann-border:      #C9A84C;
+    --sidebar-active-bg:   #f7f7f7;
+    --sidebar-active-text: #111111;
+    --btn-hover:       rgba(0,0,0,.04);
+    --menu-bg:              #ffffff;
+    --menu-text:            #111111;
+    --menu-muted:           rgba(17,17,17,.58);
+    --menu-divider:         rgba(0,0,0,.08);
+    --menu-head-bg:         linear-gradient(135deg,#ffffff,#f7f7f7);
+    --menu-panel-border:    rgba(0,0,0,.10);
+    --menu-avatar-bg:       #f7f7f7;
+    --menu-close-bg:        rgba(0,0,0,.06);
+    --menu-close-text:      #111111;
+    --menu-chip-bg:         rgba(201,168,76,.10);
+    --menu-chip-border:     rgba(201,168,76,.18);
+  }
+
+  /* ── Theme: Dark ── */
+  html.dark {
+    --bg:              #0F0F0F;
+    --surface:         #1A1A1A;
+    --surface-low:     #161616;
+    --surface-mid:     #1E1E1E;
+    --surface-high:    #252525;
+    --surface-top:     #2E2E2E;
+    --text:            #F0EDE6;
+    --text-muted:      #A89E8C;
+    --text-faint:      rgba(240,237,230,.38);
+    --border:          #2E2B24;
+    --border-soft:     rgba(46,43,36,.7);
+    --primary:         #C9A84C;
+    --primary-dim:     rgba(201,168,76,.15);
+    --primary-glow:    rgba(201,168,76,.18);
+    --buy:             #2DC870;
+    --sell:            #E04040;
+    --header-bg:          rgba(15,15,15,.92);
+    --header-border:      rgba(255,255,255,.07);
+    --header-shadow:      0 2px 20px rgba(0,0,0,.35);
+    --header-text:        #ffffff;
+    --header-muted:       rgba(255,255,255,.50);
+    --header-btn-hover:   rgba(255,255,255,.08);
+    --header-chip-bg:     rgba(255,255,255,.06);
+    --header-chip-border: rgba(255,255,255,.08);
+    --header-pill-bg:     rgba(255,255,255,.10);
+    --header-pill-border: rgba(255,255,255,.15);
+    --header-nav-active:  rgba(201,168,76,.15);
+    --nav-bg:          rgba(22,22,22,.95);
+    --footer-bg:       #161616;
+    --footer-border:   rgba(201,168,76,.14);
+    --footer-muted:    rgba(240,237,230,.62);
+    --footer-active-bg:#C9A84C;
+    --footer-active-text:#111111;
+    --footer-hover:    rgba(201,168,76,.10);
+    --footer-shadow:   0 14px 36px rgba(0,0,0,.46);
+    --card-shadow:     0 2px 12px rgba(0,0,0,.4);
+    /* Balance card in dark = gold glow */
+    --balance-border:  rgba(201,168,76,.40);
+    --balance-shadow:  0 0 0 1px rgba(201,168,76,.25), 0 4px 28px rgba(201,168,76,.10);
+    --balance-accent:  #C9A84C;
+    --balance-accent-dim: rgba(201,168,76,.15);
+    --balance-glow:    rgba(201,168,76,.18);
+    --balance-num:     #C9A84C;
+    --ann-bg:          #1E0A0A;
+    --ann-text:        #F0C0C0;
+    --ann-border:      #CC3333;
+    --sidebar-active-bg:   #242118;
+    --sidebar-active-text: #C9A84C;
+    --btn-hover:       rgba(255,255,255,.05);
+    --menu-bg:              #131313;
+    --menu-text:            #F0EDE6;
+    --menu-muted:           rgba(255,255,255,.58);
+    --menu-divider:         rgba(255,255,255,.08);
+    --menu-head-bg:         linear-gradient(135deg,#1A1A1A,#222222);
+    --menu-panel-border:    rgba(201,168,76,.14);
+    --menu-avatar-bg:       #252525;
+    --menu-close-bg:        rgba(255,255,255,.06);
+    --menu-close-text:      #ffffff;
+    --menu-chip-bg:         rgba(201,168,76,.08);
+    --menu-chip-border:     rgba(255,255,255,.08);
+  }
+
+  /* ── Global ── */
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "YekanBakhFaNum", system-ui, sans-serif;
+    min-height: max(884px, 100dvh);
+    transition: background-color .25s, color .2s;
+  }
+
+  /* ── Initial loading skeleton ── */
+  #app-skeleton {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--bg);
+    transition: opacity .28s ease, visibility .28s ease;
+    overflow: hidden;
+  }
+  #app-skeleton.skeleton-hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .sk-shell {
+    min-height: 100dvh;
+    padding: 4.5rem 1rem 5.5rem;
+    overflow: hidden;
+  }
+  .sk-container {
+    width: min(100%, 72rem);
+    margin-inline: auto;
+  }
+  .sk-header {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    height: 3.5rem;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--header-border);
+    box-shadow: var(--header-shadow);
+    z-index: 1;
+  }
+  .sk-header-inner {
+    width: min(100%, 72rem);
+    height: 100%;
+    margin-inline: auto;
+    padding-inline: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+  }
+  .sk-row,
+  .sk-pill,
+  .sk-line,
+  .sk-circle,
+  .sk-block {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, var(--surface-low), var(--surface-high), var(--surface-low));
+    background-size: 220% 100%;
+    animation: skeleton-shimmer 1.25s ease-in-out infinite;
+  }
+  .sk-card {
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    background-color: var(--surface);
+    box-shadow: var(--card-shadow);
+  }
+  .sk-card-balance {
+    border-color: var(--border);
+    box-shadow: var(--card-shadow);
+  }
+  .sk-pill { border-radius: 9999px; }
+  .sk-line { height: .75rem; border-radius: 9999px; }
+  .sk-circle { border-radius: 9999px; }
+  .sk-ann {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: none;
+  }
+  .sk-footer {
+    position: fixed;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1rem;
+    height: 3.5rem;
+    max-width: 360px;
+    margin-inline: auto;
+    border-radius: 9999px;
+    background: var(--shared-footer-bg, var(--footer-bg));
+    border: 1px solid var(--shared-footer-border, var(--footer-border));
+    box-shadow: var(--shared-footer-shadow, var(--footer-shadow));
+  }
+  @keyframes skeleton-shimmer {
+    0% { background-position: 120% 0; }
+    100% { background-position: -120% 0; }
+  }
+  @keyframes announcement-blink {
+    0%, 100% { opacity: 1; filter: brightness(1); }
+    50% { opacity: .45; filter: brightness(1.2); }
+  }
+  .announcement-blink {
+    animation: announcement-blink 1.1s ease-in-out infinite;
+  }
+  @media (min-width: 768px) {
+    .sk-shell { padding: 2rem 2rem 3rem; }
+    .sk-header {
+      position: sticky;
+      height: 4rem;
+    }
+    .sk-header-inner { padding-inline: 2rem; }
+    .sk-footer { display: none; }
+  }
+
+  /* ── Reusable theme classes ── */
+  .th-surface  { background-color: var(--surface); }
+  .th-low      { background-color: var(--surface-low); }
+  .th-mid      { background-color: var(--surface-mid); }
+  .th-high     { background-color: var(--surface-high); }
+  .th-top      { background-color: var(--surface-top); }
+  .th-text     { color: var(--text); }
+  .th-muted    { color: var(--text-muted); }
+  .th-faint    { color: var(--text-faint); }
+  .th-primary  { color: var(--primary); }
+  .th-buy      { color: var(--buy); }
+  .th-sell     { color: var(--sell); }
+  .th-border   { border-color: var(--border); }
+  .th-divide > * + * { border-top: 1px solid var(--border); }
+
+  .th-btn {
+    color: var(--text);
+    border-radius: 9999px;
+    padding: .5rem;
+    cursor: pointer;
+    transition: background-color .15s;
+  }
+  .th-btn:hover { background-color: var(--btn-hover); }
+
+  /* Theme toggle pill */
+  .theme-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    padding: .3rem .7rem .3rem .5rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: var(--surface-low);
+    cursor: pointer;
+    transition: all .2s;
+    color: var(--text-muted);
+    font-size: .75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .theme-pill:hover { border-color: var(--primary); color: var(--primary); }
+  .theme-pill .material-symbols-outlined { font-size: 1.1rem; transition: transform .4s; }
+  .theme-pill:hover .material-symbols-outlined { transform: rotate(20deg); }
+
+  /* Price row hover */
+  .price-row { transition: background-color .15s; }
+  .price-row:hover { background-color: var(--surface-high) !important; }
+  .price-cell-buy, .price-cell-sell { cursor: pointer; transition: opacity .15s; }
+  .price-cell-buy:hover, .price-cell-sell:hover { opacity: .85; }
+
+  /* Modal chart */
+  .price-chart-grid line { stroke: var(--border-soft); stroke-width: .7; }
+  .price-chart-axis { color: var(--text-faint); }
+  .price-chart-line {
+    fill: none;
+    stroke: var(--chart-color, #1F9D7A);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 4px 10px var(--chart-glow, rgba(31,157,122,.18)));
+  }
+  .price-chart-area { fill: url(#priceModalGradient); }
+  .price-chart-point { fill: var(--surface); stroke: var(--chart-color, #1F9D7A); stroke-width: 2.2; }
+
+  .footer-nav-link:hover {
+    background: var(--footer-hover);
+    color: var(--primary) !important;
+  }
+
+  /* Sidebar nav links hover */
+  .nav-link:hover {
+    background-color: var(--surface-high);
+    color: var(--text) !important;
+  }
+
+  /* ── Header nav links ── */
+  .header-nav-link:hover:not(.active) {
+    background: var(--header-btn-hover);
+    color: var(--header-text) !important;
+  }
+
+  /* ── Header icon buttons ── */
+  .header-icon-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: background .15s;
+    background: transparent;
+    border: none;
+  }
+  .header-icon-btn:hover { background: var(--header-btn-hover); }
+
+  .mobile-offcanvas-link {
+    color: var(--menu-muted);
+    transition: background-color .18s, color .18s, border-color .18s;
+  }
+  .mobile-offcanvas-link:hover {
+    color: var(--primary);
+  }
+  .mobile-menu-bank-link {
+    background: var(--menu-chip-bg);
+    border: 1px solid var(--menu-chip-border);
+    color: var(--menu-text);
+  }
+
+  /* ── Live price flash animation ── */
+  @keyframes priceFlash {
+    0%   { opacity: 1; }
+    30%  { opacity: .4; }
+    60%  { opacity: 1; }
+  }
+  .price-flash { animation: priceFlash .45s ease; }
+
+  /* ── Mobile menu animation ── */
+  #mobile-menu.open {
+    pointer-events: auto;
+  }
+  #mobile-menu.open #mobile-menu-backdrop {
+    background: rgba(0,0,0,.62);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  #mobile-menu.open #mobile-menu-panel {
+    transform: translateX(0);
+  }
+
+  /* ── Page body offset ── */
+  .page-body-offset {
+    padding-top: 3.5rem; /* 56px = h-14 */
+  }
+  @media (min-width: 768px) {
+    .page-body-offset { padding-top: 2rem; }
+  }
+
+  /* Announcement marquee */
+  @keyframes marquee {
+    0%   { transform: translateX(100%); }
+    100% { transform: translateX(-200%); }
+  }
+</style>
+
+</head>
+
+<body class="pb-24 md:pb-0 overflow-x-hidden" data-tabrizi-page="home">
+
+<!-- ══════════════════════════════════════
+     INITIAL LOADING SKELETON
+══════════════════════════════════════ -->
+<div id="app-skeleton" aria-hidden="true">
+  <div class="sk-header">
+    <div class="sk-header-inner">
+      <div class="flex items-center gap-2">
+        <div class="sk-circle w-8 h-8"></div>
+        <div class="sk-line w-24 h-3"></div>
+      </div>
+      <div class="hidden md:flex items-center gap-2 flex-1 justify-center">
+        <div class="sk-pill w-20 h-8"></div>
+        <div class="sk-pill w-24 h-8"></div>
+        <div class="sk-pill w-24 h-8"></div>
+        <div class="sk-pill w-24 h-8"></div>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="hidden md:block sk-pill w-40 h-8"></div>
+        <div class="sk-circle w-9 h-9"></div>
+        <div class="sk-circle w-9 h-9"></div>
+        <div class="sk-circle w-9 h-9"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sk-shell">
+    <div class="sk-container">
+      <div class="md:flex md:gap-6 md:items-start">
+        <main class="space-y-5 md:flex-1 md:max-w-4xl md:ml-auto">
+          <!-- Announcement -->
+          <div class="sk-card sk-ann rounded-xl py-2.5 px-4 flex items-center gap-3">
+            <div class="sk-circle w-2 h-2 shrink-0"></div>
+            <div class="sk-line w-11/12 h-3"></div>
+          </div>
+
+          <!-- Balance Card -->
+          <section class="sk-card sk-card-balance p-5 relative overflow-hidden">
+            <div class="flex justify-between items-center relative z-10 gap-4">
+              <div class="space-y-3 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <div class="sk-circle w-5 h-5"></div>
+                  <div class="sk-line w-24 h-3"></div>
+                </div>
+                <div class="space-y-2">
+                  <div class="sk-line w-28 h-8"></div>
+                  <div class="sk-line w-36 h-3"></div>
+                </div>
+              </div>
+              <div class="flex items-end gap-[3px] h-12 shrink-0">
+                <div class="sk-pill w-[5px] h-[30%]"></div>
+                <div class="sk-pill w-[5px] h-[50%]"></div>
+                <div class="sk-pill w-[5px] h-[38%]"></div>
+                <div class="sk-pill w-[5px] h-[65%]"></div>
+                <div class="sk-pill w-[5px] h-[55%]"></div>
+                <div class="sk-pill w-[5px] h-[85%]"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Price Table -->
+          <section class="sk-card overflow-hidden">
+            <div class="h-11 border-b px-5 grid grid-cols-3 items-center gap-3" style="border-color:var(--border); background:var(--surface-low);">
+              <div class="sk-line w-16 h-3"></div>
+              <div class="sk-line w-20 h-3 mx-auto"></div>
+              <div class="sk-line w-20 h-3 mr-auto"></div>
+            </div>
+            <div>
+              <div class="h-12 px-5 grid grid-cols-3 items-center gap-3 border-b" style="border-color:var(--border);">
+                <div class="sk-line w-24 h-3"></div>
+                <div class="sk-line w-20 h-3 mx-auto"></div>
+                <div class="sk-line w-20 h-3 mr-auto"></div>
+              </div>
+              <div class="h-12 px-5 grid grid-cols-3 items-center gap-3 border-b" style="border-color:var(--border); background:var(--surface-low);">
+                <div class="sk-line w-24 h-3"></div>
+                <div class="sk-line w-20 h-3 mx-auto"></div>
+                <div class="sk-line w-20 h-3 mr-auto"></div>
+              </div>
+              <div class="h-12 px-5 grid grid-cols-3 items-center gap-3 border-b" style="border-color:var(--border);">
+                <div class="sk-line w-20 h-3"></div>
+                <div class="sk-line w-24 h-3 mx-auto"></div>
+                <div class="sk-line w-24 h-3 mr-auto"></div>
+              </div>
+              <div class="h-12 px-5 grid grid-cols-3 items-center gap-3" style="background:var(--surface-low);">
+                <div class="sk-line w-16 h-3"></div>
+                <div class="sk-line w-20 h-3 mx-auto"></div>
+                <div class="sk-line w-20 h-3 mr-auto"></div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <aside class="hidden md:block w-80 lg:w-[340px] shrink-0">
+          <div class="sk-card h-[430px] overflow-hidden">
+            <div class="p-5 border-b" style="border-color:var(--border);">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="sk-circle w-6 h-6"></div>
+                  <div class="space-y-2">
+                    <div class="sk-line w-28 h-3"></div>
+                    <div class="sk-line w-20 h-2"></div>
+                  </div>
+                </div>
+                <div class="sk-circle w-9 h-9"></div>
+              </div>
+            </div>
+            <div class="p-3 space-y-2">
+              <div class="sk-card h-11 rounded-xl"></div>
+              <div class="sk-line w-44 h-9 mx-4"></div>
+              <div class="sk-line w-40 h-9 mx-4"></div>
+              <div class="sk-line w-36 h-9 mx-4"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <div class="sk-footer md:hidden">
+    <div class="h-full flex items-center justify-between px-2">
+      <div class="sk-pill w-20 h-10"></div>
+      <div class="sk-circle w-10 h-10"></div>
+      <div class="sk-circle w-10 h-10"></div>
+      <div class="sk-circle w-10 h-10"></div>
+      <div class="sk-circle w-10 h-10"></div>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var done = false;
+    function hideSkeleton() {
+      if (done) return;
+      done = true;
+      var skeleton = document.getElementById('app-skeleton');
+      if (!skeleton) return;
+      skeleton.classList.add('skeleton-hide');
+      window.setTimeout(function () {
+        if (skeleton && skeleton.parentNode) skeleton.parentNode.removeChild(skeleton);
+      }, 320);
+    }
+
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      window.setTimeout(hideSkeleton, 650);
+    } else {
+      document.addEventListener('DOMContentLoaded', function () {
+        window.setTimeout(hideSkeleton, 650);
+      }, { once: true });
+      window.addEventListener('load', function () {
+        window.setTimeout(hideSkeleton, 450);
+      }, { once: true });
+    }
+
+    // Hard fallback: the skeleton must never block the app.
+    window.setTimeout(hideSkeleton, 1800);
+  })();
+</script>
+
+<!-- ══════════════════════════════════════
+     HEADER
+══════════════════════════════════════ -->
+<div id="tabrizi-chrome-mount"></div>
+
+<div class="pt-16 md:pt-8 px-4 md:px-8">
+  <div class="max-w-lg md:max-w-6xl mx-auto md:flex md:gap-6 md:items-start">
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="space-y-5 md:flex-1 md:max-w-4xl md:ml-auto">
+
+      <!-- Announcement -->
+      <div class="rounded-xl py-2.5 px-4 flex items-center gap-3"
+           style="background-color:var(--ann-bg); border:1px solid rgba(201,168,76,.25);">
+        <span class="w-2 h-2 rounded-full shrink-0 animate-pulse" style="background-color:var(--ann-border);"></span>
+        <p class="announcement-blink text-sm font-medium" style="color:var(--ann-text);">
+          بازار امروز با نوسانات جزئی همراه است. لطفاً در ثبت سفارشات دقت فرمایید.
+        </p>
+      </div>
+
+      <!-- Balance Card -->
+      <section class="rounded-2xl p-5 relative overflow-hidden border"
+               style="background-color:var(--surface); box-shadow:var(--balance-shadow); border-color:var(--balance-border);">
+        <!-- Subtle glow — copper in light, gold in dark -->
+        <div class="absolute -top-10 -right-10 w-28 h-28 rounded-full blur-[40px] pointer-events-none"
+             style="background-color:var(--balance-glow);"></div>
+        <div class="flex justify-between items-center relative z-10 gap-4">
+          <div class="space-y-2.5 min-w-0">
+            <!-- Label row -->
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-base" style="color:var(--balance-accent);">account_balance_wallet</span>
+              <span class="text-xs font-medium" style="color:var(--text-muted);">موجودی کل تخمینی</span>
+            </div>
+            <!-- Primary amount -->
+            <div class="space-y-0.5">
+              <p class="text-3xl font-label font-bold tracking-tight leading-none" style="color:var(--balance-num);">
+                <span id="wallet-estimated-total">—</span>
+                <span class="text-lg font-body font-normal" style="color:var(--balance-accent);">ریال</span>
+              </p>
+              <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-label font-semibold" style="color:var(--balance-num); opacity:.85;"><span>طلا: <span id="wallet-gold-total">—</span></span><span>ریال: <span id="wallet-rial-summary">—</span></span></div>
+            </div>
+          </div>
+
+          <!-- Sparkline -->
+          <div class="flex items-end gap-[3px] h-12 shrink-0">
+            <div class="w-[5px] rounded-t-sm h-[30%]" style="background:var(--balance-accent); opacity:.25;"></div>
+            <div class="w-[5px] rounded-t-sm h-[50%]" style="background:var(--balance-accent); opacity:.40;"></div>
+            <div class="w-[5px] rounded-t-sm h-[38%]" style="background:var(--balance-accent); opacity:.30;"></div>
+            <div class="w-[5px] rounded-t-sm h-[65%]" style="background:var(--balance-accent); opacity:.55;"></div>
+            <div class="w-[5px] rounded-t-sm h-[55%]" style="background:var(--balance-accent); opacity:.42;"></div>
+            <div class="w-[5px] rounded-t-sm h-[85%] relative" style="background:var(--balance-accent); opacity:.80;">
+              <div class="absolute -top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full animate-pulse"
+                   style="background:var(--balance-accent);"></div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Price Table -->
+      <section class="space-y-3">
+        <div class="flex justify-between items-end px-1">
+          <h3 class="text-lg font-headline font-bold" style="color:var(--primary);">آخرین قیمت‌ها</h3>
+          <a href="qeimat.html" class="text-xs font-label flex items-center gap-1 hover:opacity-80 transition" style="color:var(--primary);">
+            <span class="material-symbols-outlined" style="font-size:.9rem;">schedule</span>
+            <span id="home-prices-updated">به‌روزرسانی: —</span>
+          </a>
+        </div>
+        <div class="rounded-2xl overflow-hidden border"
+             style="background-color:var(--surface); border-color:var(--border); box-shadow:var(--card-shadow);">
+          <!-- Table head -->
+          <div class="grid grid-cols-3 px-5 py-3 border-b text-xs font-semibold"
+               style="background-color:var(--surface-low); border-color:var(--border); color:var(--text-faint);">
+            <div class="text-right">محصول</div>
+            <div class="text-center">بخرید <span class="block text-[9px] font-normal opacity-70">گرم / مثقال</span></div>
+            <div class="text-left">بفروشید <span class="block text-[9px] font-normal opacity-70">گرم / مثقال</span></div>
+          </div>
+          <!-- Rows: از API پر می‌شود (asli-page.js) -->
+          <div id="home-prices-list">
+            <div class="price-row grid grid-cols-3 px-5 py-3.5 items-center border-b select-none"
+                 data-product="طلای ۲۴ نقدی" data-unit="۱ گرم" data-buy="۴۴,۸۰۰,۰۰۰" data-sell="۴۴,۵۰۰,۰۰۰" data-high="۴۵,۲۰۰,۰۰۰" data-avg="۴۴,۶۵۰,۰۰۰" data-low="۴۴,۱۵۰,۰۰۰" data-change="+۲.۳٪" data-time="۱۴:۳۰" data-series="44150000,44220000,44480000,44310000,44690000,44540000,44820000,44760000,45040000,45200000"
+                 style="background-color:var(--surface); border-color:var(--border);">
+              <div class="text-sm font-medium text-right" style="color:var(--text);">طلای ۲۴ نقدی</div>
+              <div class="price-cell-buy text-sm font-label text-center font-semibold" style="color:var(--buy);" role="button" tabindex="0">۴۴,۸۰۰,۰۰۰</div>
+              <div class="price-cell-sell text-sm font-label text-left font-semibold" style="color:var(--sell);" role="button" tabindex="0">۴۴,۵۰۰,۰۰۰</div>
+            </div>
+            <div class="price-row grid grid-cols-3 px-5 py-3.5 items-center border-b select-none"
+                 data-product="طلای ۱۸ نقدی" data-unit="۱ گرم" data-buy="۳۳,۶۰۰,۰۰۰" data-sell="۳۳,۳۷۵,۰۰۰" data-high="۳۳,۹۰۰,۰۰۰" data-avg="۳۳,۴۸۰,۰۰۰" data-low="۳۳,۰۵۰,۰۰۰" data-change="-۰.۶٪" data-time="۱۴:۲۸" data-series="33900000,33780000,33840000,33690000,33510000,33620000,33400000,33350000,33420000,33375000"
+                 style="background-color:var(--surface-low); border-color:var(--border);">
+              <div class="text-sm font-medium text-right" style="color:var(--text);">طلای ۱۸ نقدی</div>
+              <div class="price-cell-buy text-sm font-label text-center font-semibold" style="color:var(--buy);" role="button" tabindex="0">۳۳,۶۰۰,۰۰۰</div>
+              <div class="price-cell-sell text-sm font-label text-left font-semibold" style="color:var(--sell);" role="button" tabindex="0">۳۳,۳۷۵,۰۰۰</div>
+            </div>
+            <div class="price-row grid grid-cols-3 px-5 py-3.5 items-center border-b select-none"
+                 data-product="تمام سکه" data-unit="۱ عدد" data-buy="۴۱۵,۰۰۰,۰۰۰" data-sell="۴۱۰,۰۰۰,۰۰۰" data-high="۴۲۱,۵۰۰,۰۰۰" data-avg="۴۱۳,۲۰۰,۰۰۰" data-low="۴۰۶,۸۰۰,۰۰۰" data-change="+۱.۹٪" data-time="۱۴:۲۶" data-series="411000000,408500000,406800000,410200000,417600000,421500000,416200000,412800000,414600000,419200000"
+                 style="background-color:var(--surface); border-color:var(--border);">
+              <div class="text-sm font-medium text-right" style="color:var(--text);">تمام سکه</div>
+              <div class="price-cell-buy text-sm font-label text-center font-semibold" style="color:var(--buy);" role="button" tabindex="0">۴۱۵,۰۰۰,۰۰۰</div>
+              <div class="price-cell-sell text-sm font-label text-left font-semibold" style="color:var(--sell);" role="button" tabindex="0">۴۱۰,۰۰۰,۰۰۰</div>
+            </div>
+            <div class="price-row grid grid-cols-3 px-5 py-3.5 items-center border-b select-none"
+                 data-product="نیم سکه" data-unit="۱ عدد" data-buy="۲۲۸,۰۰۰,۰۰۰" data-sell="۲۲۵,۰۰۰,۰۰۰" data-high="۲۳۱,۲۰۰,۰۰۰" data-avg="۲۲۶,۹۰۰,۰۰۰" data-low="۲۲۳,۵۰۰,۰۰۰" data-change="+۰.۲٪" data-time="۱۴:۲۴" data-series="226900000,227300000,226100000,228400000,226800000,227000000,225900000,227600000,226700000,228000000"
+                 style="background-color:var(--surface-low); border-color:var(--border);">
+              <div class="text-sm font-medium text-right" style="color:var(--text);">نیم سکه</div>
+              <div class="price-cell-buy text-sm font-label text-center font-semibold" style="color:var(--buy);" role="button" tabindex="0">۲۲۸,۰۰۰,۰۰۰</div>
+              <div class="price-cell-sell text-sm font-label text-left font-semibold" style="color:var(--sell);" role="button" tabindex="0">۲۲۵,۰۰۰,۰۰۰</div>
+            </div>
+            <div class="price-row grid grid-cols-3 px-5 py-3.5 items-center border-b select-none"
+                 data-product="ربع سکه" data-unit="۱ عدد" data-buy="۱۴۵,۰۰۰,۰۰۰" data-sell="۱۴۲,۰۰۰,۰۰۰" data-high="۱۴۸,۴۰۰,۰۰۰" data-avg="۱۴۴,۳۰۰,۰۰۰" data-low="۱۴۰,۹۰۰,۰۰۰" data-change="-۱.۱٪" data-time="۱۴:۲۲" data-series="147600000,148400000,146900000,145800000,143200000,144100000,142300000,140900000,142000000,141700000"
+                 style="background-color:var(--surface); border-color:var(--border);">
+              <div class="text-sm font-medium text-right" style="color:var(--text);">ربع سکه</div>
+              <div class="price-cell-buy text-sm font-label text-center font-semibold" style="color:var(--buy);" role="button" tabindex="0">۱۴۵,۰۰۰,۰۰۰</div>
+              <div class="price-cell-sell text-sm font-label text-left font-semibold" style="color:var(--sell);" role="button" tabindex="0">۱۴۲,۰۰۰,۰۰۰</div>
+            </div>
+            <div class="price-row grid grid-cols-3 px-5 py-3.5 items-center select-none"
+                 data-product="شمش طلا" data-unit="۱۰۰ گرم" data-buy="۴,۵۰۰,۰۰۰,۰۰۰" data-sell="۴,۴۵۰,۰۰۰,۰۰۰" data-high="۴,۵۸۰,۰۰۰,۰۰۰" data-avg="۴,۴۹۵,۰۰۰,۰۰۰" data-low="۴,۴۲۰,۰۰۰,۰۰۰" data-change="+۳.۶٪" data-time="۱۴:۲۰" data-series="4420000000,4445000000,4430000000,4460000000,4525000000,4488000000,4510000000,4562000000,4540000000,4580000000"
+                 style="background-color:var(--surface-low);">
+              <div class="text-sm font-medium text-right" style="color:var(--text);">شمش طلا</div>
+              <div class="price-cell-buy text-sm font-label text-center font-semibold" style="color:var(--buy);" role="button" tabindex="0">۴,۵۰۰,۰۰۰,۰۰۰</div>
+              <div class="price-cell-sell text-sm font-label text-left font-semibold" style="color:var(--sell);" role="button" tabindex="0">۴,۴۵۰,۰۰۰,۰۰۰</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main><!-- /main -->
+
+    <!-- ── DESKTOP SIDEBAR ── -->
+    <aside class="hidden md:block w-80 lg:w-[340px] shrink-0 sticky top-24">
+      <div class="rounded-2xl overflow-hidden"
+           style="background-color:var(--surface); border:1px solid var(--border); box-shadow:var(--card-shadow);">
+        <div class="p-5 border-b" style="border-color:var(--border);">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 text-xs font-bold mb-1" style="color:var(--primary);">
+                <span class="material-symbols-outlined icon-fill" style="font-size:1.05rem;">account_balance_wallet</span>
+                پنل سریع حساب
+              </div>
+              <div id="dash-sidebar-gold" class="text-xl font-black font-label" style="color:var(--text);">—</div>
+              <div id="dash-sidebar-rial" class="text-xs mt-1" style="color:var(--text-muted);">ارزش تقریبی: —</div>
+            </div>
+            <a href="kif.html" class="w-10 h-10 rounded-2xl flex items-center justify-center transition active:scale-95"
+               style="background:var(--surface-low); color:var(--primary); border:1px solid var(--border);" aria-label="مشاهده کیف پول">
+              <span class="material-symbols-outlined">chevron_left</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="p-4 grid grid-cols-2 gap-2">
+          <button type="button" onclick="openBuyModal({ product: 'طلای ۱۸ عیار', unit: '۱ گرم', price: '۴۲,۸۵۰,۰۰۰' })"
+                  class="rounded-xl py-3 px-3 flex items-center justify-center gap-2 font-bold transition active:scale-[.98]"
+                  style="background:rgba(26,120,67,.12); color:var(--buy); border:1px solid rgba(26,120,67,.18);">
+            <span class="material-symbols-outlined" style="font-size:1.1rem;">add</span>
+            خرید
+          </button>
+          <button type="button" onclick="openSellModal({ product: 'طلای ۱۸ عیار', unit: '۱ گرم', price: '۴۲,۹۰۰,۰۰۰' })"
+                  class="rounded-xl py-3 px-3 flex items-center justify-center gap-2 font-bold transition active:scale-[.98]"
+                  style="background:rgba(170,30,30,.12); color:var(--sell); border:1px solid rgba(170,30,30,.18);">
+            <span class="material-symbols-outlined" style="font-size:1.1rem;">remove</span>
+            فروش
+          </button>
+        </div>
+
+        <div class="px-4 pb-4">
+          <div class="rounded-2xl p-4 space-y-3" style="background:var(--surface-low); border:1px solid var(--border);">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold" style="color:var(--text-muted);">درخواست‌های فعال</span>
+              <a href="dr.html" class="text-xs font-bold" style="color:var(--primary);">مشاهده</a>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="rounded-xl p-2 text-center" style="background:var(--surface); border:1px solid var(--border);">
+                <div class="font-black" style="color:var(--text);" data-dash-stat="pending">0</div>
+                <div class="text-[10px]" style="color:var(--text-muted);">بررسی</div>
+              </div>
+              <div class="rounded-xl p-2 text-center" style="background:var(--surface); border:1px solid var(--border);">
+                <div class="font-black" style="color:var(--buy);" data-dash-stat="approved">0</div>
+                <div class="text-[10px]" style="color:var(--text-muted);">تایید</div>
+              </div>
+              <div class="rounded-xl p-2 text-center" style="background:var(--surface); border:1px solid var(--border);">
+                <div class="font-black" style="color:var(--sell);" data-dash-stat="cancelled">0</div>
+                <div class="text-[10px]" style="color:var(--text-muted);">خطا</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="px-4 pb-4 space-y-2">
+          <a href="qeimat.html" class="flex items-center justify-between rounded-xl px-4 py-3 transition active:scale-[.99]"
+             style="background:var(--surface-low); color:var(--text); border:1px solid var(--border);">
+            <span class="flex items-center gap-2 text-sm font-bold"><span class="material-symbols-outlined" style="font-size:1.1rem; color:var(--primary);">monitoring</span>قیمت‌های لحظه‌ای</span>
+            <span class="material-symbols-outlined" style="font-size:1rem; color:var(--text-muted);">chevron_left</span>
+          </a>
+          <a href="kif.html" class="flex items-center justify-between rounded-xl px-4 py-3 transition active:scale-[.99]"
+             style="background:var(--surface-low); color:var(--text); border:1px solid var(--border);">
+            <span class="flex items-center gap-2 text-sm font-bold"><span class="material-symbols-outlined" style="font-size:1.1rem; color:var(--primary);">account_balance_wallet</span>مدیریت دارایی</span>
+            <span class="material-symbols-outlined" style="font-size:1rem; color:var(--text-muted);">chevron_left</span>
+          </a>
+          <a href="dr.html" class="flex items-center justify-between rounded-xl px-4 py-3 transition active:scale-[.99]"
+             style="background:var(--surface-low); color:var(--text); border:1px solid var(--border);">
+            <span class="flex items-center gap-2 text-sm font-bold"><span class="material-symbols-outlined" style="font-size:1.1rem; color:var(--primary);">receipt_long</span>پیگیری درخواست‌ها</span>
+            <span class="material-symbols-outlined" style="font-size:1rem; color:var(--text-muted);">chevron_left</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PRICE DETAIL MODAL
+══════════════════════════════════════ -->
+<div id="price-modal" class="hidden fixed inset-0 z-[80] px-4 md:px-8 items-end justify-center">
+  <button type="button" class="absolute inset-0 bg-black/55 backdrop-blur-sm" aria-label="بستن جزئیات قیمت" onclick="closePriceModal()"></button>
+
+  <section class="relative w-full max-w-lg md:max-w-4xl max-h-[86dvh] overflow-hidden rounded-t-[24px] md:rounded-t-[28px] border shadow-2xl"
+           style="background:var(--surface); border-color:var(--border);">
+    <!-- Drag handle -->
+    <div class="flex justify-center pt-3 pb-1">
+      <span class="w-11 h-1.5 rounded-full" style="background:var(--surface-high);"></span>
+    </div>
+
+    <div class="overflow-y-auto max-h-[84dvh] p-5 md:p-6">
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <h2 id="modal-product" class="text-xl md:text-2xl font-headline font-bold" style="color:var(--text);">طلای ۲۴ نقدی</h2>
+          </div>
+          <div class="flex items-center gap-2 text-xs" style="color:var(--text-muted);">
+            <span id="modal-unit">۱ گرم</span>
+            <span class="w-1 h-1 rounded-full" style="background:var(--text-faint);"></span>
+            <span>آخرین معامله: <span id="modal-time" class="font-label">۱۴:۳۰</span></span>
+          </div>
+        </div>
+        <button type="button" onclick="closePriceModal()" class="w-9 h-9 rounded-full flex items-center justify-center transition-colors"
+                style="background:var(--surface-low); color:var(--text); border:1px solid var(--border);">
+          <span class="material-symbols-outlined" style="font-size:1.15rem;">close</span>
+        </button>
+      </div>
+
+      <!-- Buy/Sell cards -->
+      <div class="grid grid-cols-2 gap-3 mb-5">
+        <div class="price-modal-quote price-modal-quote--buy rounded-2xl p-4 border relative overflow-hidden" style="background:rgba(26,120,67,.08); border-color:rgba(26,120,67,.18);">
+          <p class="price-modal-quote__label">قیمت خرید</p>
+          <div class="price-modal-quote__stack">
+            <div class="price-modal-quote__line price-modal-quote__line--gram">
+              <span id="modal-buy" class="price-modal-quote__value font-label">۴۴,۸۰۰,۰۰۰</span>
+              <span id="modal-buy-unit" class="price-modal-quote__unit">ریال / گرم</span>
+            </div>
+            <div id="modal-buy-mesghal-wrap" class="price-modal-quote__line price-modal-quote__line--mesghal hidden">
+              <span id="modal-buy-mesghal" class="price-modal-quote__value price-modal-quote__value--mesghal font-label">—</span>
+              <span class="price-modal-quote__unit">ریال / مثقال</span>
+            </div>
+          </div>
+        </div>
+        <div class="price-modal-quote price-modal-quote--sell rounded-2xl p-4 border relative overflow-hidden" style="background:rgba(170,30,30,.08); border-color:rgba(170,30,30,.18);">
+          <p class="price-modal-quote__label">قیمت فروش</p>
+          <div class="price-modal-quote__stack">
+            <div class="price-modal-quote__line price-modal-quote__line--gram">
+              <span id="modal-sell" class="price-modal-quote__value font-label">۴۴,۵۰۰,۰۰۰</span>
+              <span id="modal-sell-unit" class="price-modal-quote__unit">ریال / گرم</span>
+            </div>
+            <div id="modal-sell-mesghal-wrap" class="price-modal-quote__line price-modal-quote__line--mesghal hidden">
+              <span id="modal-sell-mesghal" class="price-modal-quote__value price-modal-quote__value--mesghal font-label">—</span>
+              <span class="price-modal-quote__unit">ریال / مثقال</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="rounded-2xl p-4 border mb-5" style="background:var(--surface-low); border-color:var(--border);">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full animate-pulse" style="background:#2DC870;"></span>
+              <div class="text-sm font-bold" style="color:var(--text);">نمودار لحظه‌ای قیمت</div>
+            </div>
+          </div>
+          <div class="text-left">
+            <div id="modal-current-price" class="font-label text-base md:text-xl font-bold" style="color:var(--text);">۴۴,۸۰۰,۰۰۰</div>
+            <div id="modal-change-pill" class="flex items-center justify-end gap-1 mt-1 rounded-full px-2.5 py-1" style="background:rgba(45,200,112,.10); color:#2DC870;">
+              <span id="modal-change-icon" class="material-symbols-outlined icon-fill" style="font-size:1rem;">arrow_drop_up</span>
+              <span id="modal-change" class="text-xs font-label font-bold">+۱.۸٪</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative h-56 md:h-80 rounded-2xl overflow-hidden border" style="background:var(--surface); border-color:var(--border);">
+          <div class="absolute inset-x-4 top-3 flex items-center justify-between text-[10px] z-10" style="color:var(--text-faint);">
+            <span>بازه امروز</span>
+            <span>آخرین: <b id="modal-chart-time" class="font-label font-semibold">۱۴:۳۰</b></span>
+          </div>
+
+          <div class="absolute right-3 top-10 bottom-8 flex flex-col justify-between text-[10px] font-label z-10" style="color:var(--text-faint);">
+            <span id="modal-y-high">۴۵,۲۰۰,۰۰۰</span>
+            <span id="modal-y-avg">۴۴,۶۵۰,۰۰۰</span>
+            <span id="modal-y-low">۴۴,۱۵۰,۰۰۰</span>
+          </div>
+
+          <div id="modal-chart-viewport" class="absolute inset-y-8 left-3 right-20">
+            <canvas id="modal-chart-canvas" class="block w-full h-full"></canvas>
+          </div>
+
+          <div id="modal-chart-tooltip" class="absolute z-20 rounded-lg px-2.5 py-1.5 text-center shadow-lg border pointer-events-none"
+               style="background:var(--surface); border-color:var(--border); color:var(--text); left:18px; top:48px;">
+            <div id="modal-tooltip-price" class="font-label text-xs font-bold leading-none">۴۴,۸۰۰,۰۰۰</div>
+            <div id="modal-tooltip-time" class="text-[9px] mt-1 leading-none" style="color:var(--text-muted);">۱۴:۳۰</div>
+          </div>
+
+          <div class="absolute bottom-2 left-3 right-20 flex justify-between text-[10px] font-label" style="color:var(--text-faint);">
+            <span>۰۹:۰۰</span>
+            <span>۱۲:۰۰</span>
+            <span>۱۵:۰۰</span>
+            <span>۱۸:۰۰</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div id="price-modal-actions" class="grid grid-cols-2 gap-3">
+        <button type="button" id="price-modal-buy-btn" onclick="closePriceModal(); openBuyModal({ product: document.getElementById('modal-product').textContent, unit: document.getElementById('modal-unit').textContent, price: document.getElementById('modal-buy').textContent, slug: window.activePriceModalRow && window.activePriceModalRow.getAttribute('data-instrument-slug') })" class="rounded-2xl py-3.5 flex items-center justify-center gap-2 font-bold transition active:scale-[.98]"
+                style="background:rgba(26,120,67,.12); color:var(--buy); border:1px solid rgba(26,120,67,.18);">
+          <span class="material-symbols-outlined">add</span>
+          خرید
+        </button>
+        <button type="button" id="price-modal-sell-btn" onclick="closePriceModal(); openSellModal({ product: document.getElementById('modal-product').textContent, unit: document.getElementById('modal-unit').textContent, price: document.getElementById('modal-sell').textContent, slug: window.activePriceModalRow && window.activePriceModalRow.getAttribute('data-instrument-slug') })" class="rounded-2xl py-3.5 flex items-center justify-center gap-2 font-bold transition active:scale-[.98]"
+                style="background:rgba(170,30,30,.12); color:var(--sell); border:1px solid rgba(170,30,30,.18);">
+          <span class="material-symbols-outlined">remove</span>
+          فروش
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  /* ── Price detail modal ── */
+  function setText(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+
+  function formatPersianNumber(value) {
+    return Math.round(value).toString()
+      .replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+      .replace(/[0-9]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'[d]; });
+  }
+
+  function readSeries(row) {
+    return (row.dataset.series || '')
+      .split(',')
+      .map(function(value){ return Number(value.trim()); })
+      .filter(function(value){ return Number.isFinite(value); });
+  }
+
+  function hashString(value) {
+    var hash = 0;
+    for (var i = 0; i < value.length; i++) {
+      hash = ((hash << 5) - hash) + value.charCodeAt(i);
+      hash |= 0;
+    }
+    return Math.abs(hash) || 1;
+  }
+
+  function seededNoise(seed, index) {
+    var value = Math.sin(seed * 12.9898 + index * 78.233) * 43758.5453;
+    return (value - Math.floor(value)) * 2 - 1;
+  }
+
+  function buildMarketSeries(baseSeries, label) {
+    if (baseSeries.length < 2) return baseSeries.slice();
+
+    var seed = hashString(label);
+    var high = Math.max.apply(null, baseSeries);
+    var low = Math.min.apply(null, baseSeries);
+    var range = Math.max(high - low, 1);
+    var microAmp = range * 0.032;
+    var result = [];
+    var stepsPerSegment = 10;
+
+    for (var i = 0; i < baseSeries.length - 1; i++) {
+      var start = baseSeries[i];
+      var end = baseSeries[i + 1];
+      for (var step = 0; step < stepsPerSegment; step++) {
+        var t = step / stepsPerSegment;
+        var index = i * stepsPerSegment + step;
+        var eased = t * t * (3 - 2 * t);
+        var linear = start + (end - start) * eased;
+        var wave = Math.sin(index * 0.85 + seed * 0.01) * microAmp * 0.65;
+        var drift = Math.sin(index * 0.19 + seed * 0.03) * microAmp * 0.45;
+        var jitter = seededNoise(seed, index) * microAmp * 0.7;
+        result.push(Math.round(linear + wave + drift + jitter));
+      }
+    }
+
+    result.push(baseSeries[baseSeries.length - 1]);
+    return result;
+  }
+
+  function renderModalChart(row) {
+    var baseSeries = readSeries(row);
+    if (!baseSeries.length) return;
+    var series = buildMarketSeries(baseSeries, row.dataset.product || '');
+
+    var canvas = document.getElementById('modal-chart-canvas');
+    if (!canvas) return;
+
+    var high = Math.max.apply(null, series);
+    var low = Math.min.apply(null, series);
+    var avg = series.reduce(function(sum, value){ return sum + value; }, 0) / series.length;
+    var range = Math.max(high - low, 1);
+    var pad = range * 0.12;
+    var yMax = high + pad;
+    var yMin = low - pad;
+    var yRange = Math.max(yMax - yMin, 1);
+
+    var viewport = document.getElementById('modal-chart-viewport');
+    var rect = (viewport || canvas).getBoundingClientRect();
+    var width = Math.max(Math.round(rect.width), window.innerWidth >= 768 ? 640 : 320);
+    var height = Math.max(Math.round(rect.height), window.innerWidth >= 768 ? 260 : 180);
+    var ratio = Math.min(3, Math.max(window.devicePixelRatio || 1, window.innerWidth >= 768 ? 2 : 1.5));
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+
+    var firstValue = series[0];
+    var lastValue = series[series.length - 1];
+    var isUp = lastValue >= firstValue;
+    var chartColor = isUp ? '#1F9D7A' : '#D94B4B';
+    var gridColor = getComputedStyle(document.documentElement).getPropertyValue('--border-soft').trim() || 'rgba(0,0,0,.06)';
+    var textColor = getComputedStyle(document.documentElement).getPropertyValue('--text-faint').trim() || 'rgba(0,0,0,.35)';
+    var surfaceColor = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim() || '#fff';
+    var tooltip = document.getElementById('modal-chart-tooltip');
+    var changePill = document.getElementById('modal-change-pill');
+    var changeIcon = document.getElementById('modal-change-icon');
+
+    var isDesktopChart = width >= 640;
+    var padX = isDesktopChart ? 16 : 12;
+    var padTop = isDesktopChart ? 14 : 10;
+    var padBottom = isDesktopChart ? 18 : 22;
+    var chartW = width - padX * 2;
+    var chartH = height - padTop - padBottom;
+
+    function xFor(index) {
+      return padX + (series.length === 1 ? chartW : (index / (series.length - 1)) * chartW);
+    }
+    function yFor(value) {
+      return padTop + chartH - ((value - yMin) / yRange) * chartH;
+    }
+
+    var points = series.map(function(value, index) {
+      return { x: xFor(index), y: yFor(value), value: value };
+    });
+
+    // Grid
+    ctx.save();
+    ctx.strokeStyle = gridColor;
+    ctx.lineWidth = isDesktopChart ? .65 : .85;
+    ctx.setLineDash([]);
+    [0, .16, .33, .5, .66, .83, 1].forEach(function(part) {
+      var x = padX + chartW * part;
+      ctx.beginPath();
+      ctx.moveTo(x, padTop);
+      ctx.lineTo(x, padTop + chartH);
+      ctx.stroke();
+    });
+    [0, .25, .5, .75, 1].forEach(function(part) {
+      var y = padTop + chartH * part;
+      ctx.beginPath();
+      ctx.moveTo(padX, y);
+      ctx.lineTo(padX + chartW, y);
+      ctx.stroke();
+    });
+    ctx.restore();
+
+    // Average dashed line
+    var avgY = yFor(avg);
+    ctx.save();
+    ctx.strokeStyle = chartColor;
+    ctx.globalAlpha = .28;
+    ctx.setLineDash([8, 8]);
+    ctx.beginPath();
+    ctx.moveTo(padX, avgY);
+    ctx.lineTo(padX + chartW, avgY);
+    ctx.stroke();
+    ctx.restore();
+
+    function drawPricePath(closePath) {
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, points[0].y);
+      for (var i = 1; i < points.length; i++) {
+        ctx.lineTo(points[i].x, points[i].y);
+      }
+      var lastPoint = points[points.length - 1];
+      if (closePath) {
+        ctx.lineTo(lastPoint.x, padTop + chartH);
+        ctx.lineTo(points[0].x, padTop + chartH);
+        ctx.closePath();
+      }
+    }
+
+    // Area fill like market charts
+    var gradient = ctx.createLinearGradient(0, padTop, 0, padTop + chartH);
+    gradient.addColorStop(0, isUp ? 'rgba(31,157,122,.30)' : 'rgba(217,75,75,.30)');
+    gradient.addColorStop(.55, isUp ? 'rgba(31,157,122,.09)' : 'rgba(217,75,75,.09)');
+    gradient.addColorStop(1, isUp ? 'rgba(31,157,122,0)' : 'rgba(217,75,75,0)');
+    ctx.fillStyle = gradient;
+    drawPricePath(true);
+    ctx.fill();
+
+    // Price line
+    ctx.save();
+    ctx.strokeStyle = chartColor;
+    ctx.lineWidth = isDesktopChart ? 1.15 : 1.75;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.shadowColor = isUp ? 'rgba(31,157,122,.22)' : 'rgba(217,75,75,.22)';
+    ctx.shadowBlur = isDesktopChart ? 2 : 6;
+    drawPricePath(false);
+    ctx.stroke();
+    ctx.restore();
+
+    // Last crosshair and point
+    var lastPoint = points[points.length - 1];
+    ctx.save();
+    ctx.strokeStyle = textColor;
+    ctx.globalAlpha = .45;
+    ctx.beginPath();
+    ctx.moveTo(lastPoint.x, padTop);
+    ctx.lineTo(lastPoint.x, padTop + chartH);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.save();
+    ctx.fillStyle = surfaceColor;
+    ctx.strokeStyle = chartColor;
+    ctx.lineWidth = isDesktopChart ? 1.8 : 2.4;
+    ctx.beginPath();
+    ctx.arc(lastPoint.x, lastPoint.y, isDesktopChart ? 3.4 : 4.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    if (tooltip) {
+      var viewportRect = (viewport || canvas).getBoundingClientRect();
+      var parentRect = tooltip.parentElement.getBoundingClientRect();
+      var leftPx = viewportRect.left - parentRect.left + lastPoint.x - 36;
+      var topPx = viewportRect.top - parentRect.top + lastPoint.y - 44;
+      leftPx = Math.max(8, Math.min(parentRect.width - 88, leftPx));
+      topPx = Math.max(34, Math.min(parentRect.height - 56, topPx));
+      tooltip.style.left = leftPx + 'px';
+      tooltip.style.top = topPx + 'px';
+      tooltip.style.borderColor = chartColor;
+    }
+
+    setText('modal-y-high', formatPersianNumber(high));
+    setText('modal-y-avg', formatPersianNumber(avg));
+    setText('modal-y-low', formatPersianNumber(low));
+    setText('modal-current-price', formatPersianNumber(lastValue));
+    setText('modal-tooltip-price', formatPersianNumber(lastValue));
+    setText('modal-chart-time', row.dataset.time || 'اکنون');
+    setText('modal-tooltip-time', row.dataset.time || 'اکنون');
+    if (changePill) {
+      changePill.style.color = chartColor;
+      changePill.style.background = isUp ? 'rgba(31,157,122,.12)' : 'rgba(217,75,75,.12)';
+    }
+    if (changeIcon) changeIcon.textContent = isUp ? 'arrow_drop_up' : 'arrow_drop_down';
+  }
+
+  function setPriceModalActions(mode) {
+    var actions = document.getElementById('price-modal-actions');
+    var buyBtn = document.getElementById('price-modal-buy-btn');
+    var sellBtn = document.getElementById('price-modal-sell-btn');
+    if (!actions || !buyBtn || !sellBtn) return;
+    var buyOnly = mode === 'buy';
+    var sellOnly = mode === 'sell';
+    buyBtn.classList.toggle('hidden', sellOnly);
+    sellBtn.classList.toggle('hidden', buyOnly);
+    actions.classList.toggle('grid-cols-1', buyOnly || sellOnly);
+    actions.classList.toggle('grid-cols-2', !buyOnly && !sellOnly);
+  }
+
+  function openPriceModal(row, mode) {
+    if (!row || !row.dataset) return;
+
+    setPriceModalActions(mode || null);
+
+    setText('modal-product', row.dataset.product || 'جزئیات قیمت');
+    setText('modal-unit', row.dataset.unit || '۱ واحد');
+    setText('modal-buy', row.dataset.buy || '-');
+    setText('modal-sell', row.dataset.sell || '-');
+    setText('modal-y-high', row.dataset.high || '-');
+    setText('modal-y-avg', row.dataset.avg || '-');
+    setText('modal-y-low', row.dataset.low || '-');
+    setText('modal-change', row.dataset.change || '+۰.۰٪');
+    setText('modal-time', row.dataset.time || 'اکنون');
+    if (window.TabriziAuth && window.TabriziAuth.applyGoldPriceModalFromRow) {
+      window.TabriziAuth.applyGoldPriceModalFromRow(row);
+    }
+
+    var modal = document.getElementById('price-modal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    window.activePriceModalRow = row;
+    requestAnimationFrame(function () {
+      renderModalChart(row);
+      requestAnimationFrame(function () {
+        renderModalChart(row);
+      });
+    });
+  }
+
+  function closePriceModal() {
+    var modal = document.getElementById('price-modal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+    window.activePriceModalRow = null;
+  }
+
+  if ('ResizeObserver' in window) {
+    var chartResizeObserver = new ResizeObserver(function () {
+      if (window.activePriceModalRow) renderModalChart(window.activePriceModalRow);
+    });
+    var chartViewport = document.getElementById('modal-chart-viewport');
+    if (chartViewport) chartResizeObserver.observe(chartViewport);
+  }
+
+  var homePricesList = document.getElementById('home-prices-list');
+  if (homePricesList) {
+    homePricesList.addEventListener('click', function (event) {
+      var buyCell = event.target.closest('.price-cell-buy');
+      if (buyCell) {
+        var rowBuy = buyCell.closest('.price-row');
+        if (rowBuy) openPriceModal(rowBuy, 'buy');
+        return;
+      }
+      var sellCell = event.target.closest('.price-cell-sell');
+      if (sellCell) {
+        var rowSell = sellCell.closest('.price-row');
+        if (rowSell) openPriceModal(rowSell, 'sell');
+      }
+    });
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closePriceModal();
+    if (event.key === 'Escape') {
+      var menu = document.getElementById('mobile-menu');
+      if (menu && menu.classList.contains('open') && typeof toggleMobileMenu === 'function') {
+        toggleMobileMenu(true);
+      }
+    }
+    if ((event.key === 'Enter' || event.key === ' ') && event.target) {
+      var mode = null;
+      if (event.target.classList.contains('price-cell-buy')) mode = 'buy';
+      else if (event.target.classList.contains('price-cell-sell')) mode = 'sell';
+      if (mode) {
+        event.preventDefault();
+        var rowKey = event.target.closest('.price-row');
+        if (rowKey) openPriceModal(rowKey, mode);
+      }
+    }
+  });
+
+  /* ── Live Price Simulator ── */
+  (function () {
+    var base = 44800000;
+    var current = base;
+    var prevPrice = current;
+
+    function toPersian(n) {
+      return n.toString()
+        .replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+        .replace(/[0-9]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'[d]; });
+    }
+
+    function updatePrice() {
+      var change = (Math.random() - 0.49) * 180000;
+      current = Math.round((current + change) / 1000) * 1000;
+      current = Math.max(44000000, Math.min(45600000, current));
+
+      var up   = current >= prevPrice;
+      var color = up ? '#2DC870' : '#E04040';
+      var arrow = up ? 'arrow_drop_up' : 'arrow_drop_down';
+
+      var priceEl = document.getElementById('live-price');
+      var arrowEl = document.getElementById('live-arrow');
+      var dotEl   = document.getElementById('live-dot');
+
+      if (!priceEl) return;
+
+      priceEl.textContent = toPersian(current);
+      priceEl.style.color  = color;
+      arrowEl.textContent  = arrow;
+      arrowEl.style.color  = color;
+      dotEl.style.background = color;
+
+      // flash animation
+      priceEl.classList.remove('price-flash');
+      void priceEl.offsetWidth;
+      priceEl.classList.add('price-flash');
+
+      prevPrice = current;
+    }
+
+    window._tabriziPriceSimInterval = setInterval(updatePrice, 2800);
+    updatePrice();
+  })();
+</script>
+
+<!-- Shared Footer Nav (Mobile Only) -->
+<nav data-shared-footer-nav class="fixed bottom-0 left-0 right-0 z-50 md:hidden px-5 pb-4 pointer-events-none">
+  <div class="mx-auto max-w-[360px] h-14 rounded-full flex items-center justify-between gap-1 px-2 pointer-events-auto" style="background:var(--shared-footer-bg); border:1px solid var(--shared-footer-border); box-shadow:var(--shared-footer-shadow);">
+    <a href="asli.html" aria-current="page" class="h-10 rounded-full px-3.5 flex items-center gap-1.5 shrink-0 transition active:scale-95" style="background:var(--shared-footer-active-bg); color:var(--shared-footer-active-text); box-shadow:inset 0 -1px 0 rgba(0,0,0,.12);">
+      <span class="material-symbols-outlined icon-fill" style="font-size:1.25rem;">home</span>
+      <span class="text-[11px] font-bold leading-none">خانه</span>
+    </a>    <a href="qeimat.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="قیمت‌ها">
+      <span class="material-symbols-outlined" style="font-size:1.35rem;">paid</span>
+    </a>    <a href="kif.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="دارایی‌ها">
+      <span class="material-symbols-outlined" style="font-size:1.35rem;">account_balance_wallet</span>
+    </a>    <a href="dr.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="تراکنش‌ها">
+      <span class="material-symbols-outlined" style="font-size:1.35rem;">receipt_long</span>
+    </a>    <a href="hesab.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="حساب">
+      <span class="material-symbols-outlined" style="font-size:1.35rem;">account_circle</span>
+    </a>  </div>
+</nav>
+<script src="./assets/tabrizi-api.js"></script>
+<script src="./assets/tabrizi-site-chrome.js"></script>
+<script src="./assets/asli-page.js"></script>
+<script src="./assets/buy-modal.js"></script>
+</body>
+</html>

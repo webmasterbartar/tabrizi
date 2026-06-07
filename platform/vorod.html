@@ -1,0 +1,433 @@
+﻿<!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link rel="preload" href="./font/material-symbols-v39-latin-regular.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high"/>
+<link rel="stylesheet" href="./assets/tabrizi-icons.css"/>
+<title>طلای تبریزی - ورود/ثبت نام</title>
+<script src="./assets/tailwind-cdn.js"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary-fixed": "#241a00",
+                        "on-surface-variant": "#d0c5b2",
+                        "on-primary-fixed-variant": "#584400",
+                        "on-surface": "#e5e2e1",
+                        "surface-bright": "#3a3939",
+                        "outline-variant": "#4d4637",
+                        "inverse-on-surface": "#313030",
+                        "on-tertiary-fixed": "#00210c",
+                        "on-secondary-container": "#f6d675",
+                        "surface-variant": "#353534",
+                        "primary": "#e6c364",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#131313",
+                        "primary-fixed": "#ffe08f",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed-variant": "#574500",
+                        "background": "#131313",
+                        "on-tertiary-fixed-variant": "#005228",
+                        "on-background": "#e5e2e1",
+                        "inverse-surface": "#e5e2e1",
+                        "outline": "#99907e",
+                        "on-primary": "#3d2e00",
+                        "secondary-fixed-dim": "#e3c466",
+                        "primary-fixed-dim": "#e6c364",
+                        "on-secondary-fixed": "#231b00",
+                        "surface-tint": "#e6c364",
+                        "tertiary": "#4ae183",
+                        "on-secondary": "#3c2f00",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#4ae183",
+                        "tertiary-fixed": "#6bfe9c",
+                        "secondary-container": "#735c00",
+                        "primary-container": "#c9a84c",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#ffe084",
+                        "surface-dim": "#131313",
+                        "surface-container-low": "#1c1b1b",
+                        "tertiary-container": "#20c46a",
+                        "on-tertiary": "#003919",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-container": "#201f1f",
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary-container": "#503d00",
+                        "on-tertiary-container": "#004a23",
+                        "inverse-primary": "#755b00",
+                        "secondary": "#e3c466"
+                    },
+                    fontFamily: {
+                        "headline": ["YekanBakhFaNum", "system-ui", "sans-serif"],
+                        "body": ["YekanBakhFaNum", "system-ui", "sans-serif"],
+                        "label": ["YekanBakhFaNum", "system-ui", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Local font: ./font/YekanBakhFaNum-*.woff2 */
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 100; font-display: swap; src: url("./font/YekanBakhFaNum-Thin.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 300; font-display: swap; src: url("./font/YekanBakhFaNum-Light.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 400; font-display: swap; src: url("./font/YekanBakhFaNum-Regular.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 600; font-display: swap; src: url("./font/YekanBakhFaNum-SemiBold.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 700; font-display: swap; src: url("./font/YekanBakhFaNum-Bold.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 800; font-display: swap; src: url("./font/YekanBakhFaNum-ExtraBold.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 900; font-display: swap; src: url("./font/YekanBakhFaNum-Black.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 950; font-display: swap; src: url("./font/YekanBakhFaNum-ExtraBlack.woff2") format("woff2"); }
+
+        body { font-family: "YekanBakhFaNum", system-ui, sans-serif; }
+        .font-manrope { font-family: "YekanBakhFaNum", system-ui, sans-serif; }
+        .gold-gradient { background: linear-gradient(135deg, #c9a84c 0%, #e6c364 100%); color: #241a00; }
+
+        :root {
+          color-scheme: light;
+          --auth-bg: #f5f3ee;
+          --auth-text: #111111;
+          --auth-text-muted: rgba(17, 17, 17, 0.62);
+          --auth-surface-low: #f0eeea;
+          --auth-border: rgba(0, 0, 0, 0.1);
+          --auth-input-bg: #ffffff;
+          --auth-input-border: rgba(0, 0, 0, 0.12);
+          --auth-panel-bg: rgba(255, 255, 255, 0.92);
+          --auth-panel-border: rgba(0, 0, 0, 0.08);
+          --auth-primary: #c9a84c;
+          --auth-error: #aa1e1e;
+          --auth-glow: rgba(201, 168, 76, 0.18);
+          --auth-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+          --auth-sk-a: #eceae6;
+          --auth-sk-b: #f8f7f5;
+          --auth-toggle-bg: rgba(255, 255, 255, 0.9);
+          --auth-toggle-border: rgba(0, 0, 0, 0.1);
+          --auth-toggle-icon: rgba(17, 17, 17, 0.72);
+        }
+        html.dark {
+          color-scheme: dark;
+          --auth-bg: #131313;
+          --auth-text: #e5e2e1;
+          --auth-text-muted: rgba(229, 226, 225, 0.62);
+          --auth-surface-low: #1c1b1b;
+          --auth-border: rgba(255, 255, 255, 0.1);
+          --auth-input-bg: #1a1a1a;
+          --auth-input-border: #2a2a2a;
+          --auth-panel-bg: rgba(32, 31, 31, 0.88);
+          --auth-panel-border: rgba(255, 255, 255, 0.08);
+          --auth-primary: #e6c364;
+          --auth-error: #ffb4ab;
+          --auth-glow: rgba(201, 168, 76, 0.15);
+          --auth-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+          --auth-sk-a: #1c1b1b;
+          --auth-sk-b: #2a2a2a;
+          --auth-toggle-bg: rgba(26, 26, 26, 0.92);
+          --auth-toggle-border: rgba(255, 255, 255, 0.1);
+          --auth-toggle-icon: rgba(255, 255, 255, 0.72);
+        }
+        .auth-body {
+          background-color: var(--auth-bg);
+          color: var(--auth-text);
+        }
+        .glass-panel {
+          background: var(--auth-panel-bg);
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          border-color: var(--auth-panel-border);
+          box-shadow: var(--auth-shadow);
+        }
+        .auth-hero-icon {
+          background: var(--auth-surface-low);
+          box-shadow: 0 0 40px var(--auth-glow);
+        }
+        .auth-title { color: var(--auth-primary); }
+        .auth-muted { color: var(--auth-text-muted); }
+        .auth-label { color: var(--auth-text); }
+        .auth-input-wrap {
+          background: var(--auth-input-bg);
+          border-color: var(--auth-input-border);
+        }
+        .auth-input-wrap:focus-within { border-color: var(--auth-primary); }
+        .auth-prefix {
+          background: var(--auth-surface-low);
+          border-color: var(--auth-input-border);
+          color: var(--auth-text-muted);
+        }
+        .auth-input {
+          color: var(--auth-text);
+        }
+        .auth-input::placeholder { color: color-mix(in srgb, var(--auth-text-muted) 55%, transparent); }
+        .auth-error { color: var(--auth-error); }
+        .auth-divider { border-color: var(--auth-border); }
+        .auth-theme-btn {
+          position: fixed;
+          top: 1rem;
+          left: 1rem;
+          z-index: 60;
+          width: 2.5rem;
+          height: 2.5rem;
+          border-radius: 9999px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border: 1px solid var(--auth-toggle-border);
+          background: var(--auth-toggle-bg);
+          color: var(--auth-toggle-icon);
+          transition: background 0.15s, transform 0.15s;
+        }
+        .auth-theme-btn:hover { transform: scale(1.05); }
+        .auth-bg-glow {
+          background-image: radial-gradient(circle at 50% -20%, var(--auth-glow) 0%, transparent 50%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  
+<style id="shared-footer-nav-style">
+  :root {
+    --shared-footer-bg: #ffffff;
+    --shared-footer-border: rgba(0,0,0,.08);
+    --shared-footer-muted: rgba(17,17,17,.58);
+    --shared-footer-active-bg: #C9A84C;
+    --shared-footer-active-text: #111111;
+    --shared-footer-hover: rgba(0,0,0,.05);
+    --shared-footer-shadow: 0 14px 34px rgba(0,0,0,.10);
+  }
+  html.dark {
+    --shared-footer-bg: #161616;
+    --shared-footer-border: rgba(201,168,76,.14);
+    --shared-footer-muted: rgba(240,237,230,.62);
+    --shared-footer-active-bg: #C9A84C;
+    --shared-footer-active-text: #111111;
+    --shared-footer-hover: rgba(201,168,76,.10);
+    --shared-footer-shadow: 0 14px 36px rgba(0,0,0,.46);
+  }
+  .shared-footer-nav-link:hover {
+    background: var(--shared-footer-hover);
+    color: #C9A84C !important;
+  }
+  .auth-skeleton {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: var(--auth-bg);
+    transition: opacity .28s ease, visibility .28s ease;
+  }
+  .auth-skeleton.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .auth-sk-block,
+  .auth-sk-line,
+  .auth-sk-circle {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, var(--auth-sk-a), var(--auth-sk-b), var(--auth-sk-a));
+    background-size: 220% 100%;
+    animation: auth-skeleton-shimmer 1.25s ease-in-out infinite;
+  }
+  .auth-sk-circle { border-radius: 9999px; }
+  .auth-sk-line { height: .75rem; border-radius: 9999px; }
+  .auth-sk-block { border-radius: 1.5rem; border: 1px solid var(--auth-border); }
+  @keyframes auth-skeleton-shimmer {
+    0% { background-position: 120% 0; }
+    100% { background-position: -120% 0; }
+  }
+</style></head>
+<body class="auth-body min-h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden font-body pb-24 md:pb-4">
+<button type="button" id="auth-theme-btn" class="auth-theme-btn" onclick="toggleTheme()" aria-label="تغییر تم">
+  <span id="theme-icon" class="material-symbols-outlined" style="font-size:1.25rem;">dark_mode</span>
+</button>
+<div id="page-skeleton" class="auth-skeleton" aria-hidden="true">
+  <div class="w-full max-w-md flex flex-col items-center gap-8">
+    <div class="flex flex-col items-center gap-5 w-full">
+      <div class="auth-sk-circle w-24 h-24"></div>
+      <div class="space-y-3 w-full flex flex-col items-center">
+        <div class="auth-sk-line w-64 h-7"></div>
+        <div class="auth-sk-line w-72 max-w-full"></div>
+      </div>
+    </div>
+    <div class="auth-sk-block w-full p-6 sm:p-8 space-y-6">
+      <div class="auth-sk-line w-40"></div>
+      <div class="auth-sk-block h-12 rounded-xl"></div>
+      <div class="auth-sk-block h-12 rounded-xl"></div>
+      <div class="auth-sk-line w-4/5 mx-auto"></div>
+      <div class="auth-sk-line w-32 mx-auto"></div>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var skeleton = document.getElementById('page-skeleton');
+    function hideSkeleton() {
+      if (skeleton) skeleton.classList.add('is-hidden');
+    }
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      window.setTimeout(hideSkeleton, 350);
+    } else {
+      document.addEventListener('DOMContentLoaded', function () { window.setTimeout(hideSkeleton, 350); }, { once: true });
+      window.addEventListener('load', hideSkeleton, { once: true });
+    }
+    window.setTimeout(hideSkeleton, 1400);
+  })();
+</script>
+<!-- Background Decor -->
+<div class="absolute inset-0 z-0 pointer-events-none opacity-30 auth-bg-glow"></div>
+<!-- Main Container -->
+<main class="w-full max-w-md z-10 flex flex-col gap-8">
+<!-- Header / Hero Section -->
+<header class="text-center space-y-6">
+<div class="inline-flex items-center justify-center w-24 h-24 rounded-full auth-hero-icon mb-2">
+<span class="material-symbols-outlined text-5xl auth-title" data-icon="diamond">diamond</span>
+</div>
+<div>
+<h1 class="text-3xl font-bold auth-title mb-2 font-headline tracking-tight">خوش آمدید به طلای تبریزی</h1>
+<p class="auth-muted text-sm font-medium leading-relaxed">پلتفرم امن خرید و فروش طلای آب‌شده و شمش</p>
+</div>
+</header>
+<!-- Form Section -->
+<section class="glass-panel rounded-2xl p-6 sm:p-8 space-y-6 border">
+<form id="login-form" class="space-y-6" novalidate>
+<!-- Phone Input Group -->
+<div class="space-y-2">
+<label class="block text-sm font-medium auth-label" for="phone">شماره موبایل خود را وارد کنید</label>
+<div class="relative flex flex-row-reverse items-center auth-input-wrap border rounded-xl overflow-hidden transition-colors duration-300">
+<div class="flex items-center px-4 auth-prefix py-3 border-r">
+<span class="font-manrope text-sm" dir="ltr">+۹۸</span>
+</div>
+<input class="auth-input flex-1 bg-transparent border-none px-4 py-3 font-manrope text-left focus:ring-0" dir="ltr" id="phone" name="phone" placeholder="۰۹۱۴xxxxxxx" type="tel" autocomplete="tel" required/>
+</div>
+</div>
+<p id="login-error" class="auth-error hidden text-sm text-center leading-relaxed" role="alert"></p>
+<button id="login-submit" class="w-full gold-gradient py-3.5 rounded-xl font-bold text-base hover:opacity-90 transition-opacity active:scale-[0.98] duration-200 disabled:opacity-50 disabled:pointer-events-none" type="submit">
+                    ورود به حساب
+                </button>
+<p class="text-center text-xs auth-muted opacity-80">فعلاً بدون کد پیامکی (حالت توسعه)</p>
+</form>
+<!-- Footer / Links -->
+<div class="pt-4 border-t auth-divider text-center space-y-3">
+<p class="text-xs auth-muted leading-relaxed">
+                    با ورود و ثبت‌نام در طلای تبریزی، <a class="auth-title hover:underline" href="#">شرایط و قوانین</a> استفاده از خدمات را می‌پذیرم.
+                </p>
+<a class="inline-flex items-center text-xs auth-muted hover:opacity-100 transition-colors" href="#" style="color:var(--auth-primary);">
+<span class="material-symbols-outlined text-[16px] ml-1" data-icon="support_agent">support_agent</span>
+                    نیاز به پشتیبانی دارید؟
+                </a>
+</div>
+</section>
+</main>
+<!-- Shared Footer Nav (Mobile Only) -->
+<nav data-shared-footer-nav class="fixed bottom-0 left-0 right-0 z-50 md:hidden px-5 pb-4 pointer-events-none">
+  <div class="mx-auto max-w-[360px] h-14 rounded-full flex items-center justify-between gap-1 px-2 pointer-events-auto" style="background:var(--shared-footer-bg); border:1px solid var(--shared-footer-border); box-shadow:var(--shared-footer-shadow);">
+    <a href="asli.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="خانه">
+      <span class="material-symbols-outlined" style="font-size:1.35rem;">home</span>
+    </a>    <a href="qeimat.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="قیمت‌ها">
+      <span class="material-symbols-outlined" style="font-size:1.35rem;">paid</span>
+    </a>    <a href="kif.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="دارایی‌ها">
+      <span class="material-symbols-outlined" style="font-size:1.35rem;">account_balance_wallet</span>
+    </a>    <a href="dr.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="تراکنش‌ها">
+      <span class="material-symbols-outlined" style="font-size:1.35rem;">receipt_long</span>
+    </a>    <a href="hesab.html" aria-current="page" class="h-10 rounded-full px-3.5 flex items-center gap-1.5 shrink-0 transition active:scale-95" style="background:var(--shared-footer-active-bg); color:var(--shared-footer-active-text); box-shadow:inset 0 -1px 0 rgba(0,0,0,.12);">
+      <span class="material-symbols-outlined icon-fill" style="font-size:1.25rem;">account_circle</span>
+      <span class="text-[11px] font-bold leading-none">حساب</span>
+    </a>  </div>
+</nav>
+<script src="./assets/tabrizi-api.js"></script>
+<script>
+  (async function () {
+    var root = document.documentElement;
+    var themeIcon = document.getElementById('theme-icon');
+    function applyTheme(theme) {
+      root.classList.toggle('dark', theme === 'dark');
+      if (themeIcon) themeIcon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+    }
+    applyTheme(localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
+    window.toggleTheme = function () {
+      var next = root.classList.contains('dark') ? 'light' : 'dark';
+      localStorage.setItem('theme', next);
+      applyTheme(next);
+    };
+
+    if (!TabriziAuth.isLoggedIn()) {
+      await TabriziAuth.tryRefreshSession();
+    }
+    if (TabriziAuth.redirectIfLoggedIn(TabriziAuth.getNextFromQuery())) return;
+
+    if (TabriziAuth.getNextFromQuery() === 'admin.html') {
+      var heading = document.querySelector('h1.font-headline');
+      var submitBtnInit = document.getElementById('login-submit');
+      if (heading) heading.textContent = 'ورود به پنل مدیریت';
+      if (submitBtnInit) submitBtnInit.textContent = 'ورود به پنل مدیریت';
+    }
+    try {
+      var denied = localStorage.getItem('tabrizi_admin_denied');
+      if (denied) {
+        showError(denied);
+        localStorage.removeItem('tabrizi_admin_denied');
+      }
+    } catch (e) {}
+
+    var form = document.getElementById('login-form');
+    var phoneInput = document.getElementById('phone');
+    var errEl = document.getElementById('login-error');
+    var submitBtn = document.getElementById('login-submit');
+
+    function showError(msg) {
+      if (!errEl) return;
+      errEl.textContent = msg;
+      errEl.classList.remove('hidden');
+    }
+
+    function hideError() {
+      if (errEl) errEl.classList.add('hidden');
+    }
+
+    try {
+      var dbHealth = await fetch((location.origin || 'http://localhost:3000') + '/api/v1/health/db');
+      if (!dbHealth.ok) {
+        var dbJson = {};
+        try {
+          dbJson = await dbHealth.json();
+        } catch (parseErr) {}
+        showError(
+          (dbJson && dbJson.message) ||
+            'دیتابیس وصل نیست. Win+R → services.msc → PostgreSQL 18 → Start، سپس backend را ری‌استارت کنید.',
+        );
+      }
+    } catch (dbErr) {
+      showError('سرور در دسترس نیست. در پوشه backend دستور npm run start:dev را اجرا کنید.');
+    }
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      hideError();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'در حال ورود…';
+      try {
+        await TabriziAuth.loginWithPhone(phoneInput.value);
+        location.href = TabriziAuth.getNextFromQuery();
+      } catch (err) {
+        showError(err.message || 'ورود ناموفق بود');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'ورود به حساب';
+      }
+    });
+  })();
+</script>
+</body></html>

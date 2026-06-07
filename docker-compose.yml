@@ -1,0 +1,112 @@
+# Tabrizi full stack — production
+# Usage: cp .env.example .env && edit secrets → docker compose up -d --build
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tabrizi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-tabrizi}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'pg_isready -U ${POSTGRES_USER:-tabrizi} -d ${POSTGRES_DB:-tabrizi}',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - tabrizi
+
+  price-updater:
+    build:
+      context: ./price-updater
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+      CACHE_FILE: /app/data/prices.json
+      ANA_GOLD_BASE_URL: ${ANA_GOLD_BASE_URL:-https://api.ana-gold.com}
+      ANA_GOLD_PRICES_PATH: ${ANA_GOLD_PRICES_PATH:-/products}
+      ANA_GOLD_COOKIE_NAME: ${ANA_GOLD_COOKIE_NAME:-access_token_web}
+      ANA_GOLD_ACCESS_TOKEN: ${ANA_GOLD_ACCESS_TOKEN:-}
+      ANA_GOLD_X_VERIFY: ${ANA_GOLD_X_VERIFY:-}
+      ANA_GOLD_ORIGIN: ${ANA_GOLD_ORIGIN:-https://panel.ana-gold.com}
+      ANA_GOLD_REFERER: ${ANA_GOLD_REFERER:-https://panel.ana-gold.com/}
+      POLL_INTERVAL_SECONDS: ${POLL_INTERVAL_SECONDS:-12}
+    volumes:
+      - price_data:/app/data
+    networks:
+      - tabrizi
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:3000/health']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  platform:
+    build:
+      context: .
+      dockerfile: platform/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      price-updater:
+        condition: service_started
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-tabrizi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-tabrizi}?schema=public
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      JWT_ACCESS_EXPIRES: ${JWT_ACCESS_EXPIRES:-15m}
+      JWT_REFRESH_EXPIRES: ${JWT_REFRESH_EXPIRES:-7d}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+      AUTH_SIMPLE_LOGIN: ${AUTH_SIMPLE_LOGIN:-false}
+      AUTH_SIMPLE_LOGIN_ADMIN_ONLY: ${AUTH_SIMPLE_LOGIN_ADMIN_ONLY:-true}
+      AUTH_OTP_ENABLED: ${AUTH_OTP_ENABLED:-true}
+      MVP_MODE: ${MVP_MODE:-true}
+      ADMIN_PHONES: ${ADMIN_PHONES:?Set ADMIN_PHONES in .env}
+      ADMIN_DEV_ANY: ${ADMIN_DEV_ANY:-false}
+      WALLET_TEST_MODE: ${WALLET_TEST_MODE:-false}
+      PAYMENT_GATEWAY_ENABLED: ${PAYMENT_GATEWAY_ENABLED:-false}
+      KAVENEGAR_API_KEY: ${KAVENEGAR_API_KEY:-}
+      KAVENEGAR_OTP_TEMPLATE: ${KAVENEGAR_OTP_TEMPLATE:-verify}
+      SMS_PROVIDER: ${SMS_PROVIDER:-melipayamak}
+      MELIPAYAMAK_USERNAME: ${MELIPAYAMAK_USERNAME:-}
+      MELIPAYAMAK_PASSWORD: ${MELIPAYAMAK_PASSWORD:-}
+      MELIPAYAMAK_FROM: ${MELIPAYAMAK_FROM:-}
+      MELIPAYAMAK_OTP_BODY_ID: ${MELIPAYAMAK_OTP_BODY_ID:-}
+      PRICE_API_URL: http://price-updater:3000/api/prices
+      PRICE_API_KEY: ${PRICE_API_KEY:-}
+      PRICE_FETCH_INTERVAL_MS: ${PRICE_FETCH_INTERVAL_MS:-12000}
+      ACCOUNTING_API_URL: ${ACCOUNTING_API_URL:-}
+      ACCOUNTING_API_KEY: ${ACCOUNTING_API_KEY:-}
+    ports:
+      - '127.0.0.1:${PLATFORM_PORT:-3000}:3000'
+    volumes:
+      - platform_uploads:/app/platform/backend/uploads
+    networks:
+      - tabrizi
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:3000/api/v1/health']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  pgdata:
+  platform_uploads:
+  price_data:
+
+networks:
+  tabrizi:
+    driver: bridge

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>پیش‌نمایش بک‌اند — طلای تبریزی</title>
+    <link rel="stylesheet" href="/dev-hub.css" />
+  </head>
+  <body
+    style="
+      margin: 0;
+      min-height: 100dvh;
+      background: #0f0f0f;
+      color: #f0ede6;
+      font-family: system-ui, 'Segoe UI', Tahoma, sans-serif;
+      direction: rtl;
+      line-height: 1.65;
+    "
+  >
+    <div class="wrap">
+      <h1>پیش‌نمایش بک‌اند</h1>
+      <p class="sub">
+        سرور داخلی سایت (NestJS) — فرانت HTML به همین سرور وصل است.
+        دادهٔ قیمت و حسابداری از <strong>API شرکت‌های خارجی</strong> می‌آید؛ این سیستم API عمومی برای دیگران ارائه نمی‌دهد.
+      </p>
+
+      <div class="card">
+        <h2>وضعیت الان</h2>
+        <div class="row">
+          <span class="label">سرور</span>
+          <span class="status-line"
+            ><span id="dot-api" class="dot fail"></span>
+            <span id="txt-api">در حال بررسی…</span></span
+          >
+        </div>
+        <div class="row">
+          <span class="label">پایگاه داده</span>
+          <span class="status-line"
+            ><span id="dot-db" class="dot fail"></span>
+            <span id="txt-db">در حال بررسی…</span></span
+          >
+        </div>
+        <div class="row">
+          <span class="label">آخرین بررسی</span>
+          <span id="last-check">—</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-muted" id="btn-refresh">
+        بررسی مجدد وضعیت
+      </button>
+
+      <a class="btn btn-primary" href="/vorod.html"
+        >ورود فرانت (vorod.html)</a
+      >
+      <a class="btn btn-outline" href="/hesab.html"
+        >حساب کاربری (hesab.html)</a
+      >
+      <a
+        class="btn btn-outline"
+        href="/api/v1/health"
+        target="_blank"
+        rel="noopener"
+        >وضعیت سرور (JSON)</a
+      >
+      <a
+        class="btn btn-outline"
+        href="/api/v1/health/db"
+        target="_blank"
+        rel="noopener"
+        >JSON اتصال دیتابیس</a
+      >
+
+      <div class="card">
+        <h2>پیشرفت پروژه بک‌اند</h2>
+        <ul class="phase-list">
+          <li class="phase-done">۱ — NestJS، PostgreSQL، Health</li>
+          <li class="phase-done">۲ — ورود ساده + JWT (بدون OTP فعلاً)</li>
+          <li class="phase-wait">۳ — اتصال API قیمت طلا (شرکت خارجی)</li>
+          <li class="phase-wait">۴ — اتصال API حسابداری (پروژه‌ها)</li>
+          <li class="phase-wait">۵ — پروفایل، KYC، کیف، سفارش</li>
+          <li class="phase-wait">۵ — کیف پول و دفتر کل</li>
+          <li class="phase-wait">۶ — سفارش خرید/فروش و آپلود فیش</li>
+          <li class="phase-wait">۷ — حواله و اعلان‌ها</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>برای اجرای سرور (یک بار در ترمینال)</h2>
+        <p style="margin: 0; font-size: 0.85rem; color: var(--muted)">
+          پوشه <code style="color: var(--gold)">backend</code> را باز کنید و بزنید:
+        </p>
+        <pre
+          style="
+            background: #141414;
+            border: 1px solid var(--border);
+            border-radius: 0.65rem;
+            padding: 0.75rem;
+            overflow-x: auto;
+            font-size: 0.78rem;
+            direction: ltr;
+            text-align: left;
+            margin: 0.65rem 0 0;
+          "
+        ><code>npm run start:dev</code></pre>
+      </div>
+
+      <footer>
+        مستندات کامل در فایل <strong>backend.md</strong> در ریشه پروژه tabrizi
+      </footer>
+    </div>
+    <script src="/dev-hub.js"></script>
+  </body>
+</html>

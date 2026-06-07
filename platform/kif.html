@@ -1,0 +1,672 @@
+﻿<!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script>(function(){var s=localStorage.getItem('theme');if(s==='dark')document.documentElement.classList.add('dark');else document.documentElement.classList.remove('dark');})();</script>
+<link rel="preload" href="./font/material-symbols-v39-latin-regular.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high"/>
+<link rel="stylesheet" href="./assets/tabrizi-icons.css"/>
+<link rel="stylesheet" href="./assets/site-chrome.css"/>
+<title>کیف پول - طلای تبریزی</title>
+<script src="./assets/tailwind-cdn.js"></script>
+<style>
+        /* Local font: ./font/YekanBakhFaNum-*.woff2 */
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 100; font-display: swap; src: url("./font/YekanBakhFaNum-Thin.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 300; font-display: swap; src: url("./font/YekanBakhFaNum-Light.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 400; font-display: swap; src: url("./font/YekanBakhFaNum-Regular.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 600; font-display: swap; src: url("./font/YekanBakhFaNum-SemiBold.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 700; font-display: swap; src: url("./font/YekanBakhFaNum-Bold.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 800; font-display: swap; src: url("./font/YekanBakhFaNum-ExtraBold.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 900; font-display: swap; src: url("./font/YekanBakhFaNum-Black.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 950; font-display: swap; src: url("./font/YekanBakhFaNum-ExtraBlack.woff2") format("woff2"); }
+
+        .font-vazirmatn { font-family: "YekanBakhFaNum", system-ui, sans-serif; }
+        .font-manrope { font-family: "YekanBakhFaNum", system-ui, sans-serif; }
+        .number-fa { font-family: "YekanBakhFaNum", system-ui, sans-serif; }
+        
+        .gold-mesh {
+            background-image: radial-gradient(circle at 50% 50%, rgba(230, 195, 100, 0.05) 0%, transparent 60%),
+                              linear-gradient(45deg, rgba(26,26,26,1) 0%, rgba(42,42,42,1) 100%);
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        :root {
+            color-scheme: light;
+            --bg: #f7f7f7;
+            --surface: #ffffff;
+            --surface-low: #f3f3f3;
+            --surface-high: #eeeeee;
+            --text: #111111;
+            --text-muted: rgba(17,17,17,.62);
+            --border: rgba(0,0,0,.08);
+            --primary-local: #C9A84C;
+            --buy-local: #1A7843;
+            --sell-local: #AA1E1E;
+            --header-bg: #ffffff;
+            --header-border: rgba(0,0,0,.08);
+            --header-shadow: 0 1px 8px rgba(0,0,0,.06);
+            --header-text: #111111;
+            --header-muted: rgba(17,17,17,.72);
+            --header-btn-hover: rgba(0,0,0,.06);
+            --header-chip-border: rgba(0,0,0,.09);
+            --header-chip-bg: rgba(0,0,0,.035);
+            --menu-bg: #ffffff;
+            --menu-text: #111111;
+            --menu-muted: rgba(17,17,17,.58);
+            --menu-panel-border: rgba(0,0,0,.10);
+            --menu-head-bg: linear-gradient(135deg,#ffffff,#f7f7f7);
+            --menu-avatar-bg: #f7f7f7;
+            --menu-close-bg: rgba(0,0,0,.06);
+            --menu-close-text: #111111;
+            --menu-divider: rgba(0,0,0,.08);
+            --card-shadow: 0 16px 45px rgba(0,0,0,.055);
+        }
+        html.dark {
+            color-scheme: dark;
+            --bg: #0F0F0F;
+            --surface: #1A1A1A;
+            --surface-low: #161616;
+            --surface-high: #252525;
+            --text: #F0EDE6;
+            --text-muted: #A89E8C;
+            --border: rgba(255,255,255,.08);
+            --primary-local: #C9A84C;
+            --buy-local: #2DC870;
+            --sell-local: #E04040;
+            --header-bg: rgba(15,15,15,.92);
+            --header-border: rgba(255,255,255,.07);
+            --header-shadow: 0 2px 20px rgba(0,0,0,.35);
+            --header-text: #ffffff;
+            --header-muted: rgba(255,255,255,.56);
+            --header-btn-hover: rgba(255,255,255,.08);
+            --header-chip-border: rgba(255,255,255,.08);
+            --header-chip-bg: rgba(255,255,255,.045);
+            --menu-bg: #131313;
+            --menu-text: #F0EDE6;
+            --menu-muted: rgba(255,255,255,.58);
+            --menu-panel-border: rgba(201,168,76,.14);
+            --menu-head-bg: linear-gradient(135deg,#1A1A1A,#222222);
+            --menu-avatar-bg: #252525;
+            --menu-close-bg: rgba(255,255,255,.06);
+            --menu-close-text: #ffffff;
+            --menu-divider: rgba(255,255,255,.08);
+            --card-shadow: 0 18px 50px rgba(0,0,0,.22);
+        }
+        body { background: var(--bg) !important; color: var(--text) !important; font-family: "YekanBakhFaNum", system-ui, sans-serif; }
+        .wallet-card { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--card-shadow); }
+        .wallet-soft { background: var(--surface-low); border: 1px solid var(--border); }
+        .header-nav-link:hover:not(.active) { background: var(--header-btn-hover); color: var(--header-text) !important; }
+        .header-icon-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: background .15s;
+            background: transparent;
+            border: none;
+        }
+        .header-icon-btn:hover { background: var(--header-btn-hover); }
+        .mobile-offcanvas-link { color: var(--menu-muted); transition: color .18s; }
+        .mobile-offcanvas-link:hover { color: var(--primary-local); }
+        #mobile-menu.open { pointer-events: auto; }
+        #mobile-menu.open #mobile-menu-backdrop {
+            background: rgba(0,0,0,.62);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+        #mobile-menu.open #mobile-menu-panel { transform: translateX(0); }
+        .wallet-modal {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .22s ease;
+        }
+        .wallet-modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .wallet-modal-panel {
+            background: var(--surface);
+            color: var(--text);
+            border-color: var(--border);
+            transform: translateY(24px);
+            transition: transform .25s ease;
+        }
+        .wallet-modal.open .wallet-modal-panel { transform: translateY(0); }
+        .wallet-input {
+            width: 100%;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+            background: var(--surface-low);
+            color: var(--text);
+            padding: .9rem 1rem;
+            font-weight: 800;
+            outline: none;
+        }
+        .wallet-input:focus {
+            border-color: color-mix(in srgb,var(--primary-local) 55%,transparent);
+            box-shadow: 0 0 0 3px color-mix(in srgb,var(--primary-local) 14%,transparent);
+        }
+        .wallet-option.active {
+            border-color: color-mix(in srgb,var(--primary-local) 45%,transparent) !important;
+            background: color-mix(in srgb,var(--primary-local) 12%,var(--surface)) !important;
+            color: var(--text) !important;
+        }
+        .gold-mesh {
+            background:
+                radial-gradient(circle at 18% 12%, rgba(201,168,76,.22), transparent 34%),
+                linear-gradient(135deg, #171717, #262018);
+        }
+        :root:not(.dark) .gold-mesh {
+            background:
+                radial-gradient(circle at 18% 12%, rgba(201,168,76,.18), transparent 34%),
+                linear-gradient(135deg, #ffffff, #f7f1df);
+        }
+        .page-skeleton {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: var(--bg);
+            overflow: hidden auto;
+            transition: opacity .28s ease, visibility .28s ease;
+        }
+        .page-skeleton.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .sk-block,
+        .sk-line,
+        .sk-pill,
+        .sk-circle {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(90deg, var(--surface-low), var(--surface-high), var(--surface-low));
+            background-size: 220% 100%;
+            animation: skeleton-shimmer 1.25s ease-in-out infinite;
+        }
+        .sk-block { border: 1px solid var(--border); box-shadow: var(--card-shadow); }
+        .sk-line { height: .75rem; border-radius: 9999px; }
+        .sk-pill { height: 2.25rem; border-radius: 9999px; }
+        .sk-circle { border-radius: 9999px; }
+        @keyframes skeleton-shimmer {
+            0% { background-position: 120% 0; }
+            100% { background-position: -120% 0; }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container": "#201f1f",
+                        "on-primary-container": "#503d00",
+                        "surface-variant": "#353534",
+                        "surface-tint": "#e6c364",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-container": "#20c46a",
+                        "on-primary-fixed-variant": "#584400",
+                        "tertiary": "#4ae183",
+                        "secondary": "#e3c466",
+                        "on-secondary-container": "#f6d675",
+                        "inverse-on-surface": "#313030",
+                        "on-tertiary-container": "#004a23",
+                        "on-error": "#690005",
+                        "surface-container-highest": "#353534",
+                        "on-primary": "#3d2e00",
+                        "surface": "#131313",
+                        "on-secondary-fixed-variant": "#574500",
+                        "on-background": "#e5e2e1",
+                        "secondary-fixed": "#ffe084",
+                        "primary-fixed": "#ffe08f",
+                        "on-tertiary": "#003919",
+                        "background": "#131313",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#e6c364",
+                        "primary-container": "#c9a84c",
+                        "on-secondary-fixed": "#231b00",
+                        "outline-variant": "#4d4637",
+                        "surface-container-high": "#2a2a2a",
+                        "on-surface-variant": "#d0c5b2",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-bright": "#3a3939",
+                        "surface-container-low": "#1c1b1b",
+                        "primary": "#e6c364",
+                        "outline": "#99907e",
+                        "surface-dim": "#131313",
+                        "on-secondary": "#3c2f00",
+                        "on-surface": "#e5e2e1",
+                        "on-tertiary-fixed-variant": "#005228",
+                        "secondary-fixed-dim": "#e3c466",
+                        "on-primary-fixed": "#241a00",
+                        "tertiary-fixed": "#6bfe9c",
+                        "on-tertiary-fixed": "#00210c",
+                        "inverse-primary": "#755b00",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary-container": "#735c00",
+                        "tertiary-fixed-dim": "#4ae183"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "vazirmatn": ["YekanBakhFaNum", "system-ui", "sans-serif"],
+                        "manrope": ["YekanBakhFaNum", "system-ui", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 md:pb-0 selection:bg-primary/30 font-vazirmatn" data-tabrizi-page="wallet">
+<div id="page-skeleton" class="page-skeleton" aria-hidden="true">
+  <div class="w-full fixed top-0 z-10" style="background:var(--header-bg); border-bottom:1px solid var(--header-border); box-shadow:var(--header-shadow);">
+    <div class="max-w-lg md:max-w-6xl mx-auto px-4 md:px-0 h-14 md:h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <div class="sk-circle w-9 h-9"></div>
+        <div class="sk-line w-24 h-3"></div>
+      </div>
+      <div class="hidden md:flex items-center gap-2 flex-1 justify-center">
+        <div class="sk-pill w-24"></div>
+        <div class="sk-pill w-20"></div>
+        <div class="sk-pill w-24"></div>
+        <div class="sk-pill w-24"></div>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="sk-circle w-9 h-9"></div>
+        <div class="sk-circle w-9 h-9"></div>
+        <div class="sk-circle hidden md:block w-24 h-9"></div>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-lg md:max-w-6xl mx-auto px-4 md:px-0 pt-20 md:pt-24 pb-28">
+    <section class="sk-block rounded-[28px] p-5 md:p-7">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+        <div class="space-y-3">
+          <div class="sk-pill w-36 h-8"></div>
+          <div class="sk-line w-64 md:w-96 h-9"></div>
+          <div class="sk-line w-32 h-3"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 md:min-w-[360px]">
+          <div class="sk-block rounded-2xl h-20"></div>
+          <div class="sk-block rounded-2xl h-20"></div>
+        </div>
+      </div>
+    </section>
+    <section class="grid grid-cols-3 gap-3 mt-4">
+      <div class="sk-block rounded-2xl h-24"></div>
+      <div class="sk-block rounded-2xl h-24"></div>
+      <div class="sk-block rounded-2xl h-24"></div>
+    </section>
+    <div class="grid md:grid-cols-12 gap-4 mt-4">
+      <section class="md:col-span-5 lg:col-span-4 space-y-3">
+        <div class="sk-block rounded-[24px] h-24"></div>
+        <div class="sk-block rounded-[24px] h-24"></div>
+        <div class="sk-block rounded-[24px] h-24"></div>
+      </section>
+      <section class="md:col-span-7 lg:col-span-8 sk-block rounded-[24px] h-[330px]"></section>
+    </div>
+  </div>
+  <div class="fixed left-5 right-5 bottom-4 h-14 max-w-[360px] mx-auto rounded-full md:hidden" style="background:var(--shared-footer-bg); border:1px solid var(--shared-footer-border); box-shadow:var(--shared-footer-shadow);">
+    <div class="h-full flex items-center justify-between px-2">
+      <div class="sk-circle w-10 h-10"></div>
+      <div class="sk-circle w-10 h-10"></div>
+      <div class="sk-pill w-24 h-10"></div>
+      <div class="sk-circle w-10 h-10"></div>
+      <div class="sk-circle w-10 h-10"></div>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var skeleton = document.getElementById('page-skeleton');
+    function hideSkeleton() {
+      if (skeleton) skeleton.classList.add('is-hidden');
+    }
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      window.setTimeout(hideSkeleton, 450);
+    } else {
+      document.addEventListener('DOMContentLoaded', function () { window.setTimeout(hideSkeleton, 450); }, { once: true });
+      window.addEventListener('load', hideSkeleton, { once: true });
+    }
+    window.setTimeout(hideSkeleton, 1600);
+  })();
+</script>
+<div id="tabrizi-chrome-mount"></div>
+
+<main class="max-w-lg md:max-w-6xl mx-auto px-4 md:px-0 pt-20 md:pt-8 pb-8">
+  <section class="gold-mesh rounded-[28px] p-5 md:p-7 relative overflow-hidden border" style="border-color:rgba(201,168,76,.20); box-shadow:var(--card-shadow);">
+    <div class="relative flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 h-8 rounded-full text-xs font-bold mb-3" style="background:rgba(201,168,76,.14); color:#C9A84C;"><span class="material-symbols-outlined text-[17px] icon-fill">account_balance_wallet</span>کیف پول طلای تبریزی</div>
+        <p class="text-sm mb-1" style="color:var(--text-muted);">موجودی کل تخمینی</p>
+        <h1 class="text-3xl md:text-5xl font-black tracking-tight" style="color:var(--text);"><span id="wallet-estimated-total">—</span> <span class="text-sm md:text-lg font-bold" style="color:var(--text-muted);">ریال</span></h1>
+      </div>
+      <div class="grid grid-cols-2 gap-2 md:min-w-[360px]">
+        <div class="rounded-2xl p-4" style="background:color-mix(in srgb,var(--surface) 72%,transparent); border:1px solid rgba(201,168,76,.16);"><div class="text-xs" style="color:var(--text-muted);">موجودی طلا</div><div class="font-black mt-1" style="color:var(--primary-local);"><span id="wallet-gold-total">—</span></div></div>
+        <div class="rounded-2xl p-4" style="background:color-mix(in srgb,var(--surface) 72%,transparent); border:1px solid rgba(201,168,76,.16);"><div class="text-xs" style="color:var(--text-muted);">موجودی ریالی</div><div id="wallet-rial-summary" class="font-black mt-1" style="color:var(--text);">—</div>
+      </div>
+    </div>
+  </section>
+  <section class="grid grid-cols-3 gap-3 mt-4">
+    <button type="button" onclick="openWalletAction('deposit')" class="wallet-card rounded-2xl p-4 flex flex-col md:flex-row md:justify-between items-center gap-2 transition active:scale-[.98]"><span class="w-11 h-11 rounded-full flex items-center justify-center" style="background:rgba(26,120,67,.12); color:var(--buy-local);"><span class="material-symbols-outlined">add</span></span><span class="text-sm font-bold" style="color:var(--text);">واریز وجه</span></button>
+    <button type="button" onclick="openWalletAction('withdraw')" class="wallet-card rounded-2xl p-4 flex flex-col md:flex-row md:justify-between items-center gap-2 transition active:scale-[.98]"><span class="w-11 h-11 rounded-full flex items-center justify-center" style="background:rgba(170,30,30,.12); color:var(--sell-local);"><span class="material-symbols-outlined">arrow_downward</span></span><span class="text-sm font-bold" style="color:var(--text);">برداشت</span></button>
+    <button type="button" onclick="openWalletAction('convert')" class="wallet-card rounded-2xl p-4 flex flex-col md:flex-row md:justify-between items-center gap-2 transition active:scale-[.98]"><span class="w-11 h-11 rounded-full flex items-center justify-center" style="background:rgba(201,168,76,.14); color:var(--primary-local);"><span class="material-symbols-outlined">sync</span></span><span class="text-sm font-bold" style="color:var(--text);">تبدیل</span></button>
+  </section>
+  <div class="grid md:grid-cols-12 gap-4 mt-4">
+    <section class="md:col-span-5 lg:col-span-4 space-y-3">
+      <div class="wallet-card rounded-[24px] p-5 flex items-center justify-between"><div class="flex items-center gap-3"><span class="w-11 h-11 rounded-2xl flex items-center justify-center" style="background:var(--surface-low); color:var(--primary-local);"><span class="material-symbols-outlined">payments</span></span><div><div class="text-sm font-bold">موجودی ریالی</div><div class="text-xs mt-1" style="color:var(--text-muted);">قابل برداشت</div></div></div><b id="wallet-rial-balance">—</b></div>
+      <div class="wallet-card rounded-[24px] p-5 flex items-center justify-between"><div class="flex items-center gap-3"><span class="w-11 h-11 rounded-2xl flex items-center justify-center" style="background:var(--surface-low); color:var(--primary-local);"><span class="material-symbols-outlined">view_week</span></span><div><div class="text-sm font-bold">طلای آب‌شده</div><div class="text-xs mt-1" style="color:var(--text-muted);">قابل فروش</div></div></div><b id="wallet-sellable-gold" style="color:var(--primary-local);">—</b></div>
+      <div class="wallet-card rounded-[24px] p-5 flex items-center justify-between"><div class="flex items-center gap-3"><span class="w-11 h-11 rounded-2xl flex items-center justify-center" style="background:var(--surface-low); color:var(--primary-local);"><span class="material-symbols-outlined">lock</span></span><div><div class="text-sm font-bold">طلای رزرو شده</div><div class="text-xs mt-1" style="color:var(--text-muted);">در درخواست‌ها</div></div></div><b id="wallet-reserved-gold">—</b></div>
+    </section>
+    <section class="md:col-span-7 lg:col-span-8 wallet-card rounded-[24px] overflow-hidden">
+      <div class="p-5 flex items-center justify-between border-b" style="border-color:var(--border);"><h2 class="text-lg font-black">تراکنش‌های اخیر</h2><a href="dr.html" class="text-sm font-bold" style="color:var(--primary-local);">مشاهده همه</a></div>
+      <div id="wallet-tx-list" class="divide-y" style="border-color:var(--border);">
+        <div class="p-4 flex items-center justify-between gap-4"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-full flex items-center justify-center" style="background:rgba(26,120,67,.12); color:var(--buy-local);"><span class="material-symbols-outlined">call_received</span></span><div><div class="font-bold text-sm">خرید طلا</div><div class="text-xs mt-1" style="color:var(--text-muted);">۱۴۰۴/۱۲/۱۵</div></div></div><div class="text-left"><div class="font-black" style="color:var(--buy-local);" dir="ltr">+۲.۵۰۰ گرم</div><div class="text-[11px] mt-1" style="color:var(--text-muted);">تایید شده</div></div></div>
+        <div class="p-4 flex items-center justify-between gap-4"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-full flex items-center justify-center" style="background:rgba(170,30,30,.12); color:var(--sell-local);"><span class="material-symbols-outlined">call_made</span></span><div><div class="font-bold text-sm">برداشت وجه</div><div class="text-xs mt-1" style="color:var(--text-muted);">۱۴۰۴/۱۲/۱۴</div></div></div><div class="text-left"><div class="font-black" style="color:var(--sell-local);" dir="ltr">-۵۰۰,۰۰۰,۰۰۰ ریال</div><div class="text-[11px] mt-1" style="color:var(--text-muted);">تایید شده</div></div></div>
+        <div class="p-4 flex items-center justify-between gap-4"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-full flex items-center justify-center" style="background:rgba(201,168,76,.14); color:var(--primary-local);"><span class="material-symbols-outlined">sync_alt</span></span><div><div class="font-bold text-sm">تبدیل ریال به طلا</div><div class="text-xs mt-1" style="color:var(--text-muted);">۱۴۰۴/۱۲/۱۳</div></div></div><div class="text-left"><div class="font-black" style="color:var(--primary-local);" dir="ltr">+۱.۲۵۰ گرم</div><div class="text-[11px] mt-1" style="color:var(--text-muted);">در حال بررسی</div></div></div>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="wallet-action-modal" class="wallet-modal fixed inset-0 z-[90] flex items-end md:items-center justify-center px-4 md:px-8">
+  <button type="button" onclick="closeWalletAction()" class="absolute inset-0 bg-black/55 backdrop-blur-sm" aria-label="بستن عملیات کیف پول"></button>
+  <section class="wallet-modal-panel relative w-full max-w-lg rounded-t-[30px] md:rounded-[30px] border p-5 md:p-6 shadow-2xl">
+    <div class="flex items-start justify-between gap-4 mb-5">
+      <div>
+        <h3 id="wallet-modal-title" class="text-xl font-black">عملیات کیف پول</h3>
+        <p id="wallet-modal-desc" class="text-xs mt-1" style="color:var(--text-muted);"></p>
+      </div>
+      <button type="button" onclick="closeWalletAction()" class="w-10 h-10 rounded-full flex items-center justify-center" style="background:var(--surface-low); color:var(--text);">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div id="wallet-modal-fields" class="space-y-4"></div>
+    <input type="hidden" id="wallet-action-type" value="deposit" />
+    <div class="rounded-2xl p-4 mt-4" style="background:var(--surface-low); border:1px solid var(--border);">
+      <div class="flex items-center justify-between text-sm">
+        <span id="wallet-summary-label" style="color:var(--text-muted);">پیش‌نمایش</span>
+        <b id="wallet-summary-value" style="color:var(--primary-local);">-</b>
+      </div>
+      <p id="wallet-summary-note" class="text-xs leading-6 mt-2" style="color:var(--text-muted);"></p>
+    </div>
+    <button type="button" onclick="submitWalletAction()" id="wallet-submit-btn" class="w-full h-12 rounded-2xl mt-4 font-black transition active:scale-[.98]" style="background:var(--primary-local); color:#111111;">
+      ثبت درخواست
+    </button>
+  </section>
+</div>
+<!-- Shared Footer Nav (Mobile Only) -->
+<nav data-shared-footer-nav class="fixed bottom-0 left-0 right-0 z-50 md:hidden px-5 pb-4 pointer-events-none">
+  <div class="mx-auto max-w-[360px] h-14 rounded-full flex items-center justify-between gap-1 px-2 pointer-events-auto" style="background:var(--shared-footer-bg); border:1px solid var(--shared-footer-border); box-shadow:var(--shared-footer-shadow);">
+    <a href="asli.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="خانه">
+      <span class="material-symbols-outlined" style="font-size:1.35rem;">home</span>
+    </a>    <a href="qeimat.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="قیمت‌ها">
+      <span class="material-symbols-outlined" style="font-size:1.35rem;">paid</span>
+    </a>    <a href="kif.html" aria-current="page" class="h-10 rounded-full px-3.5 flex items-center gap-1.5 shrink-0 transition active:scale-95" style="background:var(--shared-footer-active-bg); color:var(--shared-footer-active-text); box-shadow:inset 0 -1px 0 rgba(0,0,0,.12);">
+      <span class="material-symbols-outlined icon-fill" style="font-size:1.25rem;">account_balance_wallet</span>
+      <span class="text-[11px] font-bold leading-none">دارایی‌ها</span>
+    </a>    <a href="dr.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="تراکنش‌ها">
+      <span class="material-symbols-outlined" style="font-size:1.35rem;">receipt_long</span>
+    </a>    <a href="hesab.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="حساب">
+      <span class="material-symbols-outlined" style="font-size:1.35rem;">account_circle</span>
+    </a>  </div>
+</nav>
+<script>
+  (function () {
+    var walletAction = 'deposit';
+    var goldPrice = 42850000;
+    var goldSellPrice = 42900000;
+    window.__kifWalletRial = null;
+
+    function toEn(value) {
+      return String(value || '')
+        .replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
+        .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
+    }
+
+    function toFa(value) {
+      return String(value || '').replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[Number(d)]; });
+    }
+
+    function parseNumber(value) {
+      return Number(toEn(value).replace(/[^\d.]/g, '')) || 0;
+    }
+
+    function formatMoney(value) {
+      return toFa(Math.round(value || 0).toLocaleString('en-US'));
+    }
+
+    function getInputValue(id) {
+      var input = document.getElementById(id);
+      return input ? input.value : '';
+    }
+
+    function walletOptionMarkup(options) {
+      return options.map(function (item, index) {
+        return '<button type="button" data-wallet-option="' + item + '" class="wallet-option ' + (index === 0 ? 'active ' : '') + 'rounded-2xl p-3 text-sm font-bold border transition" style="border-color:var(--border); background:var(--surface-low); color:var(--text-muted);">' + item + '</button>';
+      }).join('');
+    }
+
+    function bindWalletInputs() {
+      document.querySelectorAll('#wallet-modal-fields input, #wallet-modal-fields select').forEach(function (field) {
+        field.addEventListener('input', updateWalletPreview);
+        field.addEventListener('change', updateWalletPreview);
+      });
+      document.querySelectorAll('[data-wallet-option]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          document.querySelectorAll('[data-wallet-option]').forEach(function (item) { item.classList.remove('active'); });
+          button.classList.add('active');
+          var opt = button.getAttribute('data-wallet-option') || '';
+          var rialWrap = document.getElementById('wallet-convert-rial-wrap');
+          var goldWrap = document.getElementById('wallet-convert-gold-wrap');
+          if (rialWrap && goldWrap && walletAction === 'convert') {
+            var toGold = opt.indexOf('ریال به طلا') >= 0;
+            rialWrap.classList.toggle('hidden', !toGold);
+            goldWrap.classList.toggle('hidden', toGold);
+          }
+          updateWalletPreview();
+        });
+      });
+    }
+
+    function activeOption() {
+      var option = document.querySelector('[data-wallet-option].active');
+      return option ? option.dataset.walletOption : '';
+    }
+
+    function updateWalletPreview() {
+      var label = document.getElementById('wallet-summary-label');
+      var value = document.getElementById('wallet-summary-value');
+      var note = document.getElementById('wallet-summary-note');
+      var submit = document.getElementById('wallet-submit-btn');
+      if (!label || !value || !note || !submit) return;
+
+      if (walletAction === 'deposit') {
+        submit.disabled = false;
+        var amount = parseNumber(getInputValue('wallet-amount'));
+        label.textContent = 'مبلغ قابل شارژ';
+        value.textContent = amount ? formatMoney(amount) + ' ریال' : '-';
+        note.textContent = activeOption() + ' برای افزایش موجودی ریالی کیف پول استفاده می‌شود.';
+        submit.textContent = 'ثبت واریز';
+      } else if (walletAction === 'withdraw') {
+        submit.disabled = false;
+        var withdrawAmount = parseNumber(getInputValue('wallet-amount'));
+        label.textContent = 'مبلغ برداشت';
+        value.textContent = withdrawAmount ? formatMoney(withdrawAmount) + ' ریال' : '-';
+        note.textContent =
+          'حالت تست: مبلغ از موجودی ریال کم می‌شود؛ انتقال واقعی به بانک انجام نمی‌شود.';
+        submit.textContent = 'ثبت برداشت';
+      } else {
+        var opt = activeOption();
+        var rialToGold = opt.indexOf('ریال به طلا') >= 0;
+        var rial = parseNumber(getInputValue('wallet-amount'));
+        var grams = goldPrice > 0 ? rial / goldPrice : 0;
+        submit.disabled = false;
+        if (rialToGold) {
+          label.textContent = 'طلای تقریبی دریافتی';
+          value.textContent = rial && goldPrice > 0 ? toFa(grams.toFixed(3)) + ' گرم' : '-';
+          var rateLineBuy =
+            goldPrice > 0
+              ? 'نرخ خرید طلای ۱۸: ' +
+                (window.TabriziAuth && window.TabriziAuth.formatGoldPriceLine
+                  ? window.TabriziAuth.formatGoldPriceLine(goldPrice)
+                  : formatMoney(goldPrice) + ' ریال / گرم') +
+                ' — فوری'
+              : 'در حال دریافت نرخ از سرور...';
+          var balanceLine = '';
+          if (window.__kifWalletRial != null) {
+            balanceLine =
+              'موجودی ریالی: ' +
+              formatMoney(window.__kifWalletRial) +
+              ' ریال' +
+              (rial && window.__kifWalletRial < rial ? ' — موجودی کافی نیست.' : '');
+          }
+          note.textContent = rateLineBuy + (balanceLine ? ' · ' + balanceLine : '');
+        } else {
+          var goldAmt = parseNumber(getInputValue('wallet-gold-amount'));
+          var rialEst = goldSellPrice > 0 && goldAmt ? Math.round(goldAmt * goldSellPrice) : 0;
+          label.textContent = 'ریال تقریبی دریافتی';
+          value.textContent = rialEst ? formatMoney(rialEst) + ' ریال' : '-';
+          note.textContent =
+            (goldSellPrice > 0
+              ? 'نرخ فروش طلای ۱۸: ' +
+                (window.TabriziAuth && window.TabriziAuth.formatGoldPriceLine
+                  ? window.TabriziAuth.formatGoldPriceLine(goldSellPrice)
+                  : formatMoney(goldSellPrice) + ' ریال / گرم')
+              : 'در حال دریافت نرخ...') +
+            ' — پس از ثبت، تأیید مدیر لازم است.';
+        }
+        submit.textContent = 'ثبت تبدیل';
+      }
+    }
+
+    window.__kifRefreshWalletPreview = updateWalletPreview;
+
+    window.openWalletAction = function (type) {
+      walletAction = type || 'deposit';
+      var modal = document.getElementById('wallet-action-modal');
+      var title = document.getElementById('wallet-modal-title');
+      var desc = document.getElementById('wallet-modal-desc');
+      var fields = document.getElementById('wallet-modal-fields');
+      if (!modal || !title || !desc || !fields) return;
+
+      if (walletAction === 'deposit') {
+        title.textContent = 'واریز وجه';
+        desc.textContent = 'مبلغ را واریز کنید، فیش را بارگذاری کنید. (درگاه آنلاین به‌زودی)';
+        fields.innerHTML =
+          '<label class="block text-sm font-bold">مبلغ واریز (ریال)<input id="wallet-amount" class="wallet-input mt-2" inputmode="numeric" value="۱۰۰,۰۰۰,۰۰۰"></label>' +
+          '<div id="wallet-deposit-account" class="rounded-2xl p-3 text-xs" style="background:rgba(201,168,76,.08);border:1px solid var(--border)"></div>' +
+          '<label class="block text-sm font-bold">فیش واریز<input id="wallet-deposit-receipt" type="file" accept="image/*,.pdf" class="wallet-input mt-2"></label>' +
+          '<p class="text-xs" style="color:var(--text-muted)">پس از تأیید مدیر، موجودی ریالی شما شارژ می‌شود.</p>';
+        if (window.TabriziAuth && window.TabriziAuth.fetchReceivingAccounts) {
+          window.TabriziAuth.fetchReceivingAccounts().then(function (list) {
+            var box = document.getElementById('wallet-deposit-account');
+            if (!box || !list || !list.length) return;
+            var acc = list[0];
+            window.__kifDepositAccountId = acc.id;
+            box.innerHTML =
+              '<b>حساب مقصد:</b> ' +
+              acc.bankName +
+              ' — ' +
+              acc.ownerName +
+              '<br/>کارت: ' +
+              (acc.cardNumber || '—') +
+              '<br/>شبا: ' +
+              (acc.iban || '—');
+          });
+        }
+      } else if (walletAction === 'withdraw') {
+        title.textContent = 'برداشت وجه';
+        desc.textContent = 'حساب تأییدشده و مبلغ برداشت را انتخاب کنید.';
+        fields.innerHTML =
+          '<label class="block text-sm font-bold">مبلغ برداشت (ریال)<input id="wallet-amount" class="wallet-input mt-2" inputmode="numeric" value="۵۰,۰۰۰,۰۰۰"></label>' +
+          '<label class="block text-sm font-bold">حساب مقصد<select id="wallet-bank-account" class="wallet-input mt-2"><option value="">در حال بارگذاری...</option></select></label>' +
+          '<p class="text-xs" style="color:var(--text-muted)">اگر حسابی ندارید از صفحه حساب شبا ثبت کنید.</p>';
+        if (window.TabriziAuth && window.TabriziAuth.fetchBankAccounts) {
+          window.TabriziAuth.fetchBankAccounts().then(function (list) {
+            var sel = document.getElementById('wallet-bank-account');
+            if (!sel) return;
+            if (!list || !list.length) {
+              sel.innerHTML = '<option value="">ابتدا حساب بانکی ثبت کنید</option>';
+              return;
+            }
+            sel.innerHTML = list
+              .map(function (b) {
+                return (
+                  '<option value="' +
+                  b.id +
+                  '">' +
+                  b.bankName +
+                  ' — ' +
+                  b.iban +
+                  (b.status === 'VERIFIED' ? ' ✓' : ' (در انتظار تأیید)') +
+                  '</option>'
+                );
+              })
+              .join('');
+          });
+        }
+      } else {
+        title.textContent = 'تبدیل ریال به طلا';
+        desc.textContent = 'مبلغ ریالی را وارد کنید تا معادل طلای آب‌شده محاسبه شود.';
+        fields.innerHTML =
+          '<div class="grid grid-cols-2 gap-2 mb-3">' + walletOptionMarkup(['ریال به طلا', 'طلا به ریال']) + '</div>' +
+          '<label id="wallet-convert-rial-wrap" class="block text-sm font-bold">مبلغ تبدیل (ریال)<input id="wallet-amount" class="wallet-input mt-2" inputmode="numeric" value="۱۰۰,۰۰۰,۰۰۰"></label>' +
+          '<label id="wallet-convert-gold-wrap" class="hidden block text-sm font-bold">مقدار طلا (گرم)<input id="wallet-gold-amount" class="wallet-input mt-2" inputmode="decimal" value="۱"></label>';
+      }
+
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      var typ = document.getElementById('wallet-action-type');
+      if (typ) typ.value = walletAction;
+      bindWalletInputs();
+      updateWalletPreview();
+      if (walletAction === 'convert' && typeof window.kifPrepareConvertModal === 'function') {
+        window.kifPrepareConvertModal();
+      } else if (walletAction === 'withdraw' && window.TabriziAuth && window.TabriziAuth.fetchWallet) {
+        window.TabriziAuth.fetchWallet().then(function (w) {
+          window.__kifWalletRial = parseNumber(w && w.balanceRial);
+          updateWalletPreview();
+        });
+      }
+    };
+
+    window.closeWalletAction = function () {
+      var modal = document.getElementById('wallet-action-modal');
+      if (modal) modal.classList.remove('open');
+      document.body.style.overflow = '';
+    };
+
+    window.__kifUpdateGoldBuyPrice = function (buy) {
+      if (buy > 0) goldPrice = buy;
+      updateWalletPreview();
+    };
+
+    window.__kifUpdateGoldSellPrice = function (sell) {
+      if (sell > 0) goldSellPrice = sell;
+      updateWalletPreview();
+    };
+
+  })();
+</script>
+<script src="./assets/tabrizi-api.js"></script>
+<script src="./assets/tabrizi-site-chrome.js"></script>
+<script src="./assets/kif-page.js"></script>
+<script src="./assets/buy-modal.js"></script>
+</body></html>

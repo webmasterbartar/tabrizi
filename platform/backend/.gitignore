@@ -1,0 +1,36 @@
+# dependencies
+/node_modules
+
+# build
+/dist
+/build
+
+# env
+.env
+.env.local
+.env.*.local
+
+# logs
+logs
+*.log
+npm-debug.log*
+
+# IDE
+.idea
+.vscode/*
+!.vscode/extensions.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# test
+/coverage
+/.nyc_output
+
+# prisma
+prisma/*.db
+prisma/*.db-journal
+
+# uploads (local dev)
+/uploads

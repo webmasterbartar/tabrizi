@@ -1,0 +1,136 @@
+/* هدر و منوی موبایل مشترک — هماهنگ با asli.html */
+
+.header-nav-link:hover:not(.active) {
+  background: var(--header-btn-hover, var(--header-hover, rgba(0, 0, 0, 0.05)));
+  color: var(--header-text) !important;
+}
+
+.header-icon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background 0.15s;
+  background: transparent;
+  border: none;
+  text-decoration: none;
+  color: inherit;
+}
+.header-icon-btn:hover {
+  background: var(--header-btn-hover, var(--header-hover, rgba(0, 0, 0, 0.05)));
+}
+
+.header-profile-btn:hover {
+  background: var(--header-chip-bg, rgba(0, 0, 0, 0.04));
+}
+
+.header-nav-link.active {
+  color: #c9a84c !important;
+  font-weight: 600 !important;
+}
+.header-nav-link.active .material-symbols-outlined {
+  font-variation-settings: 'FILL' 1;
+}
+
+.mobile-offcanvas-link {
+  color: var(--menu-muted);
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+  text-decoration: none;
+}
+.mobile-offcanvas-link:hover {
+  color: var(--primary, #c9a84c);
+}
+.mobile-offcanvas-link.tabrizi-mobile-active {
+  color: #c9a84c !important;
+  font-weight: 700;
+  border-right-color: #c9a84c !important;
+  background: rgba(201, 168, 76, 0.08);
+}
+.mobile-offcanvas-link.tabrizi-mobile-active .material-symbols-outlined {
+  font-variation-settings: 'FILL' 1;
+}
+
+.mobile-menu-bank-link {
+  background: var(--menu-chip-bg, rgba(201, 168, 76, 0.08));
+  border: 1px solid var(--menu-chip-border, var(--menu-divider));
+  color: var(--menu-text);
+  text-decoration: none;
+}
+
+#mobile-menu.open {
+  pointer-events: auto;
+}
+#mobile-menu.open #mobile-menu-backdrop {
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+#mobile-menu.open #mobile-menu-panel {
+  transform: translateX(0);
+}
+
+#tabrizi-chrome-mount:empty {
+  min-height: 3.5rem;
+}
+@media (min-width: 768px) {
+  #tabrizi-chrome-mount:empty {
+    min-height: 4rem;
+  }
+}
+
+[data-tabrizi-admin-only].flex {
+  display: flex !important;
+}
+
+/* نوار پایین موبایل — هماهنگ با تم روشن/تاریک */
+:root {
+  --shared-footer-bg: var(--surface, #ffffff);
+  --shared-footer-border: var(--border, rgba(0, 0, 0, 0.08));
+  --shared-footer-muted: var(--text-muted, rgba(17, 17, 17, 0.58));
+  --shared-footer-active-bg: var(--primary, #c9a84c);
+  --shared-footer-active-text: #111111;
+  --shared-footer-hover: var(--btn-hover, rgba(0, 0, 0, 0.05));
+  --shared-footer-shadow: var(--card-shadow, 0 14px 34px rgba(0, 0, 0, 0.1));
+}
+
+html.dark {
+  --shared-footer-bg: var(--surface, #161616);
+  --shared-footer-border: var(--border, rgba(255, 255, 255, 0.08));
+  --shared-footer-muted: var(--text-muted, rgba(240, 237, 230, 0.62));
+  --shared-footer-hover: rgba(201, 168, 76, 0.1);
+  --shared-footer-shadow: var(--card-shadow, 0 14px 36px rgba(0, 0, 0, 0.46));
+}
+
+[data-shared-footer-nav] > div {
+  background: var(--shared-footer-bg) !important;
+  border-color: var(--shared-footer-border) !important;
+  box-shadow: var(--shared-footer-shadow) !important;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+[data-shared-footer-nav] .shared-footer-nav-link {
+  color: var(--shared-footer-muted);
+  transition:
+    color 0.25s ease,
+    background 0.15s ease;
+}
+
+[data-shared-footer-nav] .shared-footer-nav-link:hover {
+  background: var(--shared-footer-hover);
+  color: var(--primary, #c9a84c) !important;
+}
+
+[data-shared-footer-nav] [aria-current='page'] {
+  background: var(--shared-footer-active-bg) !important;
+  color: var(--shared-footer-active-text) !important;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}

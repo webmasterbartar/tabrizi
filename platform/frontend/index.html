@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="preload"
+      href="/font/material-symbols-v39-latin-regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/tabrizi-icons.css" />
+    <link rel="stylesheet" href="/assets/gold-price.css" />
+    <title>طلای تبریزی</title>
+    <script>
+      (function () {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark') document.documentElement.classList.add('dark');
+        else document.documentElement.classList.remove('dark');
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div
+        id="boot-loader"
+        style="
+          min-height: 100dvh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: #ffffff;
+          color: #111111;
+          font-family: system-ui, sans-serif;
+          direction: rtl;
+        "
+      >
+        در حال بارگذاری…
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

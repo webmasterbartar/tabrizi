@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script>(function(){var s=localStorage.getItem('theme');if(s==='dark')document.documentElement.classList.add('dark');else document.documentElement.classList.remove('dark');})();</script>
+<link rel="preload" href="./font/material-symbols-v39-latin-regular.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high"/>
+<link rel="stylesheet" href="./assets/tabrizi-icons.css"/>
+<link rel="stylesheet" href="./assets/site-chrome.css"/>
+<title>درخواست‌ها - طلای تبریزی</title>
+<!-- Material Symbols -->
+<!-- Tailwind CSS -->
+<script src="./assets/tailwind-cdn.js"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#4ae183",
+                        "secondary-container": "#735c00",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed": "#ffe084",
+                        "on-surface-variant": "#d0c5b2",
+                        "inverse-primary": "#755b00",
+                        "primary-fixed": "#ffe08f",
+                        "surface-container-high": "#2a2a2a",
+                        "on-background": "#e5e2e1",
+                        "tertiary-fixed-dim": "#4ae183",
+                        "tertiary-container": "#20c46a",
+                        "on-tertiary": "#003919",
+                        "surface-variant": "#353534",
+                        "on-primary-container": "#503d00",
+                        "on-tertiary-fixed": "#00210c",
+                        "primary": "#e6c364",
+                        "on-tertiary-container": "#004a23",
+                        "on-error": "#690005",
+                        "surface": "#131313",
+                        "primary-container": "#c9a84c",
+                        "surface-tint": "#e6c364",
+                        "surface-container": "#201f1f",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary-fixed": "#231b00",
+                        "on-primary": "#3d2e00",
+                        "tertiary-fixed": "#6bfe9c",
+                        "primary-fixed-dim": "#e6c364",
+                        "on-primary-fixed": "#241a00",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed-dim": "#e3c466",
+                        "outline": "#99907e",
+                        "on-secondary-container": "#f6d675",
+                        "surface-dim": "#131313",
+                        "on-secondary": "#3c2f00",
+                        "on-tertiary-fixed-variant": "#005228",
+                        "on-primary-fixed-variant": "#584400",
+                        "inverse-on-surface": "#313030",
+                        "background": "#131313",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed-variant": "#574500",
+                        "secondary": "#e3c466",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#3a3939",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#1c1b1b",
+                        "outline-variant": "#4d4637"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["YekanBakhFaNum", "system-ui", "sans-serif"],
+                        "body": ["YekanBakhFaNum", "system-ui", "sans-serif"],
+                        "label": ["YekanBakhFaNum", "system-ui", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Local font: ./font/YekanBakhFaNum-*.woff2 */
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 100; font-display: swap; src: url("./font/YekanBakhFaNum-Thin.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 300; font-display: swap; src: url("./font/YekanBakhFaNum-Light.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 400; font-display: swap; src: url("./font/YekanBakhFaNum-Regular.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 600; font-display: swap; src: url("./font/YekanBakhFaNum-SemiBold.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 700; font-display: swap; src: url("./font/YekanBakhFaNum-Bold.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 800; font-display: swap; src: url("./font/YekanBakhFaNum-ExtraBold.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 900; font-display: swap; src: url("./font/YekanBakhFaNum-Black.woff2") format("woff2"); }
+        @font-face { font-family: "YekanBakhFaNum"; font-style: normal; font-weight: 950; font-display: swap; src: url("./font/YekanBakhFaNum-ExtraBlack.woff2") format("woff2"); }
+
+        body { font-family: "YekanBakhFaNum", system-ui, sans-serif; }
+        .font-numbers { font-family: "YekanBakhFaNum", system-ui, sans-serif; }
+        .shimmer-gold {
+            background: linear-gradient(45deg, #c9a84c 0%, #e6c364 50%, #c9a84c 100%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+        }
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+        :root {
+            color-scheme: light;
+            --bg: #f7f7f7;
+            --surface: #ffffff;
+            --surface-low: #f3f3f3;
+            --surface-high: #eeeeee;
+            --text: #111111;
+            --text-muted: rgba(17,17,17,.62);
+            --text-faint: rgba(17,17,17,.44);
+            --border: rgba(0,0,0,.07);
+            --primary-local: #C9A84C;
+            --buy-local: #1A7843;
+            --sell-local: #AA1E1E;
+            --pending-local: #9A6A13;
+            --header-bg: #ffffff;
+            --header-border: rgba(0,0,0,.08);
+            --header-shadow: 0 1px 8px rgba(0,0,0,.06);
+            --header-text: #111111;
+            --header-muted: rgba(17,17,17,.72);
+            --header-btn-hover: rgba(0,0,0,.06);
+            --header-chip-border: rgba(0,0,0,.09);
+            --header-chip-bg: rgba(0,0,0,.035);
+            --menu-bg: #ffffff;
+            --menu-text: #111111;
+            --menu-muted: rgba(17,17,17,.58);
+            --menu-panel-border: rgba(0,0,0,.10);
+            --menu-head-bg: linear-gradient(135deg,#ffffff,#f7f7f7);
+            --menu-avatar-bg: #f7f7f7;
+            --menu-close-bg: rgba(0,0,0,.06);
+            --menu-close-text: #111111;
+            --menu-divider: rgba(0,0,0,.08);
+            --card-shadow: 0 16px 45px rgba(0,0,0,.055);
+        }
+        html.dark {
+            color-scheme: dark;
+            --bg: #0f0f0f;
+            --surface: #1A1A1A;
+            --surface-low: #151515;
+            --surface-high: #242424;
+            --text: #F0EDE6;
+            --text-muted: #A89E8C;
+            --text-faint: rgba(240,237,230,.44);
+            --border: rgba(255,255,255,.08);
+            --primary-local: #C9A84C;
+            --buy-local: #2DC870;
+            --sell-local: #E04040;
+            --pending-local: #E6C364;
+            --header-bg: rgba(15,15,15,.92);
+            --header-border: rgba(255,255,255,.07);
+            --header-shadow: 0 14px 35px rgba(0,0,0,.28);
+            --header-text: #ffffff;
+            --header-muted: rgba(255,255,255,.56);
+            --header-btn-hover: rgba(255,255,255,.08);
+            --header-chip-border: rgba(255,255,255,.08);
+            --header-chip-bg: rgba(255,255,255,.045);
+            --menu-bg: #131313;
+            --menu-text: #F0EDE6;
+            --menu-muted: rgba(255,255,255,.58);
+            --menu-panel-border: rgba(201,168,76,.14);
+            --menu-head-bg: linear-gradient(135deg,#1A1A1A,#222222);
+            --menu-avatar-bg: #252525;
+            --menu-close-bg: rgba(255,255,255,.06);
+            --menu-close-text: #ffffff;
+            --menu-divider: rgba(255,255,255,.08);
+            --card-shadow: 0 18px 50px rgba(0,0,0,.22);
+        }
+        body { background: var(--bg); color: var(--text); }
+        .dr-header { background: var(--header-bg); border-bottom: 1px solid var(--header-border); box-shadow: var(--header-shadow); }
+        .dr-card { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--card-shadow); }
+        .dr-soft { background: var(--surface-low); border: 1px solid var(--border); }
+        .dr-filter.active { background: var(--text); color: var(--surface); border-color: var(--text); }
+        html.dark .dr-filter.active { background: var(--primary-local); color: #111111; border-color: var(--primary-local); }
+        .dr-filter:not(.active) { background: var(--surface); color: var(--text-muted); border-color: var(--border); }
+        .dr-request.hidden-by-filter { display: none; }
+        .dr-control {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            outline: none;
+        }
+        .dr-control:focus {
+            border-color: color-mix(in srgb,var(--primary-local) 55%,transparent);
+            box-shadow: 0 0 0 3px color-mix(in srgb,var(--primary-local) 13%,transparent);
+        }
+        .dr-modal { opacity: 0; pointer-events: none; transition: opacity .22s ease; }
+        .dr-modal.open { opacity: 1; pointer-events: auto; }
+        .dr-modal-panel { transform: translateY(24px); transition: transform .25s ease; background: var(--surface); color: var(--text); border-color: var(--border); }
+        .dr-modal.open .dr-modal-panel { transform: translateY(0); }
+        .timeline-step {
+            position: relative;
+            padding-right: 1.75rem;
+        }
+        .timeline-step::before {
+            content: "";
+            position: absolute;
+            right: .45rem;
+            top: 1.3rem;
+            bottom: -.85rem;
+            width: 1px;
+            background: var(--border);
+        }
+        .timeline-step:last-child::before { display: none; }
+        .timeline-dot {
+            position: absolute;
+            right: 0;
+            top: .25rem;
+            width: .9rem;
+            height: .9rem;
+            border-radius: 9999px;
+            background: var(--surface-high);
+            border: 2px solid var(--border);
+        }
+        .timeline-step.done .timeline-dot {
+            background: var(--primary-local);
+            border-color: var(--primary-local);
+        }
+        .page-skeleton {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: var(--bg);
+            overflow: hidden auto;
+            transition: opacity .28s ease, visibility .28s ease;
+        }
+        .page-skeleton.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .sk-block,
+        .sk-line,
+        .sk-pill,
+        .sk-circle {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(90deg, var(--surface-low), var(--surface-high), var(--surface-low));
+            background-size: 220% 100%;
+            animation: skeleton-shimmer 1.25s ease-in-out infinite;
+        }
+        .sk-block { border: 1px solid var(--border); box-shadow: var(--card-shadow); }
+        .sk-line { height: .75rem; border-radius: 9999px; }
+        .sk-pill { height: 2.25rem; border-radius: 9999px; }
+        .sk-circle { border-radius: 9999px; }
+        @keyframes skeleton-shimmer {
+            0% { background-position: 120% 0; }
+            100% { background-position: -120% 0; }
+        }
+        .header-nav-link:hover:not(.active) {
+            background: var(--header-btn-hover);
+            color: var(--header-text) !important;
+        }
+        .header-icon-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: background .15s;
+            background: transparent;
+            border: none;
+        }
+        .header-icon-btn:hover { background: var(--header-btn-hover); }
+        .mobile-offcanvas-link {
+            color: var(--menu-muted);
+            transition: color .18s;
+        }
+        .mobile-offcanvas-link:hover { color: var(--primary-local); }
+        #mobile-menu.open { pointer-events: auto; }
+        #mobile-menu.open #mobile-menu-backdrop {
+            background: rgba(0,0,0,.62);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+        #mobile-menu.open #mobile-menu-panel { transform: translateX(0); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 md:pb-0 selection:bg-primary/30 font-body" data-tabrizi-page="orders">
+<div id="page-skeleton" class="page-skeleton" aria-hidden="true">
+  <div class="w-full fixed top-0 z-10" style="background:var(--header-bg); border-bottom:1px solid var(--header-border); box-shadow:var(--header-shadow);">
+    <div class="max-w-lg md:max-w-6xl mx-auto px-4 md:px-0 h-14 md:h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <div class="sk-circle w-9 h-9"></div>
+        <div class="sk-line w-24 h-3"></div>
+      </div>
+      <div class="hidden md:flex items-center gap-2 flex-1 justify-center">
+        <div class="sk-pill w-24"></div>
+        <div class="sk-pill w-20"></div>
+        <div class="sk-pill w-24"></div>
+        <div class="sk-pill w-24"></div>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="sk-circle w-9 h-9"></div>
+        <div class="sk-circle w-9 h-9"></div>
+        <div class="sk-circle hidden md:block w-24 h-9"></div>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-lg md:max-w-6xl mx-auto px-4 md:px-0 pt-20 md:pt-24 pb-28">
+    <section class="sk-block rounded-[28px] p-5 md:p-7">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+        <div class="space-y-3">
+          <div class="sk-pill w-32 h-8"></div>
+          <div class="sk-line w-56 md:w-80 h-8"></div>
+          <div class="sk-line w-72 max-w-full h-3"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 md:min-w-[360px]">
+          <div class="sk-block rounded-2xl h-16"></div>
+          <div class="sk-block rounded-2xl h-16"></div>
+          <div class="sk-block rounded-2xl h-16"></div>
+        </div>
+      </div>
+    </section>
+    <section class="mt-4 md:mt-6 flex gap-2 overflow-hidden">
+      <div class="sk-pill w-20"></div>
+      <div class="sk-pill w-28"></div>
+      <div class="sk-pill w-24"></div>
+      <div class="sk-pill w-24"></div>
+    </section>
+    <section class="mt-3 grid gap-3 md:gap-4">
+      <div class="sk-block rounded-[24px] h-36"></div>
+      <div class="sk-block rounded-[24px] h-36"></div>
+      <div class="sk-block rounded-[24px] h-36"></div>
+      <div class="sk-block rounded-[24px] h-36 hidden md:block"></div>
+    </section>
+  </div>
+  <div class="fixed left-5 right-5 bottom-4 h-14 max-w-[360px] mx-auto rounded-full md:hidden" style="background:var(--shared-footer-bg); border:1px solid var(--shared-footer-border); box-shadow:var(--shared-footer-shadow);">
+    <div class="h-full flex items-center justify-between px-2">
+      <div class="sk-circle w-10 h-10"></div>
+      <div class="sk-circle w-10 h-10"></div>
+      <div class="sk-circle w-10 h-10"></div>
+      <div class="sk-pill w-24 h-10"></div>
+      <div class="sk-circle w-10 h-10"></div>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var skeleton = document.getElementById('page-skeleton');
+    function hideSkeleton() {
+      if (skeleton) skeleton.classList.add('is-hidden');
+    }
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      window.setTimeout(hideSkeleton, 450);
+    } else {
+      document.addEventListener('DOMContentLoaded', function () { window.setTimeout(hideSkeleton, 450); }, { once: true });
+      window.addEventListener('load', hideSkeleton, { once: true });
+    }
+    window.setTimeout(hideSkeleton, 1600);
+  })();
+</script>
+<div id="tabrizi-chrome-mount"></div>
+
+<main class="max-w-lg md:max-w-6xl mx-auto px-4 md:px-0 pt-20 md:pt-8">
+  <section class="dr-card rounded-[28px] p-5 md:p-7 overflow-hidden relative">
+    <div class="absolute -left-10 -top-10 w-40 h-40 rounded-full blur-3xl opacity-20" style="background:var(--primary-local);"></div>
+    <div class="relative flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 h-8 rounded-full text-xs font-bold mb-3" style="background:color-mix(in srgb,var(--primary-local) 14%,transparent); color:var(--primary-local);">
+          <span class="material-symbols-outlined text-[17px] icon-fill">receipt_long</span>
+          مرکز درخواست‌ها
+        </div>
+        <h2 class="text-2xl md:text-4xl font-black tracking-tight" style="color:var(--text);">همه درخواست‌های شما یک‌جا</h2>
+        <p class="mt-2 text-sm leading-7 max-w-2xl" style="color:var(--text-muted);">وضعیت معامله‌ها، مبلغ‌ها و جزئیات هر درخواست را سریع بررسی کنید. فیلترها در موبایل و دسکتاپ به صورت همزمان کار می‌کنند.</p>
+      </div>
+      <div class="grid grid-cols-3 gap-2 md:min-w-[360px]">
+        <div class="dr-soft rounded-2xl p-3 text-center">
+          <div class="text-xl font-black" data-dr-stat="total">0</div>
+          <div class="text-[11px]" style="color:var(--text-muted);">کل درخواست</div>
+        </div>
+        <div class="dr-soft rounded-2xl p-3 text-center">
+          <div class="text-xl font-black" style="color:var(--pending-local);" data-dr-stat="pending">0</div>
+          <div class="text-[11px]" style="color:var(--text-muted);">در انتظار</div>
+        </div>
+        <div class="dr-soft rounded-2xl p-3 text-center">
+          <div class="text-xl font-black" style="color:var(--buy-local);" data-dr-stat="approved">0</div>
+          <div class="text-[11px]" style="color:var(--text-muted);">تایید شده</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="mt-4 md:mt-6 flex gap-2 overflow-x-auto pb-2" id="request-filters">
+    <button type="button" data-filter="all" class="dr-filter active h-10 px-4 rounded-full border text-sm font-bold shrink-0 transition">همه</button>
+    <button type="button" data-filter="pending" class="dr-filter h-10 px-4 rounded-full border text-sm font-bold shrink-0 transition">در حال بررسی</button>
+    <button type="button" data-filter="approved" class="dr-filter h-10 px-4 rounded-full border text-sm font-bold shrink-0 transition">تایید شده</button>
+    <button type="button" data-filter="cancelled" class="dr-filter h-10 px-4 rounded-full border text-sm font-bold shrink-0 transition">لغو شده</button>
+  </section>
+  <section class="grid md:grid-cols-3 gap-2 mt-2">
+    <label class="relative block">
+      <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[19px]" style="color:var(--text-muted);">search</span>
+      <input id="request-search" class="dr-control w-full h-11 rounded-2xl pr-10 pl-4 text-sm font-bold" type="search" placeholder="جستجوی کد، نوع یا توضیحات..." autocomplete="off">
+    </label>
+    <select id="request-type-filter" class="dr-control h-11 rounded-2xl px-4 text-sm font-bold">
+      <option value="all">همه نوع درخواست‌ها</option>
+      <option value="buy">خرید</option>
+      <option value="sell">فروش</option>
+    </select>
+    <select id="request-sort" class="dr-control h-11 rounded-2xl px-4 text-sm font-bold">
+      <option value="newest">جدیدترین</option>
+      <option value="oldest">قدیمی‌ترین</option>
+      <option value="amount-desc">بیشترین مبلغ</option>
+      <option value="amount-asc">کمترین مبلغ</option>
+    </select>
+  </section>
+  <section class="mt-3 grid gap-3 md:gap-4 pb-8" id="requests-list">
+    <!-- درخواست‌ها از API بارگذاری می‌شوند (dr-page.js) -->
+    <article class="dr-request-placeholder hidden" data-remove-me="1" data-status="pending" data-kind="buy" data-sort-date="140412151230" data-sort-amount="540000000" data-type="خرید طلا" data-code="۸۸۲۴۱" data-weight="۱۲.۵۰۰ گرم" data-amount="۵۴۰,۰۰۰,۰۰۰ ریال" data-date="۱۴۰۴/۱۲/۱۵ - ۱۲:۳۰" data-account="کیف پول طلای تبریزی" data-note="درخواست خرید شما در صف بررسی قیمت نهایی قرار دارد.">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background:rgba(26,120,67,.12); color:var(--buy-local);">
+            <span class="material-symbols-outlined icon-fill">add_shopping_cart</span>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs mb-1" style="color:var(--text-muted);">خرید طلا</div>
+            <div class="font-black truncate" style="color:var(--text);">کد: ۸۸۲۴۱</div>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1 h-8 px-3 rounded-full text-xs font-bold shrink-0" style="background:color-mix(in srgb,var(--pending-local) 13%,transparent); color:var(--pending-local);">
+          <span class="material-symbols-outlined text-[15px]">pending</span>
+          در حال بررسی
+        </span>
+      </div>
+      <div class="dr-soft rounded-2xl p-4 mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div><div class="text-[11px]" style="color:var(--text-muted);">وزن</div><div class="mt-1 font-black">۱۲.۵۰۰ گرم</div></div>
+        <div><div class="text-[11px]" style="color:var(--text-muted);">مبلغ</div><div class="mt-1 font-black" style="color:var(--primary-local);">۵۴۰,۰۰۰,۰۰۰</div></div>
+        <div><div class="text-[11px]" style="color:var(--text-muted);">تاریخ</div><div class="mt-1 font-bold text-sm">۱۴۰۴/۱۲/۱۵</div></div>
+        <div class="flex md:justify-end items-end"><button type="button" class="dr-detail-btn text-sm font-bold inline-flex items-center gap-1" style="color:var(--primary-local);">جزئیات<span class="material-symbols-outlined text-[18px]">chevron_left</span></button></div>
+      </div>
+    </article>
+    <article class="dr-request dr-card rounded-[24px] p-4 md:p-5 transition" data-status="approved" data-kind="sell" data-sort-date="140412140915" data-sort-amount="215500000" data-type="فروش طلا" data-code="۸۸۲۰۳" data-weight="۵.۰۰۰ گرم" data-amount="۲۱۵,۵۰۰,۰۰۰ ریال" data-date="۱۴۰۴/۱۲/۱۴ - ۰۹:۱۵" data-account="بانک سامان - IR۱۲۳۴..." data-note="مبلغ درخواست فروش به حساب مقصد انتخاب‌شده واریز شده است.">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background:rgba(170,30,30,.12); color:var(--sell-local);">
+            <span class="material-symbols-outlined icon-fill">sell</span>
+          </div>
+          <div class="min-w-0"><div class="text-xs mb-1" style="color:var(--text-muted);">فروش طلا</div><div class="font-black truncate" style="color:var(--text);">کد: ۸۸۲۰۳</div></div>
+        </div>
+        <span class="inline-flex items-center gap-1 h-8 px-3 rounded-full text-xs font-bold shrink-0" style="background:rgba(26,120,67,.12); color:var(--buy-local);"><span class="material-symbols-outlined text-[15px]">check_circle</span>تایید شده</span>
+      </div>
+      <div class="dr-soft rounded-2xl p-4 mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div><div class="text-[11px]" style="color:var(--text-muted);">وزن</div><div class="mt-1 font-black">۵.۰۰۰ گرم</div></div>
+        <div><div class="text-[11px]" style="color:var(--text-muted);">مبلغ</div><div class="mt-1 font-black" style="color:var(--sell-local);">۲۱۵,۵۰۰,۰۰۰</div></div>
+        <div><div class="text-[11px]" style="color:var(--text-muted);">تاریخ</div><div class="mt-1 font-bold text-sm">۱۴۰۴/۱۲/۱۴</div></div>
+        <div class="flex md:justify-end items-end"><button type="button" class="dr-detail-btn text-sm font-bold inline-flex items-center gap-1" style="color:var(--primary-local);">جزئیات<span class="material-symbols-outlined text-[18px]">chevron_left</span></button></div>
+      </div>
+    </article>
+    <article class="dr-request dr-card rounded-[24px] p-4 md:p-5 transition opacity-80" data-status="cancelled" data-kind="buy" data-sort-date="140412121645" data-sort-amount="2160000000" data-type="خرید طلا" data-code="۸۸۱۰۲" data-weight="۵۰.۰۰۰ گرم" data-amount="۲,۱۶۰,۰۰۰,۰۰۰ ریال" data-date="۱۴۰۴/۱۲/۱۲ - ۱۶:۴۵" data-account="کیف پول طلای تبریزی" data-note="این درخواست توسط کاربر لغو شده و هیچ مبلغی کسر نشده است.">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background:var(--surface-low); color:var(--text-muted);">
+            <span class="material-symbols-outlined icon-fill">cancel</span>
+          </div>
+          <div class="min-w-0"><div class="text-xs mb-1" style="color:var(--text-muted);">خرید طلا</div><div class="font-black truncate" style="color:var(--text);">کد: ۸۸۱۰۲</div></div>
+        </div>
+        <span class="inline-flex items-center gap-1 h-8 px-3 rounded-full text-xs font-bold shrink-0" style="background:var(--surface-low); color:var(--text-muted); border:1px solid var(--border);"><span class="material-symbols-outlined text-[15px]">cancel</span>لغو شده</span>
+      </div>
+      <div class="dr-soft rounded-2xl p-4 mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div><div class="text-[11px]" style="color:var(--text-muted);">وزن</div><div class="mt-1 font-black">۵۰.۰۰۰ گرم</div></div>
+        <div><div class="text-[11px]" style="color:var(--text-muted);">مبلغ</div><div class="mt-1 font-black">۲,۱۶۰,۰۰۰,۰۰۰</div></div>
+        <div><div class="text-[11px]" style="color:var(--text-muted);">تاریخ</div><div class="mt-1 font-bold text-sm">۱۴۰۴/۱۲/۱۲</div></div>
+        <div class="flex md:justify-end items-end"><button type="button" class="dr-detail-btn text-sm font-bold inline-flex items-center gap-1" style="color:var(--primary-local);">جزئیات<span class="material-symbols-outlined text-[18px]">chevron_left</span></button></div>
+      </div>
+    </article>
+    <article class="dr-request dr-card rounded-[24px] p-4 md:p-5 transition" data-status="pending" data-kind="sell" data-sort-date="140412151310" data-sort-amount="107250000" data-type="فروش طلا" data-code="۸۸۲۵۶" data-weight="۲.۵۰۰ گرم" data-amount="۱۰۷,۲۵۰,۰۰۰ ریال" data-date="۱۴۰۴/۱۲/۱۵ - ۱۳:۱۰" data-account="بانک ملی - IR۹۸۷۶..." data-note="درخواست فروش ثبت شده و منتظر تایید نهایی کارشناس است.">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background:rgba(170,30,30,.12); color:var(--sell-local);">
+            <span class="material-symbols-outlined icon-fill">sell</span>
+          </div>
+          <div class="min-w-0"><div class="text-xs mb-1" style="color:var(--text-muted);">فروش طلا</div><div class="font-black truncate" style="color:var(--text);">کد: ۸۸۲۵۶</div></div>
+        </div>
+        <span class="inline-flex items-center gap-1 h-8 px-3 rounded-full text-xs font-bold shrink-0" style="background:color-mix(in srgb,var(--pending-local) 13%,transparent); color:var(--pending-local);"><span class="material-symbols-outlined text-[15px]">pending</span>در حال بررسی</span>
+      </div>
+      <div class="dr-soft rounded-2xl p-4 mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div><div class="text-[11px]" style="color:var(--text-muted);">وزن</div><div class="mt-1 font-black">۲.۵۰۰ گرم</div></div>
+        <div><div class="text-[11px]" style="color:var(--text-muted);">مبلغ</div><div class="mt-1 font-black" style="color:var(--sell-local);">۱۰۷,۲۵۰,۰۰۰</div></div>
+        <div><div class="text-[11px]" style="color:var(--text-muted);">تاریخ</div><div class="mt-1 font-bold text-sm">۱۴۰۴/۱۲/۱۵</div></div>
+        <div class="flex md:justify-end items-end"><button type="button" class="dr-detail-btn text-sm font-bold inline-flex items-center gap-1" style="color:var(--primary-local);">جزئیات<span class="material-symbols-outlined text-[18px]">chevron_left</span></button></div>
+      </div>
+    </article>
+    <div id="dr-empty" class="hidden dr-card rounded-[24px] p-8 text-center">
+      <span class="material-symbols-outlined text-4xl mb-2" style="color:var(--text-muted);">inbox</span>
+      <div class="font-black">درخواستی با این فیلترها وجود ندارد</div>
+      <p class="text-sm mt-2" style="color:var(--text-muted);">جستجو یا فیلترها را تغییر دهید.</p>
+    </div>
+  </section>
+</main>
+<div id="request-detail-modal" class="dr-modal fixed inset-0 z-[90] flex items-end md:items-center justify-center px-4 md:px-8">
+  <button type="button" data-close-request-modal class="absolute inset-0 bg-black/55 backdrop-blur-sm" aria-label="بستن جزئیات"></button>
+  <section class="dr-modal-panel relative w-full max-w-lg rounded-t-[30px] md:rounded-[30px] border p-5 md:p-6 shadow-2xl">
+    <div class="flex items-start justify-between gap-4 mb-5">
+      <div>
+        <h3 id="detail-title" class="text-xl font-black">جزئیات درخواست</h3>
+        <p id="detail-code" class="text-xs mt-1" style="color:var(--text-muted);"></p>
+      </div>
+      <button type="button" data-close-request-modal class="w-10 h-10 rounded-full flex items-center justify-center" style="background:var(--surface-low); color:var(--text);">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <div class="dr-soft rounded-2xl p-4"><div class="text-xs" style="color:var(--text-muted);">وزن</div><b id="detail-weight" class="block mt-1"></b></div>
+      <div class="dr-soft rounded-2xl p-4"><div class="text-xs" style="color:var(--text-muted);">مبلغ</div><b id="detail-amount" class="block mt-1"></b></div>
+      <div class="dr-soft rounded-2xl p-4"><div class="text-xs" style="color:var(--text-muted);">تاریخ</div><b id="detail-date" class="block mt-1 text-sm"></b></div>
+      <div class="dr-soft rounded-2xl p-4"><div class="text-xs" style="color:var(--text-muted);">حساب</div><b id="detail-account" class="block mt-1 text-sm"></b></div>
+    </div>
+    <div class="dr-soft rounded-2xl p-4 mt-3">
+      <div class="text-xs mb-1" style="color:var(--text-muted);">توضیحات</div>
+      <p id="detail-note" class="text-sm leading-7"></p>
+    </div>
+    <div class="dr-soft rounded-2xl p-4 mt-3">
+      <div class="text-xs mb-3" style="color:var(--text-muted);">مسیر وضعیت</div>
+      <div id="detail-timeline" class="space-y-4"></div>
+    </div>
+  </section>
+</div>
+<!-- Shared Footer Nav (Mobile Only) -->
+<nav data-shared-footer-nav class="fixed bottom-0 left-0 right-0 z-50 md:hidden px-5 pb-4 pointer-events-none">
+  <div class="mx-auto max-w-[360px] h-14 rounded-full flex items-center justify-between gap-1 px-2 pointer-events-auto" style="background:var(--shared-footer-bg); border:1px solid var(--shared-footer-border); box-shadow:var(--shared-footer-shadow);">
+    <a href="asli.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="خانه">
+      <span class="material-symbols-outlined" style="font-size:1.35rem;">home</span>
+    </a>    <a href="qeimat.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="قیمت‌ها">
+      <span class="material-symbols-outlined" style="font-size:1.35rem;">paid</span>
+    </a>    <a href="kif.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="دارایی‌ها">
+      <span class="material-symbols-outlined" style="font-size:1.35rem;">account_balance_wallet</span>
+    </a>    <a href="dr.html" aria-current="page" class="h-10 rounded-full px-3.5 flex items-center gap-1.5 shrink-0 transition active:scale-95" style="background:var(--shared-footer-active-bg); color:var(--shared-footer-active-text); box-shadow:inset 0 -1px 0 rgba(0,0,0,.12);">
+      <span class="material-symbols-outlined icon-fill" style="font-size:1.25rem;">receipt_long</span>
+      <span class="text-[11px] font-bold leading-none">درخواست‌ها</span>
+    </a>    <a href="hesab.html" class="shared-footer-nav-link w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90" style="color:var(--shared-footer-muted);" aria-label="حساب">
+      <span class="material-symbols-outlined" style="font-size:1.35rem;">account_circle</span>
+    </a>  </div>
+</nav>
+<script>
+  (function () {
+    var filters;
+    var requests;
+    var empty;
+    var activeStatus = 'all';
+    var searchInput = document.getElementById('request-search');
+    var typeFilter = document.getElementById('request-type-filter');
+    var sortSelect = document.getElementById('request-sort');
+    var requestList = document.getElementById('requests-list');
+    var drUiBound = false;
+
+    function normalizeText(value) {
+      return String(value || '')
+        .replace(/[ي]/g, 'ی')
+        .replace(/[ك]/g, 'ک')
+        .replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
+        .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+        .toLowerCase()
+        .trim();
+    }
+
+    function sortRequests() {
+      if (!requestList || !sortSelect) return;
+      var mode = sortSelect.value;
+      requests.sort(function (a, b) {
+        if (mode === 'oldest') return Number(a.dataset.sortDate || 0) - Number(b.dataset.sortDate || 0);
+        if (mode === 'amount-desc') return Number(b.dataset.sortAmount || 0) - Number(a.dataset.sortAmount || 0);
+        if (mode === 'amount-asc') return Number(a.dataset.sortAmount || 0) - Number(b.dataset.sortAmount || 0);
+        return Number(b.dataset.sortDate || 0) - Number(a.dataset.sortDate || 0);
+      });
+      requests.forEach(function (request) { requestList.insertBefore(request, empty); });
+    }
+
+    function filterRequests(status) {
+      activeStatus = status || activeStatus || 'all';
+      var visibleCount = 0;
+      var query = normalizeText(searchInput ? searchInput.value : '');
+      var type = typeFilter ? typeFilter.value : 'all';
+      sortRequests();
+      requests.forEach(function (request) {
+        var haystack = normalizeText([
+          request.dataset.type,
+          request.dataset.code,
+          request.dataset.weight,
+          request.dataset.amount,
+          request.dataset.date,
+          request.dataset.account,
+          request.dataset.note
+        ].join(' '));
+        var matchesStatus = activeStatus === 'all' || request.dataset.status === activeStatus;
+        var matchesType = type === 'all' || request.dataset.kind === type;
+        var matchesSearch = !query || haystack.indexOf(query) !== -1;
+        var shouldShow = matchesStatus && matchesType && matchesSearch;
+        request.classList.toggle('hidden-by-filter', !shouldShow);
+        if (shouldShow) visibleCount += 1;
+      });
+      if (empty) empty.classList.toggle('hidden', visibleCount !== 0);
+    }
+
+    function bindDrUiOnce() {
+      if (drUiBound) return;
+      drUiBound = true;
+      filters = Array.prototype.slice.call(document.querySelectorAll('.dr-filter'));
+      empty = document.getElementById('dr-empty');
+      filters.forEach(function (button) {
+        button.addEventListener('click', function () {
+          filters.forEach(function (item) { item.classList.remove('active'); });
+          button.classList.add('active');
+          filterRequests(button.dataset.filter || 'all');
+        });
+      });
+      if (searchInput) searchInput.addEventListener('input', function () { filterRequests(activeStatus); });
+      if (typeFilter) typeFilter.addEventListener('change', function () { filterRequests(activeStatus); });
+      if (sortSelect) sortSelect.addEventListener('change', function () { filterRequests(activeStatus); });
+      if (requestList) {
+        requestList.addEventListener('click', function (e) {
+          var btn = e.target.closest('.dr-detail-btn');
+          if (btn) openDetail(btn.closest('.dr-request'));
+        });
+      }
+      document.querySelectorAll('[data-close-request-modal]').forEach(function (button) {
+        button.addEventListener('click', closeDetail);
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeDetail();
+      });
+    }
+
+    window.initDrUI = function () {
+      bindDrUiOnce();
+      requests = Array.prototype.slice.call(document.querySelectorAll('.dr-request'));
+      filterRequests(activeStatus || 'all');
+    };
+
+    var modal = document.getElementById('request-detail-modal');
+
+    function setText(id, value) {
+      var element = document.getElementById(id);
+      if (element) element.textContent = value || '-';
+    }
+
+    function renderTimeline(status, type) {
+      var timeline = document.getElementById('detail-timeline');
+      if (!timeline) return;
+      var isSell = type && type.indexOf('فروش') !== -1;
+      var steps = [
+        { id: 'created', title: 'ثبت درخواست', desc: 'درخواست در سامانه ثبت شد.' },
+        { id: 'review', title: 'بررسی کارشناس', desc: isSell ? 'موجودی طلا و حساب مقصد بررسی می‌شود.' : 'موجودی ریالی و قیمت نهایی بررسی می‌شود.' },
+        { id: 'approved', title: status === 'cancelled' ? 'لغو درخواست' : 'تایید نهایی', desc: status === 'cancelled' ? 'درخواست بدون تغییر در موجودی بسته شد.' : 'درخواست تایید و آماده تسویه شد.' },
+        { id: 'settled', title: isSell ? 'واریز وجه' : 'افزودن به کیف طلا', desc: isSell ? 'مبلغ به حساب مقصد واریز می‌شود.' : 'مقدار طلا به کیف پول اضافه می‌شود.' }
+      ];
+      var doneCount = status === 'approved' ? 4 : status === 'cancelled' ? 3 : 2;
+      timeline.innerHTML = steps.map(function (step, index) {
+        var done = index < doneCount;
+        return '<div class="timeline-step ' + (done ? 'done' : '') + '"><span class="timeline-dot"></span><div class="text-sm font-black">' + step.title + '</div><p class="text-xs leading-6 mt-1" style="color:var(--text-muted);">' + step.desc + '</p></div>';
+      }).join('');
+    }
+
+    function openDetail(card) {
+      if (!modal || !card) return;
+      setText('detail-title', card.dataset.type || 'جزئیات درخواست');
+      setText('detail-code', 'کد درخواست: ' + (card.dataset.code || '-'));
+      setText('detail-weight', card.dataset.weight);
+      setText('detail-amount', card.dataset.amount);
+      setText('detail-date', card.dataset.date);
+      setText('detail-account', card.dataset.account);
+      setText('detail-note', card.dataset.note);
+      renderTimeline(card.dataset.status, card.dataset.type);
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetail() {
+      if (!modal) return;
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    bindDrUiOnce();
+    if (window.__drOrdersRendered) window.initDrUI();
+  })();
+</script>
+<script src="./assets/tabrizi-api.js"></script>
+<script src="./assets/tabrizi-site-chrome.js"></script>
+<script src="./assets/dr-page.js"></script>
+<script src="./assets/buy-modal.js"></script>
+</body></html>

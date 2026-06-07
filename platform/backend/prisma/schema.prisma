@@ -1,0 +1,607 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── نقش کاربر (پنل مدیریت آینده) ───────────────────────────────────────────
+
+enum UserRole {
+  USER
+  ADMIN
+  SUPER_ADMIN
+}
+
+// ─── حساب بانکی کاربر (hesab.html) ─────────────────────────────────────────
+
+enum BankAccountStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+// ─── محصول / نماد (qeimat، buy-modal) ─────────────────────────────────────
+
+enum InstrumentCategory {
+  GOLD
+  COIN
+  BAR
+  OTHER
+}
+
+enum InstrumentUnit {
+  GRAM
+  COUNT
+}
+
+// ─── سفارش خرید/فروش (dr، buy-modal) ──────────────────────────────────────
+
+enum OrderSide {
+  BUY
+  SELL
+}
+
+enum OrderStatus {
+  DRAFT
+  PENDING_REVIEW
+  AWAITING_RECEIPT
+  APPROVED
+  SETTLED
+  REJECTED
+  CANCELLED
+}
+
+/// روش پرداخت/تسویه در UI مودال خرید/فروش
+enum OrderPaymentMethod {
+  WALLET_RIAL
+  PAY_TODAY
+  PAY_TOMORROW
+  CARD_TERMINAL_NATIONAL_ID
+  BANK_TRANSFER
+}
+
+// ─── تراکنش دفتر کل (kif، یکپارچگی مالی) ─────────────────────────────────
+
+enum LedgerEntryType {
+  DEPOSIT
+  WITHDRAW
+  BUY_GOLD
+  SELL_GOLD
+  CONVERT_RIAL_TO_GOLD
+  CONVERT_GOLD_TO_RIAL
+  TRANSFER_OUT
+  TRANSFER_IN
+  TRANSFER_FEE
+  RESERVE_GOLD
+  RELEASE_RESERVE
+  ADJUSTMENT
+  FEE
+}
+
+enum LedgerEntryStatus {
+  PENDING
+  POSTED
+  REVERSED
+  FAILED
+}
+
+// ─── درخواست‌های کیف (kif مودال) ───────────────────────────────────────────
+
+enum WalletFundingMethod {
+  CARD_TO_CARD
+  IDENTIFIER_DEPOSIT
+}
+
+enum FundingRequestStatus {
+  PENDING
+  AWAITING_PAYMENT
+  CONFIRMED
+  REJECTED
+  CANCELLED
+}
+
+enum WithdrawalRequestStatus {
+  PENDING
+  APPROVED
+  PAID
+  REJECTED
+  CANCELLED
+}
+
+enum ConvertDirection {
+  RIAL_TO_GOLD
+  GOLD_TO_RIAL
+}
+
+enum ConvertRequestStatus {
+  PENDING
+  APPROVED
+  POSTED
+  REJECTED
+  CANCELLED
+}
+
+// ─── حواله طلا (havale، havaleha) ──────────────────────────────────────────
+
+enum TransferStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+  FAILED
+}
+
+// ─── اعلان‌ها (elanat) ─────────────────────────────────────────────────────
+
+enum NotificationKind {
+  ORDER
+  WALLET
+  SYSTEM
+  SECURITY
+  PRICE_ALERT
+}
+
+// ─── فایل‌ها (فیش، مدارک KYC) ─────────────────────────────────────────────
+
+enum FilePurpose {
+  ORDER_RECEIPT
+  DEPOSIT_RECEIPT
+  KYC_DOCUMENT
+  AVATAR
+  OTHER
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// کاربر و امنیت
+// ═══════════════════════════════════════════════════════════════════════════
+
+model User {
+  id           String   @id @default(uuid())
+  phone        String   @unique
+  fullName     String?  @map("full_name")
+  username     String?  @unique
+  email        String?
+  nationalCode String?  @map("national_code")
+  role         UserRole @default(USER)
+  kycLevel     Int      @default(0) @map("kyc_level")
+  /// سقف برداشت روزانه ریالی (نمایش در مودال KYC hesab.html)
+  dailyWithdrawLimitRial Decimal? @map("daily_withdraw_limit_rial") @db.Decimal(20, 0)
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  otpCodes           OtpCode[]
+  preference         UserPreference?
+  wallet             Wallet?
+  bankAccounts       BankAccount[]
+  refreshTokens      RefreshToken[]
+  sessions           UserSession[]
+  notifications      Notification[]
+  priceAlerts        UserPriceAlert[]
+  orders             Order[]
+  ledgerEntries      LedgerEntry[]
+  transfersSent      GoldTransfer[]      @relation("TransferSender")
+  transfersReceived  GoldTransfer[]      @relation("TransferRecipient")
+  depositRequests    DepositRequest[]
+  withdrawalRequests WithdrawalRequest[]
+  convertRequests    ConvertRequest[]
+  supportTickets     SupportTicket[]
+  files              FileAsset[]
+
+  @@map("users")
+}
+
+/// تنظیمات اعلان و ۲FA (سوئیچ‌های hesab.html)
+model UserPreference {
+  userId             String  @id @map("user_id")
+  user               User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  notifyPriceChange  Boolean @default(true) @map("notify_price_change")
+  notifySmsOrders    Boolean @default(true) @map("notify_sms_orders")
+  twoFactorEnabled   Boolean @default(false) @map("two_factor_enabled")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  @@map("user_preferences")
+}
+
+model OtpCode {
+  id        String    @id @default(uuid())
+  phone     String
+  codeHash  String    @map("code_hash")
+  attempts  Int       @default(0)
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  userId String? @map("user_id")
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([phone, expiresAt])
+  @@map("otp_codes")
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  userId    String    @map("user_id")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+/// نشست / دستگاه (آخرین ورود، «۲ دستگاه» hesab.html)
+model UserSession {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deviceLabel String?  @map("device_label")
+  userAgent   String?  @map("user_agent")
+  ipAddress   String?  @map("ip_address")
+  lastSeenAt  DateTime @default(now()) @map("last_seen_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@map("user_sessions")
+}
+
+model BankAccount {
+  id         String             @id @default(uuid())
+  userId     String             @map("user_id")
+  user       User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bankName   String             @map("bank_name")
+  iban       String
+  status     BankAccountStatus  @default(PENDING)
+  verifiedAt DateTime?          @map("verified_at")
+  createdAt  DateTime           @default(now()) @map("created_at")
+  updatedAt  DateTime           @updatedAt @map("updated_at")
+
+  withdrawalRequests WithdrawalRequest[]
+
+  @@unique([userId, iban])
+  @@index([userId])
+  @@map("bank_accounts")
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// کیف و دفتر کل
+// ═══════════════════════════════════════════════════════════════════════════
+
+model Wallet {
+  userId              String   @id @map("user_id")
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// موجودی ری قابل استفاده (با تراکنش‌های pending باید در لایه سرویس هماهنگ شود)
+  balanceRial         Decimal  @default(0) @map("balance_rial") @db.Decimal(20, 0)
+  balanceGoldGrams    Decimal  @default(0) @map("balance_gold_grams") @db.Decimal(18, 6)
+  reservedGoldGrams   Decimal  @default(0) @map("reserved_gold_grams") @db.Decimal(18, 6)
+  /// طلای قابل فروش جدا از رزرو (در UI سه کارت: ریال، آب‌شده قابل فروش، رزرو)
+  sellableGoldGrams   Decimal  @default(0) @map("sellable_gold_grams") @db.Decimal(18, 6)
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  @@map("wallets")
+}
+
+model LedgerEntry {
+  id               String            @id @default(uuid())
+  userId           String            @map("user_id")
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type             LedgerEntryType
+  status           LedgerEntryStatus @default(PENDING)
+  amountRial       Decimal?          @map("amount_rial") @db.Decimal(20, 0)
+  amountGoldGrams  Decimal?          @map("amount_gold_grams") @db.Decimal(18, 6)
+  balanceRialAfter Decimal?          @map("balance_rial_after") @db.Decimal(20, 0)
+  balanceGoldAfter Decimal?          @map("balance_gold_after") @db.Decimal(18, 6)
+  referenceType    String?           @map("reference_type")
+  referenceId      String?           @map("reference_id")
+  description      String?
+  createdAt        DateTime          @default(now()) @map("created_at")
+  postedAt         DateTime?         @map("posted_at")
+
+  @@index([userId, createdAt])
+  @@index([referenceType, referenceId])
+  @@map("ledger_entries")
+}
+
+model DepositRequest {
+  id                         String               @id @default(uuid())
+  userId                     String               @map("user_id")
+  user                       User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amountRial                 Decimal              @map("amount_rial") @db.Decimal(20, 0)
+  method                     WalletFundingMethod
+  status                     FundingRequestStatus @default(PENDING)
+  trackingCode               String?              @unique @map("tracking_code")
+  bankIdentifier             String?              @map("bank_identifier")
+  receiptFileId              String?              @map("receipt_file_id")
+  receiptFile                FileAsset?           @relation("DepositReceipt", fields: [receiptFileId], references: [id])
+  platformReceivingAccountId String?              @map("platform_receiving_account_id")
+  platformReceivingAccount   PlatformReceivingAccount? @relation(fields: [platformReceivingAccountId], references: [id])
+  createdAt                  DateTime             @default(now()) @map("created_at")
+  updatedAt                  DateTime             @updatedAt @map("updated_at")
+
+  @@index([userId, status])
+  @@map("deposit_requests")
+}
+
+model WithdrawalRequest {
+  id            String                  @id @default(uuid())
+  userId        String                  @map("user_id")
+  user          User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bankAccountId String                  @map("bank_account_id")
+  bankAccount   BankAccount             @relation(fields: [bankAccountId], references: [id])
+  amountRial    Decimal                 @map("amount_rial") @db.Decimal(20, 0)
+  status        WithdrawalRequestStatus @default(PENDING)
+  trackingCode  String?                 @unique @map("tracking_code")
+  createdAt     DateTime                @default(now()) @map("created_at")
+  updatedAt     DateTime                @updatedAt @map("updated_at")
+
+  @@index([userId, status])
+  @@map("withdrawal_requests")
+}
+
+model ConvertRequest {
+  id              String               @id @default(uuid())
+  userId          String               @map("user_id")
+  user            User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  direction       ConvertDirection
+  amountRial      Decimal?             @map("amount_rial") @db.Decimal(20, 0)
+  amountGoldGrams Decimal?             @map("amount_gold_grams") @db.Decimal(18, 6)
+  rateRialPerGram Decimal              @map("rate_rial_per_gram") @db.Decimal(20, 4)
+  status          ConvertRequestStatus @default(PENDING)
+  trackingCode    String?              @unique @map("tracking_code")
+  createdAt       DateTime             @default(now()) @map("created_at")
+  updatedAt       DateTime             @updatedAt @map("updated_at")
+
+  @@index([userId, status])
+  @@map("convert_requests")
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// قیمت و محصول
+// ═══════════════════════════════════════════════════════════════════════════
+
+model Instrument {
+  id           String              @id @default(uuid())
+  slug         String              @unique
+  nameFa       String              @map("name_fa")
+  category     InstrumentCategory
+  unit         InstrumentUnit
+  isActive     Boolean             @default(true) @map("is_active")
+  displayOrder Int                 @default(0) @map("display_order")
+  /// ضریب یا تنظیم برای محاسبه از مظنه جهانی (اختیاری)
+  spreadBuy    Decimal?            @map("spread_buy") @db.Decimal(8, 6)
+  spreadSell   Decimal?            @map("spread_sell") @db.Decimal(8, 6)
+  createdAt    DateTime            @default(now()) @map("created_at")
+  updatedAt    DateTime            @updatedAt @map("updated_at")
+
+  priceQuotes   PriceQuote[]
+  priceBars     PriceHistoryBar[]
+  orders        Order[]
+  transfers     GoldTransfer[]
+  priceAlerts   UserPriceAlert[]
+
+  @@map("instruments")
+}
+
+/// قیمت لحظه‌ای هر نماد (خارجی + کش)
+model PriceQuote {
+  id             String     @id @default(uuid())
+  instrumentId   String     @map("instrument_id")
+  instrument     Instrument @relation(fields: [instrumentId], references: [id], onDelete: Cascade)
+  buyPrice       Decimal    @map("buy_price") @db.Decimal(20, 4)
+  sellPrice      Decimal    @map("sell_price") @db.Decimal(20, 4)
+  changePercent  Decimal?   @map("change_percent") @db.Decimal(8, 4)
+  source         String     @default("external")
+  capturedAt     DateTime   @default(now()) @map("captured_at")
+
+  @@index([instrumentId, capturedAt])
+  @@map("price_quotes")
+}
+
+/// نقاط نمودار (qeimat مودال جزئیات)
+model PriceHistoryBar {
+  id           String           @id @default(uuid())
+  instrumentId String         @map("instrument_id")
+  instrument   Instrument       @relation(fields: [instrumentId], references: [id], onDelete: Cascade)
+  interval     String
+  bucketStart  DateTime         @map("bucket_start")
+  open         Decimal          @db.Decimal(20, 4)
+  high         Decimal          @db.Decimal(20, 4)
+  low          Decimal          @db.Decimal(20, 4)
+  close        Decimal          @db.Decimal(20, 4)
+
+  @@unique([instrumentId, interval, bucketStart])
+  @@map("price_history_bars")
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+/// حساب‌های دریافت وجه پلتفرم (چرخش buy-modal)
+// ═══════════════════════════════════════════════════════════════════════════
+
+model PlatformReceivingAccount {
+  id           String   @id @default(uuid())
+  bankName     String   @map("bank_name")
+  ownerName    String   @map("owner_name")
+  cardNumber   String?  @map("card_number")
+  accountNo    String?  @map("account_no")
+  iban         String
+  rotationSort Int      @default(0) @map("rotation_sort")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  orders           Order[]
+  depositRequests  DepositRequest[]
+
+  @@map("platform_receiving_accounts")
+}
+
+model FileAsset {
+  id           String      @id @default(uuid())
+  userId       String?     @map("user_id")
+  user         User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  purpose      FilePurpose
+  storageKey   String      @map("storage_key")
+  mimeType     String      @map("mime_type")
+  originalName String      @map("original_name")
+  byteSize     Int         @map("byte_size")
+  createdAt    DateTime    @default(now()) @map("created_at")
+
+  orders          Order[]
+  depositReceipts DepositRequest[] @relation("DepositReceipt")
+
+  @@index([userId])
+  @@map("file_assets")
+}
+
+model Order {
+  id                        String             @id @default(uuid())
+  userId                    String             @map("user_id")
+  user                      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  instrumentId              String             @map("instrument_id")
+  instrument                Instrument         @relation(fields: [instrumentId], references: [id])
+  side                      OrderSide
+  status                    OrderStatus        @default(PENDING_REVIEW)
+  /// وزن یا تعداد بسته به instrument.unit
+  quantity                  Decimal            @db.Decimal(18, 6)
+  unitPriceLocked           Decimal            @map("unit_price_locked") @db.Decimal(20, 4)
+  totalRial                 Decimal            @map("total_rial") @db.Decimal(20, 0)
+  paymentMethod             OrderPaymentMethod @map("payment_method")
+  nationalCodeForTerminal   String?            @map("national_code_for_terminal")
+  platformReceivingAccountId String?           @map("platform_receiving_account_id")
+  platformReceivingAccount   PlatformReceivingAccount? @relation(fields: [platformReceivingAccountId], references: [id])
+  receiptFileId             String?            @map("receipt_file_id")
+  receiptFile               FileAsset?         @relation(fields: [receiptFileId], references: [id])
+  termsAcceptedAt           DateTime?          @map("terms_accepted_at")
+  trackingCode              String             @unique @map("tracking_code")
+  /// سقف معامله و تأیید کارفرما (buy-modal)
+  maxApprovedGramsSnapshot  Decimal?           @map("max_approved_grams_snapshot") @db.Decimal(18, 6)
+  requiresEmployerApproval  Boolean            @default(false) @map("requires_employer_approval")
+  maxApprovedByLabel        String?            @map("max_approved_by_label")
+  internalNote              String?            @map("internal_note")
+  createdAt                 DateTime           @default(now()) @map("created_at")
+  updatedAt                 DateTime           @updatedAt @map("updated_at")
+
+  statusHistory OrderStatusEvent[]
+
+  @@index([userId, status, createdAt])
+  @@index([status])
+  @@map("orders")
+}
+
+model OrderStatusEvent {
+  id        String      @id @default(uuid())
+  orderId   String      @map("order_id")
+  order     Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status    OrderStatus
+  message   String?
+  createdAt DateTime    @default(now()) @map("created_at")
+
+  @@index([orderId, createdAt])
+  @@map("order_status_events")
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// حواله
+// ═══════════════════════════════════════════════════════════════════════════
+
+model GoldTransfer {
+  id                    String         @id @default(uuid())
+  senderId              String         @map("sender_id")
+  sender                User           @relation("TransferSender", fields: [senderId], references: [id], onDelete: Cascade)
+  recipientUserId       String?        @map("recipient_user_id")
+  recipientUser         User?          @relation("TransferRecipient", fields: [recipientUserId], references: [id])
+  recipientPhone        String         @map("recipient_phone")
+  recipientNationalCode String         @map("recipient_national_code")
+  recipientFullName     String         @map("recipient_full_name")
+  instrumentId          String?        @map("instrument_id")
+  instrument            Instrument?    @relation(fields: [instrumentId], references: [id])
+  amountGrams           Decimal        @map("amount_grams") @db.Decimal(18, 6)
+  feeGrams              Decimal        @default(0) @map("fee_grams") @db.Decimal(18, 6)
+  note                  String?
+  status                TransferStatus @default(PENDING)
+  trackingCode          String         @unique @map("tracking_code")
+  createdAt             DateTime       @default(now()) @map("created_at")
+  updatedAt             DateTime       @updatedAt @map("updated_at")
+
+  @@index([senderId, status])
+  @@map("gold_transfers")
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// اعلان، بنر، هشدار قیمت، تیکت
+// ═══════════════════════════════════════════════════════════════════════════
+
+model Notification {
+  id        String            @id @default(uuid())
+  userId    String            @map("user_id")
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      NotificationKind
+  title     String
+  body      String
+  readAt    DateTime?         @map("read_at")
+  metadata  Json?
+  createdAt DateTime          @default(now()) @map("created_at")
+
+  @@index([userId, readAt])
+  @@map("notifications")
+}
+
+model UserPriceAlert {
+  id            String     @id @default(uuid())
+  userId        String     @map("user_id")
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  instrumentId  String     @map("instrument_id")
+  instrument    Instrument @relation(fields: [instrumentId], references: [id], onDelete: Cascade)
+  targetPrice   Decimal    @map("target_price") @db.Decimal(20, 4)
+  /// بالاتر یا پایین‌تر از هدف
+  triggerAbove  Boolean    @default(true) @map("trigger_above")
+  isActive      Boolean    @default(true) @map("is_active")
+  triggeredAt   DateTime?  @map("triggered_at")
+  createdAt     DateTime   @default(now()) @map("created_at")
+
+  @@index([userId, isActive])
+  @@map("user_price_alerts")
+}
+
+model Announcement {
+  id        String    @id @default(uuid())
+  title     String?
+  body      String
+  isActive  Boolean   @default(true) @map("is_active")
+  priority  Int       @default(0)
+  startsAt  DateTime? @map("starts_at")
+  endsAt    DateTime? @map("ends_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@map("announcements")
+}
+
+enum SupportTicketCategory {
+  KYC
+  WITHDRAWAL
+  ORDER
+  OTHER
+}
+
+enum SupportTicketStatus {
+  OPEN
+  IN_PROGRESS
+  CLOSED
+}
+
+model SupportTicket {
+  id        String                @id @default(uuid())
+  userId    String                @map("user_id")
+  user      User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category  SupportTicketCategory
+  subject   String?
+  body      String
+  status    SupportTicketStatus   @default(OPEN)
+  createdAt DateTime              @default(now()) @map("created_at")
+  updatedAt DateTime              @updatedAt @map("updated_at")
+
+  @@index([userId, status])
+  @@map("support_tickets")
+}

@@ -1,0 +1,70 @@
+@import './styles/tabrizi-theme.css';
+@import './styles/qeimat-prices.css';
+
+html,
+body,
+#root {
+  min-height: 100dvh;
+}
+
+body {
+  margin: 0;
+}
+
+.icon-fill {
+  font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+/* صفحات داخلی — کارت و فرم */
+.tabrizi-page {
+  @apply space-y-5;
+}
+
+.tabrizi-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+  @apply rounded-2xl p-4 md:p-5;
+}
+
+.tabrizi-section-title {
+  @apply text-lg font-headline font-bold;
+  color: var(--primary);
+}
+
+.tabrizi-muted {
+  color: var(--text-muted);
+}
+
+.tabrizi-error {
+  color: var(--sell);
+  @apply text-sm;
+}
+
+.tabrizi-input {
+  background-color: var(--surface-low);
+  border: 1px solid var(--border);
+  color: var(--text);
+  @apply w-full rounded-xl px-4 py-3 text-sm outline-none transition;
+}
+
+.tabrizi-input:focus {
+  border-color: var(--primary);
+}
+
+.tabrizi-btn-primary {
+  background: linear-gradient(135deg, #c9a84c, #8a5e0a);
+  color: #fff;
+  @apply w-full rounded-xl py-3 font-bold transition active:scale-[.98];
+}
+
+.tabrizi-btn-ghost {
+  background: var(--surface-low);
+  border: 1px solid var(--border);
+  color: var(--text);
+  @apply rounded-xl px-4 py-2 text-sm font-semibold transition active:scale-[.98];
+}
